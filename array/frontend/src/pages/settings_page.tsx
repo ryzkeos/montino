@@ -84,7 +84,7 @@ export function SettingsPage() {
   return (
     <>
       <PageHead title="Settings" subtitle="Business Details, Fees And Taxes" />
-      <form className="card form_card" onSubmit={submit} noValidate>
+      <form className="card" onSubmit={submit} noValidate>
         {failure ? <Banner tone="error">{failure}</Banner> : null}
         {failure ? <div style={{ height: 'var(--space_3)' }} /> : null}
         <div className="form_grid">

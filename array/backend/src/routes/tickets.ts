@@ -26,8 +26,12 @@ const plate_rule = z
 
 const issue_schema = z.object({
   plate_number: plate_rule,
-  vehicle_type_id: z.number({ message: 'Choose A Vehicle Type' }).int().positive('Choose A Vehicle Type'),
+  vehicle_type_id: z.number({ message: 'Choose A Vehicle Type' }).int().positive('Choose A Vehicle Type').optional(),
+  slot_id: z.number({ message: 'Choose A Slot' }).int().positive('Choose A Slot').optional(),
   notes: z.string().trim().max(200, 'Use 200 Characters Or Fewer').default(''),
+}).refine((value) => value.vehicle_type_id !== undefined || value.slot_id !== undefined, {
+  message: 'Choose A Vehicle Type',
+  path: ['vehicle_type_id'],
 });
 
 const quote_schema = z.object({

@@ -2,12 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { use_auth } from '../../state/auth_context';
 import { format_text } from '../../shared/utils/format_text';
+import { Avatar } from '../common/avatar';
 import { Icon } from '../common/icon';
-
-function initials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  return ((parts[0]?.[0] ?? '') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase() || 'U';
-}
 
 export function ProfileMenu() {
   const { user, logout } = use_auth();
@@ -72,7 +68,7 @@ export function ProfileMenu() {
         aria-label={user.full_name}
         onClick={() => set_open((current) => !current)}
       >
-        <span className="profile_avatar" aria-hidden="true">{initials(user.full_name)}</span>
+        <Avatar name={user.full_name} src={user.avatar_url} size="sm" />
         <span className="profile_name">{user.full_name}</span>
         <Icon name="chevron_down" size={16} />
       </button>

@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import { env } from '../config/env.js';
 import { get_row, run_sql } from '../db/connection.js';
 import type { UserRow } from '../types/index.js';
+import { USER_COLUMNS } from './user_mapper.js';
 
 function hash_token(token: string): string {
   return crypto.createHash('sha256').update(token).digest('hex');
@@ -22,7 +23,7 @@ export function create_session(user_id: number): { token: string; expires_at: Da
 
 export function find_session_user(token: string): UserRow | undefined {
   const row = get_row<UserRow & { expires_at: string }>(
-    `SELECT u.*, s.expires_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?`,
+    `SELECT ${USER_COLUMNS.split(', ').map((c) => `u.${c}`).join(', ')}, s.expires_at FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ?`,
     hash_token(token),
   );
   if (!row) return undefined;

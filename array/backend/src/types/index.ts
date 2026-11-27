@@ -24,9 +24,11 @@ export interface UserRow {
   id: number;
   full_name: string;
   username: string;
+  email: string | null;
   password_hash: string;
   role: Role;
   is_active: number;
+  avatar_updated_at: string | null;
   last_login_at: string | null;
   created_at: string;
   updated_at: string;
@@ -36,6 +38,8 @@ export interface PublicUser {
   id: number;
   full_name: string;
   username: string;
+  email: string;
+  avatar_url: string | null;
   role: Role;
   is_active: boolean;
   last_login_at: string | null;

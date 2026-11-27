@@ -11,12 +11,17 @@ export const auth_api = {
     request<{ user: User }>('/auth/login', { method: 'POST', body: { username, password }, skip_unauthorized: true }),
   logout: () => request<{ ok: boolean }>('/auth/logout', { method: 'POST', skip_unauthorized: true }),
   me: (signal?: Signal) => request<{ user: User }>('/auth/me', { signal, skip_unauthorized: true }),
+  update_profile: (body: { full_name: string; email: string }) =>
+    request<{ user: User }>('/auth/profile', { method: 'PATCH', body }),
+  upload_avatar: (image: string) => request<{ user: User }>('/auth/avatar', { method: 'PUT', body: { image } }),
+  remove_avatar: () => request<{ user: User }>('/auth/avatar', { method: 'DELETE' }),
   change_password: (current_password: string, new_password: string) =>
     request<{ ok: boolean }>('/auth/change_password', { method: 'POST', body: { current_password, new_password } }),
 };
 
 export interface UserInput {
   full_name: string;
+  email: string;
   role: string;
   is_active: boolean;
 }
@@ -24,7 +29,7 @@ export interface UserInput {
 export const users_api = {
   list: (signal?: Signal) => request<{ items: User[] }>('/users', { signal }),
   attendants: (signal?: Signal) => request<{ items: Array<{ id: number; full_name: string }> }>('/users/attendants', { signal }),
-  create: (body: { full_name: string; username: string; password: string; role: string }) =>
+  create: (body: { full_name: string; username: string; email: string; password: string; role: string }) =>
     request<{ user: User }>('/users', { method: 'POST', body }),
   update: (id: number, body: UserInput) => request<{ user: User }>(`/users/${id}`, { method: 'PATCH', body }),
   reset_password: (id: number, new_password: string) =>
@@ -74,7 +79,7 @@ export const tickets_api = {
   list: (params: { status: string; search: string; page: number; page_size: number }, signal?: Signal) =>
     request<Paged<Ticket>>('/tickets', { params, signal }),
   lookup: (q: string, signal?: Signal) => request<{ ticket: Ticket }>('/tickets/lookup', { params: { q }, signal }),
-  issue: (body: { plate_number: string; vehicle_type_id: number; notes: string }) =>
+  issue: (body: { plate_number: string; vehicle_type_id?: number; slot_id?: number; notes: string }) =>
     request<{ ticket: Ticket }>('/tickets', { method: 'POST', body }),
   quote: (id: number, body: ExitOptions, signal?: Signal) =>
     request<{ quote: Quote }>(`/tickets/${id}/quote`, { method: 'POST', body, signal }),

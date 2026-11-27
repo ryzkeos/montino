@@ -8,6 +8,8 @@ export interface User {
   id: number;
   full_name: string;
   username: string;
+  email: string;
+  avatar_url: string | null;
   role: Role;
   is_active: boolean;
   last_login_at: string | null;
