@@ -15,7 +15,7 @@ Roles:
 - handler: sees and manages everything (people, movies, bookings, queue, assignments)
 - director and actor: see their own schedule, confirm their own bookings, edit their own profile, join or leave the queue, and see the movie list and the queue
 
-The backend runs on port 4000 and the frontend on port 5173. Both listen on all network interfaces, and the backend accepts requests from any origin, so another device on the same network can open `http://<your_ip>:5173`.
+The backend runs on port 4012 and the frontend on port 6012. Both listen on all network interfaces, and the backend accepts requests from any origin, so another device on the same network can open `http://<your_ip>:6012`.
 
 `npm run seed` adds demo movies, people, bookings, and queue entries. Skip it for an empty start.
 
