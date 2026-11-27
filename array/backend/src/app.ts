@@ -22,7 +22,7 @@ export function create_app(): express.Express {
     res.setHeader('Cache-Control', 'no-store');
     next();
   });
-  app.use(express.json({ limit: '100kb' }));
+  app.use(express.json({ limit: '300kb' }));
   app.use(cookie_parser());
 
   app.get('/api/health', (_req, res) => {

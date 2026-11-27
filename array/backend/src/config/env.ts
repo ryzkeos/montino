@@ -6,7 +6,7 @@ function positive_number(value: string | undefined, fallback: number): number {
 }
 
 export const env = {
-  port: positive_number(process.env.PORT, 4000),
+  port: positive_number(process.env.PORT, 4009),
   host: process.env.HOST ?? '0.0.0.0',
   db_path: process.env.DB_PATH ?? path.resolve(process.cwd(), 'data', 'ayala_parking.sqlite'),
   session_hours: positive_number(process.env.SESSION_HOURS, 12),

@@ -165,9 +165,6 @@
   .modal_backdrop { align-items: center; padding: var(--space_4); }
   .modal_panel { max-width: 32rem; border-radius: var(--radius_lg); padding-bottom: 0; }
   .modal_panel[data-size='wide'] { max-width: 48rem; }
-  .modal_foot { justify-content: flex-end; }
-  .modal_foot > * { flex: 0 0 auto; }
-  .button_label_short { display: none; }
 }
 
 .toast_region {
@@ -327,9 +324,10 @@
 .tag[data-tone='error'] { background: var(--error_soft); color: var(--error); }
 .tag[data-tone='info'] { background: var(--info_soft); color: var(--info); }
 
-.pager { display: flex; align-items: center; justify-content: space-between; gap: var(--space_3); margin-top: var(--space_4); }
+.pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space_3); margin-top: var(--space_4); }
 .pager_text { color: var(--text_muted); font-size: var(--text_caption); }
-.pager_buttons { display: flex; gap: var(--space_2); }
+.pager_buttons { display: flex; flex: 1 1 16rem; gap: var(--space_2); max-width: 24rem; margin-left: auto; }
+.pager_buttons > * { flex: 1 1 0; }
 
 .menu_panel {
   position: absolute;

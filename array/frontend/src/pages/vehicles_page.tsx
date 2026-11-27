@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/common/button';
 import { DataTable, type Column } from '../components/common/data_table';
 import { DataState } from '../components/common/data_state';
@@ -10,6 +9,7 @@ import { SelectField } from '../components/common/select_field';
 import { TableSkeleton } from '../components/common/skeleton';
 import { Tag } from '../components/common/tag';
 import { TextField } from '../components/common/text_field';
+import { use_parking_dialogs } from '../components/parking/use_parking_dialogs';
 import { VoidModal } from '../components/parking/void_modal';
 import { PAGE_SIZE, SEARCH_DEBOUNCE_MS } from '../config/app_config';
 import { tickets_api } from '../services/api';
@@ -34,7 +34,6 @@ function parked_minutes(ticket: Ticket): number {
 
 export function VehiclesPage() {
   const { user } = use_auth();
-  const navigate = useNavigate();
   const [status, set_status] = useState('active');
   const [search, set_search] = useState('');
   const [page, set_page] = useState(1);
@@ -47,6 +46,8 @@ export function VehiclesPage() {
     (signal) => tickets_api.list({ status, search: debounced.trim(), page, page_size: PAGE_SIZE }, signal),
     [status, debounced, page],
   );
+
+  const { open_entry, open_exit, dialogs } = use_parking_dialogs(state.reload);
 
   const columns: Column<Ticket>[] = [
     { key: 'ticket_number', header: 'Ticket Number', render: (row) => row.ticket_number, mono: true },
@@ -69,7 +70,7 @@ export function VehiclesPage() {
       render: (row) =>
         row.status === 'active' ? (
           <span className="data_table_actions">
-            <IconButton inline icon="exit" label={`Process Exit For ${row.plate_number}`} onClick={() => navigate(`/exit?ticket=${encodeURIComponent(row.ticket_number)}`)} />
+            <IconButton inline icon="exit" label={`Process Exit For ${row.plate_number}`} onClick={() => open_exit(row.ticket_number)} />
             {user?.role === 'admin' ? <IconButton inline danger icon="ban" label={`Void ${row.ticket_number}`} onClick={() => set_void_target(row)} /> : null}
           </span>
         ) : (
@@ -80,7 +81,7 @@ export function VehiclesPage() {
 
   return (
     <>
-      <PageHead title="Vehicles" subtitle="Tickets And Parked Vehicles" actions={<Button variant="primary" icon="entry" short_label="Entry" onClick={() => navigate('/entry')}>New Entry</Button>} />
+      <PageHead title="Vehicles" subtitle="Tickets And Parked Vehicles" actions={<Button variant="primary" icon="entry" short_label="Entry" onClick={() => open_entry({ kind: 'auto' })}>New Entry</Button>} />
       <div className="toolbar">
         <TextField label="Search Ticket Or Plate" type="search" value={search} autoComplete="off" onChange={set_search} trailing={<IconButton inline icon="search" label="Search" tabIndex={-1} />} />
         <div className="toolbar_select">
@@ -102,6 +103,7 @@ export function VehiclesPage() {
           </>
         )}
       </DataState>
+      {dialogs}
       <VoidModal ticket={void_target} on_close={() => set_void_target(null)} on_done={() => { set_void_target(null); state.reload(); }} />
     </>
   );

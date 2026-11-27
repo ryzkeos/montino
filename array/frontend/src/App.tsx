@@ -4,8 +4,6 @@ import { AppLayout } from './layouts/app_layout';
 import { ActivityPage } from './pages/activity_page';
 import { AreasPage } from './pages/areas_page';
 import { DashboardPage } from './pages/dashboard_page';
-import { EntryPage } from './pages/entry_page';
-import { ExitPage } from './pages/exit_page';
 import { LoginPage } from './pages/login_page';
 import { NotFoundPage } from './pages/not_found_page';
 import { ProfilePage } from './pages/profile_page';
@@ -39,8 +37,8 @@ export function App() {
       <Route element={<RequireAuth />}>
         <Route element={<AppLayout />}>
           <Route index element={<DashboardPage />} />
-          <Route path="entry" element={<EntryPage />} />
-          <Route path="exit" element={<ExitPage />} />
+          <Route path="entry" element={<Navigate to="/" replace />} />
+          <Route path="exit" element={<Navigate to="/" replace />} />
           <Route path="vehicles" element={<VehiclesPage />} />
           <Route path="transactions" element={<TransactionsPage />} />
           <Route path="profile" element={<ProfilePage />} />

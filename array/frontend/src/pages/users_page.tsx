@@ -15,7 +15,7 @@ import { users_api } from '../services/api';
 import { use_async_data } from '../shared/hooks/use_async_data';
 import { use_form_state } from '../shared/hooks/use_form_state';
 import { format_text } from '../shared/utils/format_text';
-import { format_datetime } from '../shared/utils/formatters';
+import { format_datetime, text_or_missing } from '../shared/utils/formatters';
 import { use_auth } from '../state/auth_context';
 import { use_ui } from '../state/ui_context';
 import type { User } from '../types/api';
@@ -25,7 +25,7 @@ const ROLE_OPTIONS = [
   { value: 'admin', label: 'Admin' },
 ];
 
-const EMPTY_FORM = { full_name: '', username: '', password: '', role: 'attendant', is_active: true };
+const EMPTY_FORM = { full_name: '', username: '', email: '', password: '', role: 'attendant', is_active: true };
 
 type Mode = { kind: 'create' } | { kind: 'edit'; user: User } | { kind: 'reset'; user: User } | null;
 
@@ -41,7 +41,7 @@ export function UsersPage() {
 
   useEffect(() => {
     set_failure(null);
-    if (mode?.kind === 'edit') reset({ ...EMPTY_FORM, full_name: mode.user.full_name, username: mode.user.username, role: mode.user.role, is_active: mode.user.is_active });
+    if (mode?.kind === 'edit') reset({ ...EMPTY_FORM, full_name: mode.user.full_name, username: mode.user.username, email: mode.user.email, role: mode.user.role, is_active: mode.user.is_active });
     else reset(EMPTY_FORM);
   }, [mode, reset]);
 
@@ -60,10 +60,10 @@ export function UsersPage() {
     set_busy(true);
     try {
       if (mode.kind === 'create') {
-        await users_api.create({ full_name: form.values.full_name.trim(), username: form.values.username.trim(), password: form.values.password, role: form.values.role });
+        await users_api.create({ full_name: form.values.full_name.trim(), username: form.values.username.trim(), email: form.values.email.trim(), password: form.values.password, role: form.values.role });
         toast.success('User Created');
       } else if (mode.kind === 'edit') {
-        await users_api.update(mode.user.id, { full_name: form.values.full_name.trim(), role: form.values.role, is_active: form.values.is_active });
+        await users_api.update(mode.user.id, { full_name: form.values.full_name.trim(), email: form.values.email.trim(), role: form.values.role, is_active: form.values.is_active });
         toast.success('User Updated');
       } else {
         await users_api.reset_password(mode.user.id, form.values.password);
@@ -82,6 +82,7 @@ export function UsersPage() {
   const columns: Column<User>[] = [
     { key: 'full_name', header: 'Name', render: (row) => row.full_name },
     { key: 'username', header: 'Username', render: (row) => row.username, mono: true },
+    { key: 'email', header: 'Email', render: (row) => text_or_missing(row.email), align: 'left' },
     { key: 'role', header: 'Role', render: (row) => <Tag tone={row.role === 'admin' ? 'info' : 'neutral'}>{row.role === 'admin' ? 'Admin' : 'Attendant'}</Tag>, tooltip: (row) => format_text(row.role) },
     { key: 'status', header: 'Status', render: (row) => <Tag tone={row.is_active ? 'success' : 'error'}>{row.is_active ? 'Active' : 'Inactive'}</Tag>, tooltip: (row) => (row.is_active ? 'Active' : 'Inactive') },
     { key: 'last_login', header: 'Last Log In', render: (row) => format_datetime(row.last_login_at) },
@@ -103,7 +104,7 @@ export function UsersPage() {
     <>
       <PageHead title="Users" subtitle="Admins And Attendants" actions={<Button variant="primary" icon="plus" short_label="Add" onClick={() => set_mode({ kind: 'create' })}>Add User</Button>} />
       <DataState state={state} skeleton={<TableSkeleton />} is_empty={(data) => data.items.length === 0} empty_title="No Users Yet" empty_icon="users">
-        {(data) => <DataTable label="Users" columns={columns} rows={data.items} row_key={(row) => row.id} min_width="46rem" />}
+        {(data) => <DataTable label="Users" columns={columns} rows={data.items} row_key={(row) => row.id} min_width="58rem" />}
       </DataState>
       <Modal
         open={mode !== null}
@@ -128,6 +129,7 @@ export function UsersPage() {
             <>
               <TextField label="Full Name" value={form.values.full_name} error={form.errors.full_name} maxLength={80} onChange={(value) => form.set_value('full_name', value)} />
               <TextField label="Username" value={form.values.username} error={form.errors.username} maxLength={32} autoComplete="off" disabled={mode?.kind === 'edit'} onChange={(value) => form.set_value('username', value.toLowerCase())} />
+              <TextField label="Email (Optional)" value={form.values.email} error={form.errors.email} maxLength={120} autoComplete="off" onChange={(value) => form.set_value('email', value)} />
               {mode?.kind === 'create' ? (
                 <TextField label="Password" type="password" value={form.values.password} error={form.errors.password} autoComplete="new-password" onChange={(value) => form.set_value('password', value)} />
               ) : null}

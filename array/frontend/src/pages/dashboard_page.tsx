@@ -7,11 +7,13 @@ import { CardsSkeleton, Skeleton } from '../components/common/skeleton';
 import { StatCard } from '../components/common/stat_card';
 import { Tag } from '../components/common/tag';
 import { SlotGrid, SlotLegend } from '../components/parking/slot_grid';
+import { use_parking_dialogs } from '../components/parking/use_parking_dialogs';
 import { dashboard_api } from '../services/api';
 import { use_async_data } from '../shared/hooks/use_async_data';
 import { format_text } from '../shared/utils/format_text';
 import { format_money, format_number } from '../shared/utils/formatters';
 import { use_auth } from '../state/auth_context';
+import type { AreaWithSlots, Slot } from '../types/api';
 
 const REFRESH_MS = 30000;
 
@@ -19,6 +21,15 @@ export function DashboardPage() {
   const { user } = use_auth();
   const state = use_async_data((signal) => dashboard_api.get(signal), []);
   const { reload } = state;
+  const { open_entry, open_exit, dialogs } = use_parking_dialogs(reload);
+
+  const select_slot = (area: AreaWithSlots, slot: Slot) => {
+    if (slot.status === 'available') {
+      open_entry({ kind: 'slot', slot_id: slot.id, slot_label: slot.slot_label, area_name: area.name, vehicle_type_name: area.vehicle_type_name });
+    } else if (slot.status === 'occupied' && slot.ticket_number) {
+      open_exit(slot.ticket_number);
+    }
+  };
 
   useEffect(() => {
     const timer = window.setInterval(reload, REFRESH_MS);
@@ -29,7 +40,7 @@ export function DashboardPage() {
     <>
       <PageHead
         title="Dashboard"
-        subtitle={user ? `Welcome, ${user.full_name}` : undefined}
+        subtitle={user ? `Select A Free Slot To Enter A Vehicle Or An Occupied Slot To Exit, ${user.full_name}` : undefined}
         actions={<IconButton icon="refresh" label="Refresh" bordered disabled={state.refreshing} onClick={reload} />}
       />
       <DataState
@@ -49,14 +60,13 @@ export function DashboardPage() {
         {(data) => (
           <>
             <div className="stat_row">
-              <StatCard icon="car" label="Parked Now" value={format_number(data.stats.active_vehicles)} note={`of ${format_number(data.stats.total_slots)} slots`} />
+              <StatCard icon="car" label="Parked Now" value={format_number(data.stats.active_vehicles)} />
               <StatCard icon="parking" label="Free Slots" value={format_number(data.stats.available_slots)} />
               <StatCard icon="entry" label="Entries Today" value={format_number(data.stats.entries_today)} />
               <StatCard
                 icon="receipt"
                 label={data.stats.revenue_scope === 'all' ? 'Collected Today' : 'My Collections Today'}
                 value={format_money(data.stats.revenue_today, data.currency_code)}
-                note={`${format_number(data.stats.exits_today)} payments`}
               />
             </div>
             <SectionHead title="Parking Areas" note={<SlotLegend />} />
@@ -86,7 +96,11 @@ export function DashboardPage() {
                       <span>{`${format_number(area.occupied)} ${format_text('Occupied')}`}</span>
                       <span>{`${format_number(area.available)} ${format_text('Free')} / ${format_number(area.capacity)}`}</span>
                     </div>
-                    <SlotGrid slots={area.slots} />
+                    <SlotGrid
+                      slots={area.slots}
+                      on_select={(slot) => select_slot(area, slot)}
+                      is_selectable={(slot) => (area.is_active ? slot.status !== 'blocked' : slot.status === 'occupied')}
+                    />
                   </section>
                 );
               })}
@@ -94,6 +108,7 @@ export function DashboardPage() {
           </>
         )}
       </DataState>
+      {dialogs}
     </>
   );
 }
