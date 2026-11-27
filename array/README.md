@@ -10,7 +10,7 @@ The roles are attendant and admin, and they are enforced by the backend. The att
 
 The lot has a separate area per vehicle type: car, motorcycle, tricycle, van and more. A ticket at the entrance carries a unique number, the plate, the slot, the time in and the attendant. The payment at the exit covers the grace period, the hourly rates, the daily maximum, the lost ticket fee, the PWD and senior discount and the VAT, and it is taken by cash, GCash or card. The receipt is an official receipt with print support. The occupancy is shown live per area, and a slot can be blocked for maintenance.
 
-The money is stored in centavos. The times are stored in UTC and shown in the configured time zone. The frontend runs on port 5173 and proxies the api to the backend on port 4000, and the cors is open to all origins, so another device on the same network opens the app at the host address. On the first start the backend creates the database in backend/data with the default vehicle types, the areas, the settings and one admin account, and the seed admin password is either set in the env file or generated and shown once in the console.
+The money is stored in centavos. The times are stored in UTC and shown in the configured time zone. The frontend runs on port 6009 and proxies the api to the backend on port 4009, and the cors is open to all origins, so another device on the same network opens the app at the host address. On the first start the backend creates the database in backend/data with the default vehicle types, the areas, the settings and one admin account, and the seed admin password is either set in the env file or generated and shown once in the console.
 
 ## Credits
 
