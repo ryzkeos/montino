@@ -43,10 +43,10 @@ On first start the backend creates the database in `backend/data`, default vehic
 
 ## Usage
 
-- Open `http://localhost:5173` and log in as admin.
+- Open `http://localhost:6009` and log in as admin.
 - Add attendants in Users, then adjust Rates, Areas and Settings.
 - Attendants use Entry to issue tickets and Exit to collect payment.
-- Other devices on the same network can open `http://<host_ip>:5173`. The frontend proxies `/api` to the backend on port 4000.
+- Other devices on the same network can open `http://<host_ip>:6009`. The frontend proxies `/api` to the backend on port 4009.
 - Money is stored in centavos. Times are stored in UTC and shown in the configured time zone.
 
 ## Credits
