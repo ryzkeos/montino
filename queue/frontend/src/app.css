@@ -1,0 +1,6 @@
+.boot_screen {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  color: var(--text_muted);
+}

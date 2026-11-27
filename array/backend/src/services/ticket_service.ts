@@ -107,13 +107,28 @@ function next_sequence(name: string): number {
 }
 
 export function issue_ticket(
-  input: { plate_number: string; vehicle_type_id: number; notes: string },
+  input: { plate_number: string; vehicle_type_id?: number; slot_id?: number; notes: string },
   attendant_id: number,
 ): TicketDetail {
   return with_transaction(() => {
+    let chosen_slot: { id: number; area_id: number; slot_index: number; vehicle_type_id: number } | undefined;
+    if (input.slot_id !== undefined) {
+      chosen_slot = get_row<{ id: number; area_id: number; slot_index: number; status: string; is_active: number; vehicle_type_id: number }>(
+        `SELECT s.id, s.area_id, s.slot_index, s.status, a.is_active, a.vehicle_type_id
+         FROM parking_slots s JOIN parking_areas a ON a.id = s.area_id WHERE s.id = ?`,
+        input.slot_id,
+      );
+      if (!chosen_slot) throw new AppError(404, 'Slot Not Found', 'slot_not_found');
+      if (!(chosen_slot as { is_active?: number }).is_active) throw new AppError(409, 'This Area Is Closed', 'area_closed');
+      if ((chosen_slot as { status?: string }).status !== 'available') throw new AppError(409, 'This Slot Is No Longer Free', 'slot_taken');
+      if (input.vehicle_type_id !== undefined && input.vehicle_type_id !== chosen_slot.vehicle_type_id) {
+        throw new AppError(400, 'This Slot Is For A Different Vehicle Type', 'vehicle_type_invalid');
+      }
+    }
+    const vehicle_type_id = chosen_slot ? chosen_slot.vehicle_type_id : input.vehicle_type_id;
     const vehicle_type = get_row<VehicleTypeRow>(
       'SELECT * FROM vehicle_types WHERE id = ? AND is_active = 1',
-      input.vehicle_type_id,
+      vehicle_type_id ?? 0,
     );
     if (!vehicle_type) throw new AppError(400, 'Choose An Active Vehicle Type', 'vehicle_type_invalid', { vehicle_type_id: 'Choose An Active Vehicle Type' });
 
@@ -127,7 +142,9 @@ export function issue_ticket(
       });
     }
 
-    const allocation = allocate_slot(vehicle_type.id);
+    const allocation = chosen_slot
+      ? { area_id: chosen_slot.area_id, slot_id: chosen_slot.id, slot_index: chosen_slot.slot_index }
+      : allocate_slot(vehicle_type.id);
     if (!allocation) throw new AppError(409, `No Free Slots For ${vehicle_type.name}`, 'parking_full');
 
     const settings = get_settings();

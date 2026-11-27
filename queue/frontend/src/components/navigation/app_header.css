@@ -1,0 +1,33 @@
+.app_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space_3);
+  flex-wrap: nowrap;
+  min-height: 3.5rem;
+}
+.app_header_brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space_2);
+  min-width: 0;
+  color: var(--text);
+  text-decoration: none;
+}
+.app_header_brand .icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+.app_header_name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font_display);
+  font-size: var(--text_section);
+  font-weight: 600;
+}
+.app_header_tools {
+  display: flex;
+  align-items: center;
+  flex: none;
+}

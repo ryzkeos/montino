@@ -19,6 +19,10 @@ export function set_unauthorized_handler(handler: (() => void) | null): void {
   unauthorized_handler = handler;
 }
 
+export function api_url(path: string): string {
+  return `${API_BASE}${path}`;
+}
+
 type Params = Record<string, string | number | boolean | null | undefined>;
 
 interface RequestOptions {

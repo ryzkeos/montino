@@ -62,6 +62,11 @@ export function centavos_to_pesos_text(minor: number): string {
   return (minor / 100).toFixed(2);
 }
 
+export function initials_of(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  return ((parts[0]?.[0] ?? '') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase() || 'U';
+}
+
 export function today_input_value(): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: active_timezone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 }

@@ -130,6 +130,19 @@ CREATE TABLE IF NOT EXISTS activity_logs (
 CREATE INDEX IF NOT EXISTS idx_activity_created ON activity_logs(created_at);
 `;
 
+function migrate_schema(): void {
+  const columns = db.prepare('PRAGMA table_info(users)').all() as unknown as Array<{ name: string }>;
+  const has = (name: string) => columns.some((column) => column.name === name);
+  if (!has('email')) db.exec('ALTER TABLE users ADD COLUMN email TEXT');
+  if (!has('avatar')) {
+    db.exec('ALTER TABLE users ADD COLUMN avatar BLOB');
+    db.exec('ALTER TABLE users ADD COLUMN avatar_mime TEXT');
+    db.exec('ALTER TABLE users ADD COLUMN avatar_updated_at TEXT');
+  }
+  db.exec("CREATE UNIQUE INDEX IF NOT EXISTS idx_users_email ON users(LOWER(email)) WHERE email IS NOT NULL AND email <> ''");
+}
+
 export function create_schema(): void {
   db.exec(SCHEMA_SQL);
+  migrate_schema();
 }
