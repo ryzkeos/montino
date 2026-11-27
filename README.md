@@ -1,6 +1,6 @@
 # Montino
 
-Three Data Structures and Algorithms projects: Storyroot, Ayala Parking and Montino Queue.
+Three Data Structures and Algorithms projects: Storyroot, a film story tree, Ayala Parking, an array based parking system, and Montino Queue, a queue based schedule planner for actors and directors.
 
 ## About
 
