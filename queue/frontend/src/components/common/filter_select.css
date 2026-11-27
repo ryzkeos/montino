@@ -1,0 +1,33 @@
+.filter_select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space_2);
+  flex: 1 1 11rem;
+  min-width: 0;
+  height: var(--control_height);
+  padding: 0 var(--space_3);
+  border: var(--border_width) solid var(--border_strong);
+  border-radius: var(--radius_m);
+  background: var(--field_bg);
+  color: var(--text);
+}
+.filter_select:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.filter_select_value {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.filter_select_input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}

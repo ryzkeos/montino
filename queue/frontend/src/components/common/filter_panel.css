@@ -1,0 +1,24 @@
+.filter_panel {
+  display: grid;
+  gap: var(--space_3);
+  padding: var(--space_4);
+  border: var(--border_width) solid var(--border);
+  border-radius: var(--radius_l);
+  background: var(--surface);
+}
+.filter_panel_controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--space_3);
+}
+.filter_panel_actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space_2);
+}
+@media (max-width: 40rem) {
+  .filter_panel_actions > * {
+    flex: 1 1 0;
+  }
+}
