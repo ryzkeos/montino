@@ -54,3 +54,8 @@
   .stat_tile_label { font-size: 0.75rem; }
   .auth_card { padding: var(--space_5) var(--space_4); }
 }
+
+.user_cell { display: inline-flex; align-items: center; gap: var(--space_2); max-width: 100%; }
+.photo_row { display: flex; align-items: center; gap: var(--space_4); flex-wrap: nowrap; }
+.photo_actions { display: grid; gap: var(--space_2); min-width: 0; }
+.photo_hint { color: var(--text_muted); font-size: var(--text_caption); }

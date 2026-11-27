@@ -3,6 +3,8 @@ import type { FieldErrors } from "../types";
 const API_BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, "") || "/api";
 const TIMEOUT_MS = 15000;
 
+export const api_url = (path: string): string => `${API_BASE}${path}`;
+
 export class ApiError extends Error {
   status: number;
   code: string;

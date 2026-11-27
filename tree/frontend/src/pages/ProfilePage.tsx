@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { PasswordField } from "../components/auth/PasswordField";
 import { PasswordHelp } from "../components/auth/PasswordHelp";
+import { Avatar } from "../components/common/Avatar";
 import { Banner } from "../components/common/Banner";
 import { Button } from "../components/common/Button";
 import { PageHead } from "../components/common/PageHead";
@@ -9,6 +10,7 @@ import { Tag } from "../components/common/Tag";
 import { TextField } from "../components/common/TextField";
 import { auth_service } from "../services/auth_service";
 import { use_submit } from "../shared/hooks/use_submit";
+import { process_avatar } from "../shared/utils/process_image";
 import { format_date } from "../shared/utils/formatters";
 import { use_auth } from "../state/auth_context";
 import { use_toast } from "../state/toast_context";
@@ -22,8 +24,36 @@ export const ProfilePage = () => {
   const [passwords, set_passwords] = useState({ current: "", next: "", confirm: "" });
   const [confirm_error, set_confirm_error] = useState("");
   const [help, set_help] = useState(false);
+  const photo = use_submit();
+  const [removing, set_removing] = useState(false);
+  const file_input = useRef<HTMLInputElement>(null);
 
   if (!user) return null;
+
+  const choose_photo = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    const ok = await photo.submit(async () => {
+      const image = await process_avatar(file);
+      const result = await auth_service.upload_avatar(image);
+      set_user(result.user);
+    });
+    if (ok) toast.push("Photo updated.", "success");
+  };
+
+  const remove_photo = async () => {
+    set_removing(true);
+    try {
+      const result = await auth_service.remove_avatar();
+      set_user(result.user);
+      toast.push("Photo removed.", "success");
+    } catch {
+      toast.push("Could not remove the photo. Try again.", "error");
+    } finally {
+      set_removing(false);
+    }
+  };
 
   const save_profile = async () => {
     const ok = await profile.submit(async () => {
@@ -54,6 +84,17 @@ export const ProfilePage = () => {
       <div className="profile_grid">
         <section className="card" aria-label="Account Details">
           <SectionHead title="Account" note={<Tag value={user.role} />} />
+          <div className="photo_row">
+            <Avatar name={user.name} src={user.avatar_url} size="lg" />
+            <div className="photo_actions">
+              <input ref={file_input} type="file" accept="image/jpeg,image/png,image/webp" aria-label="Photo File" onChange={(event) => void choose_photo(event)} />
+              <Button icon="plus" loading={photo.loading} onClick={() => file_input.current?.click()}>{user.avatar_url ? "Change Photo" : "Upload Photo"}</Button>
+              {user.avatar_url ? <Button variant="text" icon="trash" loading={removing} onClick={() => void remove_photo()}>Remove Photo</Button> : null}
+              <p className="photo_hint">JPG, PNG, or WebP up to 5 MB. It is cropped to a square.</p>
+            </div>
+          </div>
+          {photo.message ? <Banner kind="error">{photo.message}</Banner> : null}
+          {photo.errors.image ? <Banner kind="error">{photo.errors.image}</Banner> : null}
           <form noValidate onSubmit={(event) => { event.preventDefault(); void save_profile(); }}>
             <TextField label="Name" value={name} on_change={set_name} error={profile.errors.name} max_length={80} />
             <TextField label="Email" type="email" value={user.email} on_change={() => undefined} disabled />

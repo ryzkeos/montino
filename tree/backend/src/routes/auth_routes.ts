@@ -4,6 +4,7 @@ import { db } from "../db/connection.js";
 import { env, SESSION_COOKIE } from "../config/env.js";
 import { require_auth } from "../middleware/auth.js";
 import { AppError, conflict, unauthorized } from "../utils/errors.js";
+import { to_user_view, USER_COLUMNS, type UserRow } from "../utils/user_view.js";
 import { hash_password, hash_token, new_session_token, verify_password } from "../utils/security.js";
 import { parse_body, password_rule, required_text } from "../utils/validation.js";
 
@@ -54,8 +55,20 @@ const start_session = (res: Response, secure: boolean, user_id: number): void =>
   res.cookie(SESSION_COOKIE, token, { httpOnly: true, sameSite: "lax", secure, expires, path: "/" });
 };
 
-const public_user = (id: number) =>
-  db.prepare("SELECT id, name, email, role, created_at FROM users WHERE id = ?").get(id);
+const public_user = (id: number) => {
+  const row = db.prepare(`SELECT ${USER_COLUMNS} FROM users WHERE id = ?`).get(id) as UserRow;
+  return to_user_view(row);
+};
+
+const MAX_AVATAR_BYTES = 150_000;
+const avatar_schema = z.object({ image: z.string({ error: "Choose an image." }).max(250_000, "Image is too large.") });
+
+const detect_mime = (bytes: Buffer): string | null => {
+  if (bytes.length > 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "image/jpeg";
+  if (bytes.length > 8 && bytes.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return "image/png";
+  if (bytes.length > 12 && bytes.subarray(0, 4).toString("ascii") === "RIFF" && bytes.subarray(8, 12).toString("ascii") === "WEBP") return "image/webp";
+  return null;
+};
 
 auth_router.post("/signup", (req, res) => {
   const body = parse_body(signup_schema, req.body);
@@ -123,4 +136,34 @@ auth_router.put("/password", require_auth, (req, res) => {
     req.user!.id, typeof token === "string" ? hash_token(token) : ""
   );
   res.json({ ok: true });
+});
+
+auth_router.put("/avatar", require_auth, (req, res) => {
+  const body = parse_body(avatar_schema, req.body);
+  const match = /^data:image\/(?:jpeg|png|webp);base64,([A-Za-z0-9+/]+=*)$/.exec(body.image);
+  const fail = (message: string) => new AppError(400, "validation_error", message, { image: message });
+  if (!match) throw fail("Use a JPG, PNG, or WebP image.");
+  const bytes = Buffer.from(match[1], "base64");
+  if (bytes.length > MAX_AVATAR_BYTES) throw fail("Image is too large. Use one under 150 KB.");
+  const mime = detect_mime(bytes);
+  if (!mime) throw fail("This file is not a valid image.");
+  db.prepare(
+    "UPDATE users SET avatar = ?, avatar_mime = ?, avatar_updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now'), updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id = ?"
+  ).run(bytes, mime, req.user!.id);
+  res.json({ user: public_user(req.user!.id) });
+});
+
+auth_router.delete("/avatar", require_auth, (req, res) => {
+  db.prepare("UPDATE users SET avatar = NULL, avatar_mime = NULL, avatar_updated_at = NULL WHERE id = ?").run(req.user!.id);
+  res.json({ user: public_user(req.user!.id) });
+});
+
+auth_router.get("/avatar/:id", require_auth, (req, res) => {
+  const id = Number(req.params.id);
+  const row = Number.isInteger(id)
+    ? (db.prepare("SELECT avatar, avatar_mime FROM users WHERE id = ?").get(id) as { avatar: Buffer | null; avatar_mime: string | null } | undefined)
+    : undefined;
+  if (!row?.avatar || !row.avatar_mime) throw new AppError(404, "not_found", "No photo for this user.");
+  res.set({ "Content-Type": row.avatar_mime, "Cache-Control": "private, max-age=86400", "X-Content-Type-Options": "nosniff" });
+  res.send(row.avatar);
 });

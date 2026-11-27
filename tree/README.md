@@ -12,6 +12,8 @@ Roles:
 - writer: create, edit, and delete films, settings, scenes, characters, and appearances
 - viewer: read only (default for new sign ups)
 
+Every user can upload a profile photo from the profile page. It is cropped to a square, resized to 256 pixels in the browser, and stored in the sqlite database.
+
 Tree levels:
 
 1. film
@@ -87,4 +89,5 @@ Published: November 27, 2026
 
 ## Version History
 
+- v0.2: profile photo upload
 - v0.1: tree module with roles, sqlite storage, story tree view, and shared components

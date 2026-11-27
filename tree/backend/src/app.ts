@@ -13,7 +13,7 @@ export const create_app = () => {
   app.disable("x-powered-by");
   app.set("trust proxy", true);
   app.use(cors({ origin: true, credentials: true, methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"] }));
-  app.use(express.json({ limit: "100kb" }));
+  app.use(express.json({ limit: "300kb" }));
   app.use(cookie_parser());
   app.use("/api", load_session);
   app.get("/api/health", (_req, res) => res.json({ ok: true }));

@@ -1,9 +1,9 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { format_text } from "../../shared/utils/format_text";
-import { initials_of } from "../../shared/utils/formatters";
 import { use_auth } from "../../state/auth_context";
 import { use_toast } from "../../state/toast_context";
+import { Avatar } from "../common/Avatar";
 import { Icon } from "../common/Icon";
 
 interface MenuItem {
@@ -88,7 +88,7 @@ export const ProfileMenu = () => {
         aria-label={`Account Menu for ${user.name}`}
         onClick={() => set_open(!open)}
       >
-        <span className="profile_menu_avatar" aria-hidden="true">{initials_of(user.name)}</span>
+        <Avatar name={user.name} src={user.avatar_url} size="sm" />
         <span className="profile_menu_name">{user.name}</span>
         <Icon name="chevron_down" size={16} />
       </button>

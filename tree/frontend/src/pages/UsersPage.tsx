@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Avatar } from "../components/common/Avatar";
 import { Button } from "../components/common/Button";
 import { EmptyState } from "../components/common/EmptyState";
 import { ErrorState } from "../components/common/ErrorState";
@@ -63,7 +64,7 @@ export const UsersPage = () => {
                 const active = row.is_active === 1;
                 return (
                   <tr key={row.id}>
-                    <td title={row.name}>{row.name}</td>
+                    <td title={row.name}><span className="user_cell"><Avatar name={row.name} src={row.avatar_url} size="sm" />{row.name}</span></td>
                     <td data-align="left" title={row.email}>{row.email}</td>
                     <td>
                       <span className="role_select" title={is_me ? "You cannot change your own role." : undefined}>

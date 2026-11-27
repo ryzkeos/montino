@@ -215,3 +215,12 @@ textarea.text_field_input { height: auto; min-height: 7rem; padding-block: var(-
   .tag_compact { padding: 0.25rem; }
   .tag_compact .tag_text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+
+.avatar {
+  display: inline-grid; place-items: center; flex: none; overflow: hidden; aspect-ratio: 1 / 1; border-radius: 50%;
+  background: var(--accent); color: var(--accent_text); font-weight: 700;
+}
+.avatar_sm { width: 2rem; font-size: var(--text_caption); }
+.avatar_md { width: 2.5rem; }
+.avatar_lg { width: 6rem; font-size: 1.75rem; }
+.avatar_image { width: 100%; height: 100%; object-fit: cover; display: block; }

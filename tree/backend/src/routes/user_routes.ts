@@ -4,6 +4,7 @@ import { db } from "../db/connection.js";
 import { admin_only } from "../middleware/auth.js";
 import { USER_ROLES } from "../types/index.js";
 import { AppError, not_found } from "../utils/errors.js";
+import { to_user_view, USER_COLUMNS, type UserRow } from "../utils/user_view.js";
 import { id_param, parse_body } from "../utils/validation.js";
 
 export const user_router = Router();
@@ -15,10 +16,8 @@ const update_schema = z.object({
 });
 
 user_router.get("/", (_req, res) => {
-  const users = db
-    .prepare("SELECT id, name, email, role, is_active, created_at FROM users ORDER BY created_at DESC, id DESC")
-    .all();
-  res.json({ users });
+  const rows = db.prepare(`SELECT ${USER_COLUMNS} FROM users ORDER BY created_at DESC, id DESC`).all() as UserRow[];
+  res.json({ users: rows.map(to_user_view) });
 });
 
 user_router.put("/:id", (req, res) => {
@@ -31,5 +30,5 @@ user_router.put("/:id", (req, res) => {
     body.role, body.is_active ? 1 : 0, id
   );
   if (!body.is_active) db.prepare("DELETE FROM sessions WHERE user_id = ?").run(id);
-  res.json({ user: db.prepare("SELECT id, name, email, role, is_active, created_at FROM users WHERE id = ?").get(id) });
+  res.json({ user: to_user_view(db.prepare(`SELECT ${USER_COLUMNS} FROM users WHERE id = ?`).get(id) as UserRow) });
 });

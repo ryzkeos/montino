@@ -94,4 +94,11 @@ export const create_schema = (): void => {
     CREATE INDEX IF NOT EXISTS idx_scene_characters_scene ON scene_characters(scene_id);
     CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
   `);
+
+  const columns = db.prepare("PRAGMA table_info(users)").all() as { name: string }[];
+  if (!columns.some((column) => column.name === "avatar")) {
+    db.exec("ALTER TABLE users ADD COLUMN avatar BLOB");
+    db.exec("ALTER TABLE users ADD COLUMN avatar_mime TEXT");
+    db.exec("ALTER TABLE users ADD COLUMN avatar_updated_at TEXT");
+  }
 };
