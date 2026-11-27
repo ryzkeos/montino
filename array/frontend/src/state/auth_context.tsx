@@ -8,6 +8,7 @@ interface AuthApi {
   ready: boolean;
   login: (username: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  update_user: (user: User) => void;
 }
 
 const AuthContext = createContext<AuthApi | null>(null);
@@ -45,7 +46,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const value = useMemo(() => ({ user, ready, login, logout }), [user, ready, login, logout]);
+  const update_user = useCallback((next: User) => set_user(next), []);
+
+  const value = useMemo(() => ({ user, ready, login, logout, update_user }), [user, ready, login, logout, update_user]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

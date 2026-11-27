@@ -1,6 +1,14 @@
 import { z } from 'zod';
 import { AppError } from './app_error.js';
 
+export const optional_email = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .max(120, 'Use 120 Characters Or Fewer')
+  .refine((value) => value === '' || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value), 'Enter A Valid Email')
+  .default('');
+
 export function parse_input<T extends z.ZodTypeAny>(schema: T, data: unknown): z.infer<T> {
   const result = schema.safeParse(data);
   if (result.success) return result.data;

@@ -14,8 +14,6 @@ interface NavItem {
 
 const ITEMS: NavItem[] = [
   { to: '/', label: 'Dashboard', icon: 'dashboard', roles: ['admin', 'attendant'], end: true },
-  { to: '/entry', label: 'Entry', icon: 'entry', roles: ['admin', 'attendant'] },
-  { to: '/exit', label: 'Exit', icon: 'exit', roles: ['admin', 'attendant'] },
   { to: '/vehicles', label: 'Vehicles', icon: 'car', roles: ['admin', 'attendant'] },
   { to: '/transactions', label: 'Transactions', icon: 'receipt', roles: ['admin', 'attendant'] },
   { to: '/admin/users', label: 'Users', icon: 'users', roles: ['admin'] },
