@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { Banner } from "../components/common/Banner";
 import { Button } from "../components/common/Button";
 import { ConfirmDialog } from "../components/common/ConfirmDialog";
 import { EmptyState } from "../components/common/EmptyState";
@@ -176,7 +175,7 @@ export const FilmPage = () => {
     { label: "Levels", short: "Levels", value: stats.height },
     { label: "Settings", short: "Settings", value: stats.by_type.setting },
     { label: "Scenes", short: "Scenes", value: stats.by_type.scene },
-    { label: "Characters", short: "Cast", value: stats.by_type.character },
+    { label: "Appearances", short: "Roles", value: stats.by_type.character },
   ];
 
   return (
@@ -190,11 +189,6 @@ export const FilmPage = () => {
           </li>
         ))}
       </ul>
-      <Banner kind={stats.meets_minimum ? "success" : "warning"}>
-        {stats.meets_minimum
-          ? `This tree has ${stats.total_nodes} nodes and meets the minimum of ${stats.minimum_nodes}.`
-          : `This tree has ${stats.total_nodes} nodes. Add ${stats.minimum_nodes - stats.total_nodes} more to reach the minimum of ${stats.minimum_nodes}.`}
-      </Banner>
       <div className="film_grid">
         <section className="card" aria-label="Story Structure">
           <SectionHead title="Story Structure" note={`${stats.total_nodes} Nodes`} />
