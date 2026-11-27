@@ -1,6 +1,6 @@
 import { NODE_TYPE_ICON, NODE_TYPE_LABEL } from "../../config/constants";
 import { humanize } from "../../shared/utils/format_text";
-import { format_date, format_minutes, format_text_value } from "../../shared/utils/formatters";
+import { format_date, format_minutes, format_seconds, format_text_value } from "../../shared/utils/formatters";
 import type { Film, StoryNode } from "../../types";
 import { Button } from "../common/Button";
 import { Icon } from "../common/Icon";
@@ -9,10 +9,13 @@ import { Marquee } from "../common/Marquee";
 import { Tag } from "../common/Tag";
 
 export type NodeAction =
-  | "add_setting" | "cast" | "edit_film" | "delete_film"
-  | "add_scene" | "edit_setting" | "delete_setting"
-  | "add_appearance" | "edit_scene" | "delete_scene"
-  | "edit_appearance" | "edit_character" | "remove_appearance";
+  | "cast" | "edit_film" | "delete_film" | "add_act"
+  | "edit_act" | "delete_act" | "add_setting"
+  | "edit_setting" | "delete_setting" | "add_scene"
+  | "edit_scene" | "delete_scene" | "add_shot"
+  | "edit_shot" | "delete_shot" | "add_appearance"
+  | "edit_appearance" | "edit_character" | "remove_appearance" | "add_line"
+  | "edit_line" | "delete_line";
 
 interface Row {
   label: string;
@@ -41,6 +44,13 @@ const build_rows = (node: StoryNode, film: Film): Row[] => {
       { label: "Synopsis", value: format_text_value(film.synopsis), long: true },
     ];
   }
+  if (node.type === "act") {
+    return [
+      { label: "Act Number", value: format_text_value(f.act_number) },
+      { label: "Settings", value: String(node.children.length) },
+      { label: "Summary", value: format_text_value(f.summary), long: true },
+    ];
+  }
   if (node.type === "setting") {
     return [
       { label: "Type", value: humanize(node.tag) },
@@ -56,14 +66,32 @@ const build_rows = (node: StoryNode, film: Film): Row[] => {
       { label: "Time of Day", value: humanize(String(f.time_of_day ?? "")) },
       { label: "Duration", value: format_minutes(typeof f.duration_minutes === "number" ? f.duration_minutes : null) },
       { label: "Shoot Date", value: format_date(String(f.shoot_date ?? "")) },
-      { label: "Characters", value: String(node.children.length) },
+      { label: "Shots", value: String(node.children.length) },
       { label: "Summary", value: format_text_value(f.summary), long: true },
+    ];
+  }
+  if (node.type === "shot") {
+    return [
+      { label: "Shot Number", value: format_text_value(f.shot_number) },
+      { label: "Shot Type", value: humanize(String(f.shot_type ?? "")) },
+      { label: "Camera", value: humanize(String(f.camera_movement ?? "")) },
+      { label: "Duration", value: format_seconds(typeof f.duration_seconds === "number" ? f.duration_seconds : null) },
+      { label: "Characters", value: String(node.children.length) },
+      { label: "Description", value: format_text_value(f.description), long: true },
+    ];
+  }
+  if (node.type === "line") {
+    return [
+      { label: "Character", value: format_text_value(f.character_name) },
+      { label: "Delivery", value: humanize(String(f.delivery ?? "")) },
+      { label: "Line", value: format_text_value(f.text), long: true },
     ];
   }
   return [
     { label: "Actor", value: format_text_value(f.actor_name) },
     { label: "Age", value: format_text_value(f.age) },
-    { label: "Role in Scene", value: format_text_value(f.role_in_scene) },
+    { label: "Action", value: format_text_value(f.action), long: true },
+    { label: "Lines", value: String(node.children.length) },
     { label: "Notes", value: format_text_value(f.notes), long: true },
     { label: "Description", value: format_text_value(f.description), long: true },
   ];
@@ -94,10 +122,17 @@ export const NodeDetail = ({ node, film, path, can_edit, on_action }: NodeDetail
         <div className="node_actions">
           {node.type === "film" ? (
             <>
-              <Button grow variant="primary" icon="plus" short_label="Setting" onClick={() => on_action("add_setting")}>Add Setting</Button>
+              <Button grow variant="primary" icon="plus" short_label="Act" onClick={() => on_action("add_act")}>Add Act</Button>
               <Button grow icon="users" onClick={() => on_action("cast")}>Cast</Button>
               <IconButton icon="edit" label="Edit Film" onClick={() => on_action("edit_film")} />
               <IconButton icon="trash" label="Delete Film" danger onClick={() => on_action("delete_film")} />
+            </>
+          ) : null}
+          {node.type === "act" ? (
+            <>
+              <Button grow variant="primary" icon="plus" short_label="Setting" onClick={() => on_action("add_setting")}>Add Setting</Button>
+              <IconButton icon="edit" label="Edit Act" onClick={() => on_action("edit_act")} />
+              <IconButton icon="trash" label="Delete Act" danger onClick={() => on_action("delete_act")} />
             </>
           ) : null}
           {node.type === "setting" ? (
@@ -109,16 +144,30 @@ export const NodeDetail = ({ node, film, path, can_edit, on_action }: NodeDetail
           ) : null}
           {node.type === "scene" ? (
             <>
-              <Button grow variant="primary" icon="plus" short_label="Character" onClick={() => on_action("add_appearance")}>Add Character</Button>
+              <Button grow variant="primary" icon="plus" short_label="Shot" onClick={() => on_action("add_shot")}>Add Shot</Button>
               <IconButton icon="edit" label="Edit Scene" onClick={() => on_action("edit_scene")} />
               <IconButton icon="trash" label="Delete Scene" danger onClick={() => on_action("delete_scene")} />
             </>
           ) : null}
+          {node.type === "shot" ? (
+            <>
+              <Button grow variant="primary" icon="plus" short_label="Character" onClick={() => on_action("add_appearance")}>Add Character</Button>
+              <IconButton icon="edit" label="Edit Shot" onClick={() => on_action("edit_shot")} />
+              <IconButton icon="trash" label="Delete Shot" danger onClick={() => on_action("delete_shot")} />
+            </>
+          ) : null}
           {node.type === "character" ? (
             <>
-              <Button grow variant="primary" icon="edit" short_label="Appearance" onClick={() => on_action("edit_appearance")}>Edit Appearance</Button>
-              <Button grow icon="user" short_label="Character" onClick={() => on_action("edit_character")}>Edit Character</Button>
-              <IconButton icon="trash" label="Remove From Scene" danger onClick={() => on_action("remove_appearance")} />
+              <Button grow variant="primary" icon="plus" short_label="Line" onClick={() => on_action("add_line")}>Add Line</Button>
+              <IconButton icon="edit" label="Edit Appearance" onClick={() => on_action("edit_appearance")} />
+              <IconButton icon="user" label="Edit Character" onClick={() => on_action("edit_character")} />
+              <IconButton icon="trash" label="Remove From Shot" danger onClick={() => on_action("remove_appearance")} />
+            </>
+          ) : null}
+          {node.type === "line" ? (
+            <>
+              <Button grow variant="primary" icon="edit" short_label="Edit" onClick={() => on_action("edit_line")}>Edit Line</Button>
+              <IconButton icon="trash" label="Delete Line" danger onClick={() => on_action("delete_line")} />
             </>
           ) : null}
         </div>

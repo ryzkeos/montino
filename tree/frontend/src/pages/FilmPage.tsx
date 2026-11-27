@@ -12,7 +12,7 @@ import { Skeleton } from "../components/common/Skeleton";
 import { Tag } from "../components/common/Tag";
 import { CastModal } from "../components/tree/CastModal";
 import {
-  AppearanceFormModal, CharacterFormModal, FilmFormModal, SceneFormModal, SettingFormModal,
+  ActFormModal, AppearanceFormModal, CharacterFormModal, FilmFormModal, LineFormModal, SceneFormModal, SettingFormModal, ShotFormModal,
 } from "../components/tree/forms";
 import { NodeDetail, type NodeAction } from "../components/tree/NodeDetail";
 import { TraversalList } from "../components/tree/TraversalList";
@@ -31,9 +31,12 @@ type Dialog =
   | { type: "edit_film" }
   | { type: "delete_film" }
   | { type: "cast" }
-  | { type: "setting"; node?: StoryNode }
+  | { type: "act"; node?: StoryNode }
+  | { type: "setting"; act_id: number; node?: StoryNode }
   | { type: "scene"; setting_id: number; node?: StoryNode }
-  | { type: "appearance"; scene: StoryNode; options: SelectOption[]; node?: StoryNode }
+  | { type: "shot"; scene_id: number; node?: StoryNode }
+  | { type: "appearance"; shot: StoryNode; options: SelectOption[]; node?: StoryNode }
+  | { type: "line"; appearance_id: number; node?: StoryNode }
   | { type: "character"; character: Character }
   | { type: "delete_node"; node: StoryNode };
 
@@ -47,9 +50,12 @@ const find_path = (root: StoryNode, id: string): StoryNode[] => {
 };
 
 const DELETE_COPY: Record<string, { title: string; label: string; done: string; extra: string }> = {
-  setting: { title: "Delete Setting", label: "Delete Setting", done: "Setting deleted.", extra: "Every scene inside it and their appearances will be deleted too." },
-  scene: { title: "Delete Scene", label: "Delete Scene", done: "Scene deleted.", extra: "Its character appearances will be removed." },
-  character: { title: "Remove From Scene", label: "Remove Character", done: "Character removed from scene.", extra: "The character stays in the cast." },
+  act: { title: "Delete Act", label: "Delete Act", done: "Act deleted.", extra: "Every setting, scene, shot, and line inside it will be deleted too." },
+  setting: { title: "Delete Setting", label: "Delete Setting", done: "Setting deleted.", extra: "Every scene, shot, and line inside it will be deleted too." },
+  scene: { title: "Delete Scene", label: "Delete Scene", done: "Scene deleted.", extra: "Its shots and lines will be deleted too." },
+  shot: { title: "Delete Shot", label: "Delete Shot", done: "Shot deleted.", extra: "Its characters and lines will be removed." },
+  character: { title: "Remove From Shot", label: "Remove Character", done: "Character removed from shot.", extra: "Their lines in this shot are deleted. The character stays in the cast." },
+  line: { title: "Delete Line", label: "Delete Line", done: "Line deleted.", extra: "" },
 };
 
 export const FilmPage = () => {
@@ -91,14 +97,21 @@ export const FilmPage = () => {
 
   const on_action = async (action: NodeAction) => {
     if (!selected || !root) return;
+    const parent = path[path.length - 2];
     if (action === "edit_film") set_dialog({ type: "edit_film" });
     else if (action === "delete_film") set_dialog({ type: "delete_film" });
     else if (action === "cast") set_dialog({ type: "cast" });
-    else if (action === "add_setting") set_dialog({ type: "setting" });
-    else if (action === "edit_setting") set_dialog({ type: "setting", node: selected });
+    else if (action === "add_act") set_dialog({ type: "act" });
+    else if (action === "edit_act") set_dialog({ type: "act", node: selected });
+    else if (action === "add_setting") set_dialog({ type: "setting", act_id: selected.ref_id });
+    else if (action === "edit_setting") set_dialog({ type: "setting", act_id: Number(selected.fields.act_id), node: selected });
     else if (action === "add_scene") set_dialog({ type: "scene", setting_id: selected.ref_id });
     else if (action === "edit_scene") set_dialog({ type: "scene", setting_id: Number(selected.fields.setting_id), node: selected });
-    else if (action === "delete_setting" || action === "delete_scene" || action === "remove_appearance") set_dialog({ type: "delete_node", node: selected });
+    else if (action === "add_shot") set_dialog({ type: "shot", scene_id: selected.ref_id });
+    else if (action === "edit_shot") set_dialog({ type: "shot", scene_id: Number(selected.fields.scene_id), node: selected });
+    else if (action === "add_line") set_dialog({ type: "line", appearance_id: selected.ref_id });
+    else if (action === "edit_line") set_dialog({ type: "line", appearance_id: Number(selected.fields.appearance_id), node: selected });
+    else if (["delete_act", "delete_setting", "delete_scene", "delete_shot", "remove_appearance", "delete_line"].includes(action)) set_dialog({ type: "delete_node", node: selected });
     else if (action === "edit_character") {
       set_dialog({
         type: "character",
@@ -110,18 +123,17 @@ export const FilmPage = () => {
         },
       });
     } else if (action === "edit_appearance") {
-      const scene = path[path.length - 2];
-      if (scene) set_dialog({ type: "appearance", scene, options: [], node: selected });
+      if (parent) set_dialog({ type: "appearance", shot: parent, options: [], node: selected });
     } else if (action === "add_appearance") {
       try {
         const cast = await film_service.characters(film_id);
         const used = new Set(selected.children.map((child) => Number(child.fields.character_id)));
         const options = cast.characters.filter((c) => !used.has(c.id)).map((c) => ({ value: String(c.id), label: c.name }));
         if (options.length === 0) {
-          toast.push("Every character is already in this scene. Add a new character in Cast.", "info");
+          toast.push("Every character is already in this shot. Add a new character in Cast.", "info");
           set_dialog({ type: "cast" });
         } else {
-          set_dialog({ type: "appearance", scene: selected, options });
+          set_dialog({ type: "appearance", shot: selected, options });
         }
       } catch {
         toast.push("Could not load the cast. Try again.", "error");
@@ -139,8 +151,11 @@ export const FilmPage = () => {
     }
     if (dialog.type !== "delete_node") return;
     const { node } = dialog;
-    if (node.type === "setting") await film_service.remove_setting(node.ref_id);
+    if (node.type === "act") await film_service.remove_act(node.ref_id);
+    else if (node.type === "setting") await film_service.remove_setting(node.ref_id);
     else if (node.type === "scene") await film_service.remove_scene(node.ref_id);
+    else if (node.type === "shot") await film_service.remove_shot(node.ref_id);
+    else if (node.type === "line") await film_service.remove_line(node.ref_id);
     else await film_service.remove_appearance(node.ref_id);
     toast.push(DELETE_COPY[node.type].done, "success");
     set_dialog(null);
@@ -169,13 +184,13 @@ export const FilmPage = () => {
 
   const { film, stats, traversal } = data;
   const delete_copy = dialog?.type === "delete_node" ? DELETE_COPY[dialog.node.type] : null;
-  const scene_settings = root.children.map((setting) => ({ value: String(setting.ref_id), label: setting.title }));
+  const scene_settings = root.children.flatMap((act) => act.children.map((setting) => ({ value: String(setting.ref_id), label: setting.title })));
   const tiles = [
     { label: "Total Nodes", short: "Nodes", value: stats.total_nodes },
     { label: "Levels", short: "Levels", value: stats.height },
-    { label: "Settings", short: "Settings", value: stats.by_type.setting },
+    { label: "Acts", short: "Acts", value: stats.by_type.act },
     { label: "Scenes", short: "Scenes", value: stats.by_type.scene },
-    { label: "Appearances", short: "Roles", value: stats.by_type.character },
+    { label: "Shots", short: "Shots", value: stats.by_type.shot },
   ];
 
   return (
@@ -208,7 +223,7 @@ export const FilmPage = () => {
             {view === "level" ? <TraversalList items={traversal.breadth_first} selected_id={selected.id} on_select={set_selected_id} /> : null}
           </div>
           {root.children.length === 0 ? (
-            <EmptyState title="No Settings Yet" body={can_edit ? "Select the film and add the first setting." : "A writer or admin can add settings."} icon="map_pin" />
+            <EmptyState title="No Acts Yet" body={can_edit ? "Select the film and add the first act." : "A writer or admin can add acts."} icon="layers" />
           ) : null}
         </section>
         <section className="card" aria-label="Node Details">
@@ -219,13 +234,16 @@ export const FilmPage = () => {
 
       {dialog?.type === "edit_film" ? <FilmFormModal film={film} on_close={close} on_saved={saved} /> : null}
       {dialog?.type === "cast" ? <CastModal film_id={film_id} can_edit={can_edit} on_close={close} on_changed={story.reload} /> : null}
-      {dialog?.type === "setting" ? <SettingFormModal film_id={film_id} node={dialog.node} on_close={close} on_saved={saved} /> : null}
+      {dialog?.type === "act" ? <ActFormModal film_id={film_id} node={dialog.node} on_close={close} on_saved={saved} /> : null}
+      {dialog?.type === "setting" ? <SettingFormModal act_id={dialog.act_id} node={dialog.node} on_close={close} on_saved={saved} /> : null}
       {dialog?.type === "scene" ? (
         <SceneFormModal film_id={film_id} setting_id={dialog.setting_id} settings={scene_settings} node={dialog.node} on_close={close} on_saved={saved} />
       ) : null}
+      {dialog?.type === "shot" ? <ShotFormModal scene_id={dialog.scene_id} node={dialog.node} on_close={close} on_saved={saved} /> : null}
       {dialog?.type === "appearance" ? (
-        <AppearanceFormModal scene_id={dialog.scene.ref_id} options={dialog.options} node={dialog.node} on_close={close} on_saved={saved} />
+        <AppearanceFormModal shot_id={dialog.shot.ref_id} options={dialog.options} node={dialog.node} on_close={close} on_saved={saved} />
       ) : null}
+      {dialog?.type === "line" ? <LineFormModal appearance_id={dialog.appearance_id} node={dialog.node} on_close={close} on_saved={saved} /> : null}
       {dialog?.type === "character" ? <CharacterFormModal film_id={film_id} character={dialog.character} on_close={close} on_saved={saved} /> : null}
       <ConfirmDialog
         open={dialog?.type === "delete_film" || dialog?.type === "delete_node"}

@@ -1,25 +1,28 @@
-# Storyroot
+# Story Root
 
 Film story directory for DSA proposals.
 
 ## About
 
-Storyroot turns a film into a navigable tree. The film is the root, settings branch from it, scenes sit under each setting, and characters appear under each scene. Writers build and edit the tree, viewers read it, and admins manage users. Every tree shows its node count. The story can also be read in depth first order and level order, which are the two standard tree traversals.
-
-Roles:
-
-- admin: everything a writer can do, plus manage user roles and access
-- writer: create, edit, and delete films, settings, scenes, characters, and appearances
-- viewer: read only (default for new sign ups)
-
-Every user can upload a profile photo from the profile page. It is cropped to a square, resized to 256 pixels in the browser, and stored in the sqlite database.
+Story Root turns a film into a tree that is seven levels deep. Writers build and edit it, viewers read it, and admins manage users. Every tree shows its node count and its depth. The story can also be read in depth first order and level order, which are the two standard tree traversals.
 
 Tree levels:
 
 1. film
-2. setting (interior, exterior, mixed)
-3. scene (number, title, time of day, duration, shoot date, status, summary)
-4. character appearance (role in scene, notes, linked to a film cast member)
+2. act (number, title, summary)
+3. setting (interior, exterior, mixed, with place and time period)
+4. scene (number, title, time of day, duration, shoot date, status, summary)
+5. shot (number, type, camera movement, duration, description)
+6. character in the shot (what they do, notes, linked to a film cast member)
+7. line (what they say and how)
+
+Roles:
+
+- admin: everything a writer can do, plus manage user roles and access
+- writer: create, edit, and delete films and everything inside them
+- viewer: read only (default for new sign ups)
+
+Every user can upload a profile photo and change their name, email, and password from the profile page. Changing the email asks for the current password.
 
 ## Installation
 
@@ -48,7 +51,7 @@ npm run seed
 npm run dev
 ```
 
-`npm run seed` creates the admin and three demo films, each with at least 7 nodes. Skip it for an empty database.
+`npm run seed` creates the admin and three demo films, each seven levels deep (23 to 29 nodes). Skip it for an empty database.
 
 Frontend (port 5173, proxies `/api` to the backend):
 
@@ -89,5 +92,6 @@ Published: November 27, 2026
 
 ## Version History
 
+- v0.3: seven level tree (acts, shots, lines), editable email
 - v0.2: profile photo upload
 - v0.1: tree module with roles, sqlite storage, story tree view, and shared components

@@ -18,6 +18,9 @@ export const format_minutes = (value: number | null | undefined): string => {
   return minutes === 0 ? `${hours} h` : `${hours} h ${minutes} min`;
 };
 
+export const format_seconds = (value: number | null | undefined): string =>
+  typeof value === "number" && Number.isFinite(value) ? `${value} sec` : PLACEHOLDER;
+
 export const format_text_value = (value: string | number | null | undefined): string => {
   if (value === null || value === undefined || value === "") return PLACEHOLDER;
   return String(value);

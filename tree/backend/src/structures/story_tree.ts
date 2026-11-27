@@ -91,7 +91,7 @@ export class StoryTree {
   }
 
   count_by_type(): Record<NodeType, number> {
-    const counts: Record<NodeType, number> = { film: 0, setting: 0, scene: 0, character: 0 };
+    const counts: Record<NodeType, number> = { film: 0, act: 0, setting: 0, scene: 0, shot: 0, character: 0, line: 0 };
     for (const item of this.depth_first()) counts[item.type] += 1;
     return counts;
   }

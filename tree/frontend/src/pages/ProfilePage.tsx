@@ -21,6 +21,8 @@ export const ProfilePage = () => {
   const profile = use_submit();
   const password = use_submit();
   const [name, set_name] = useState(user?.name ?? "");
+  const [email, set_email] = useState(user?.email ?? "");
+  const [email_password, set_email_password] = useState("");
   const [passwords, set_passwords] = useState({ current: "", next: "", confirm: "" });
   const [confirm_error, set_confirm_error] = useState("");
   const [help, set_help] = useState(false);
@@ -57,8 +59,10 @@ export const ProfilePage = () => {
 
   const save_profile = async () => {
     const ok = await profile.submit(async () => {
-      const result = await auth_service.update_profile(name);
+      const result = await auth_service.update_profile(name, email, email_password);
       set_user(result.user);
+      set_email(result.user.email);
+      set_email_password("");
     });
     if (ok) toast.push("Profile updated.", "success");
   };
@@ -97,7 +101,10 @@ export const ProfilePage = () => {
           {photo.errors.image ? <Banner kind="error">{photo.errors.image}</Banner> : null}
           <form noValidate onSubmit={(event) => { event.preventDefault(); void save_profile(); }}>
             <TextField label="Name" value={name} on_change={set_name} error={profile.errors.name} max_length={80} />
-            <TextField label="Email" type="email" value={user.email} on_change={() => undefined} disabled />
+            <TextField label="Email" type="email" value={email} on_change={set_email} error={profile.errors.email} auto_complete="email" />
+            {email.trim().toLowerCase() !== user.email ? (
+              <PasswordField label="Password to Confirm" value={email_password} on_change={set_email_password} error={profile.errors.current_password} auto_complete="current-password" />
+            ) : null}
             <p className="profile_joined">Joined {format_date(user.created_at)}</p>
             {profile.message ? <Banner kind="error">{profile.message}</Banner> : null}
             <div className="form_actions"><Button variant="primary" type="submit" loading={profile.loading}>Save Changes</Button></div>

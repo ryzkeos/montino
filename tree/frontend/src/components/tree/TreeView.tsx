@@ -99,7 +99,7 @@ export const TreeView = ({ root, selected_id, on_select }: TreeViewProps) => {
             aria-expanded={has_children ? !collapsed.has(node.id) : undefined}
             tabIndex={node.id === focus_id ? 0 : -1}
             className={`tree_row${is_selected ? " tree_row_selected" : ""}`}
-            style={{ paddingInlineStart: `calc(var(--space_2) + ${(item.level - 1) * 1.25}rem)` }}
+            style={{ paddingInlineStart: `calc(var(--space_2) + ${item.level - 1} * var(--tree_indent))` }}
             onClick={() => on_select(node.id)}
             onKeyDown={(event) => on_key_down(event, index)}
           >

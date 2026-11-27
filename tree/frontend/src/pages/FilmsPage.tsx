@@ -69,15 +69,16 @@ export const FilmsPage = () => {
           <EmptyState title="No Matches" body="Change the search or status filter." icon="search" />
         ) : null}
         {films.status === "success" && visible.length > 0 ? (
-          <TableWrapper label="Films" min_width="54rem">
+          <TableWrapper label="Films" min_width="60rem">
             <thead>
               <tr>
                 <th scope="col">Title</th>
                 <th scope="col">Genre</th>
                 <th scope="col">Status</th>
                 <th scope="col">Director</th>
-                <th scope="col">Settings</th>
+                <th scope="col">Acts</th>
                 <th scope="col">Scenes</th>
+                <th scope="col">Shots</th>
                 <th scope="col">Characters</th>
                 <th scope="col">Updated</th>
               </tr>
@@ -89,8 +90,9 @@ export const FilmsPage = () => {
                   <td title={film.genre}>{format_text_value(film.genre)}</td>
                   <td><Tag value={film.status} /></td>
                   <td title={film.director_name}>{format_text_value(film.director_name)}</td>
-                  <td>{format_number(film.setting_count)}</td>
+                  <td>{format_number(film.act_count)}</td>
                   <td>{format_number(film.scene_count)}</td>
+                  <td>{format_number(film.shot_count)}</td>
                   <td>{format_number(film.character_count)}</td>
                   <td>{format_date(film.updated_at)}</td>
                 </tr>
