@@ -1,7 +1,7 @@
 import type { NodeType } from "../types";
 
-export const APP_NAME = "Montino";
-export const THEME_KEY = "montino_theme";
+export const APP_NAME = "Storyroot";
+export const THEME_KEY = "storyroot_theme";
 export const MIN_TREE_NODES = 7;
 
 export const FILM_STATUS_OPTIONS = ["draft", "pre_production", "shooting", "post_production", "released"];
