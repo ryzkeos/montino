@@ -1,10 +1,10 @@
-# Montino Tree
+# Storyroot
 
 Film story directory for DSA proposals.
 
 ## About
 
-Montino Tree turns a film into a navigable tree. The film is the root, settings branch from it, scenes sit under each setting, and characters appear under each scene. Writers build and edit the tree, viewers read it, and admins manage users. Every tree shows its node count and checks it against the minimum of 7 nodes. The story can also be read in depth first order and level order, which are the two standard tree traversals.
+Storyroot turns a film into a navigable tree. The film is the root, settings branch from it, scenes sit under each setting, and characters appear under each scene. Writers build and edit the tree, viewers read it, and admins manage users. Every tree shows its node count. The story can also be read in depth first order and level order, which are the two standard tree traversals.
 
 Roles:
 
@@ -48,7 +48,7 @@ npm run seed
 npm run dev
 ```
 
-`npm run seed` creates the admin and one demo film with 11 nodes. Skip it for an empty database.
+`npm run seed` creates the admin and three demo films, each with at least 7 nodes. Skip it for an empty database.
 
 Frontend (port 5173, proxies `/api` to the backend):
 
