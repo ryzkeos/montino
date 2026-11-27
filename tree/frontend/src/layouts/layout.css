@@ -1,0 +1,35 @@
+.app_header {
+  position: sticky; top: 0; z-index: var(--z_sticky); display: flex; align-items: center; justify-content: space-between; flex-wrap: nowrap;
+  gap: var(--space_3); height: var(--header_height); padding: env(safe-area-inset-top, 0px) var(--space_4) 0;
+  box-sizing: content-box; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(10px);
+  border-bottom: var(--border_width) solid var(--border);
+}
+.app_header_brand { display: inline-flex; align-items: center; gap: var(--space_2); min-width: 0; color: var(--text); text-decoration: none; }
+.app_header_brand_name { font-family: var(--font_display); font-size: var(--text_section); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app_header_actions { display: flex; align-items: center; gap: var(--space_2); flex: none; flex-wrap: nowrap; }
+.app_main { width: min(100%, 80rem); margin-inline: auto; padding: var(--space_5) var(--space_4) var(--space_6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space_5); align-content: start; outline: none; }
+
+.profile_menu { position: relative; }
+.profile_menu_trigger {
+  display: flex; align-items: center; gap: var(--space_2); height: var(--touch_target); padding: 0 var(--space_2) 0 var(--space_3);
+  background: transparent; border: 0; border-inline-start: var(--border_width) solid var(--border); border-radius: 0; color: var(--text);
+}
+.profile_menu_avatar {
+  display: grid; place-items: center; width: 2rem; aspect-ratio: 1 / 1; border-radius: 50%;
+  background: var(--accent); color: var(--accent_text); font-size: var(--text_caption); font-weight: 700;
+}
+.profile_menu_name { max-width: 10rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile_menu_list {
+  position: absolute; inset-inline-end: 0; top: calc(100% + var(--space_2)); z-index: var(--z_menu); min-width: 12rem; padding: var(--space_1);
+  background: var(--surface); border: var(--border_width) solid var(--border); border-radius: var(--radius_md); box-shadow: var(--shadow_md);
+}
+.profile_menu_item {
+  display: flex; align-items: center; gap: var(--space_2); width: 100%; min-height: var(--touch_target); padding: 0 var(--space_3);
+  background: transparent; border: 0; border-radius: var(--radius_sm); text-align: left; color: var(--text);
+}
+.profile_menu_item:hover, .profile_menu_item:focus-visible { background: var(--surface_2); }
+
+@media (max-width: 40rem) {
+  .profile_menu_name { display: none; }
+  .app_main { padding-top: var(--space_4); }
+}
