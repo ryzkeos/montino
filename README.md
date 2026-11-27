@@ -1,29 +1,32 @@
 # Montino
 
-The Montino Tree project: a film story directory built on a tree structure.
+Two Data Structures and Algorithms projects: Storyroot, a film story tree, and Ayala Parking, an array based parking system.
 
 ## About
 
-This repository holds Montino Tree, a film story directory for the Data Structures and Algorithms proposals. A film is the root, the settings branch from it, the scenes sit under each setting and the characters appear under each scene. Writers build and edit the tree, viewers read it and admins manage the users. The whole project lives in the tree folder: the backend with the tree module and the roles, the frontend with the story tree view, and the shared components that both sides use.
+This repository holds two projects for the Montino section.
 
-Every tree shows its node count and checks it against the minimum of seven nodes. The story can also be read in depth first order and in level order, which are the two standard tree traversals. The four levels are the film, the setting with its interior, exterior or mixed kind, the scene with the number, the title, the time of day, the duration, the shoot date, the status and the summary, and the character appearance with the role in the scene, the notes and the link to a film cast member.
+The Tree project is Storyroot, a film story directory. A film is the root, the settings branch from it, the scenes sit under each setting and the characters appear under each scene. Writers build and edit the tree, viewers read it and admins manage the users. Every tree shows its node count, the story can be read in depth first order and in level order, and the seed script fills the database with three films. It lives in the tree folder.
 
-The roles are admin, writer and viewer, and they are enforced by the backend. The admin can do everything a writer can do and also manages the user roles. The writer creates, edits and deletes the films, the settings, the scenes, the characters and the appearances. The viewer reads only and is the default for a new sign up.
+The Array project is Ayala Parking, a parking management system for a mall. An attendant issues a ticket when a vehicle enters and collects the payment when it leaves, and every parking area is a fixed array of numbered slots where each new vehicle takes the first free slot in the matching area. The roles are attendant and admin, the payment covers the grace period, the hourly rates, the daily maximum, the lost ticket fee and the discounts, and the receipt is an official receipt with print support. It lives in the array folder.
+
+Both use the same shape. The backend is Node and Express with TypeScript over a local SQLite file, the frontend is React, TypeScript and Vite, and the roles are enforced by the backend only. The frontend proxies the api to the backend, so another device on the same network needs one address only.
 
 ## Credits
 
 - Author: ryzkeos
 - Published: November 27, 2026
 - Course: Data Structures and Algorithms, BSIT 2-7
+- Part of the Arkeos ecosystem
 - Built with: React, TypeScript, Vite, Node.js, Express, SQLite, Zod
 
 ## Version history
 
 ### v0.1 (2026-11-27)
 
-- Added the tree module with the roles, the SQLite storage and the story tree view.
-- Added the backend, the frontend and the shared components.
+- Added Storyroot, the tree project, with the tree module, the roles, the SQLite storage and the story tree view.
+- Added Ayala Parking, the array project, with the roles, the tickets, the payments, the receipts, the areas, the rates, the settings and the activity log.
 
 ### v0.2 (2026-11-27)
 
-- Added the profile photo upload, cropped to a square and resized to 256 pixels in the browser.
+- Added the profile photo upload to Storyroot, renamed the site to Storyroot and seeded three films.

@@ -4,56 +4,24 @@ Array based parking management for a mall.
 
 ## About
 
-Ayala Parking runs the entrance and exit of a mall parking lot. An attendant issues a ticket when a vehicle enters, and collects payment when it leaves. Every parking area is a fixed array of numbered slots, and the system gives each new vehicle the first free slot in the matching area.
+Ayala Parking runs the entrance and exit of a mall parking lot. An attendant issues a ticket when a vehicle enters and collects the payment when it leaves. Every parking area is a fixed array of numbered slots, and the system gives each new vehicle the first free slot in the matching area.
 
-Roles:
+The roles are attendant and admin, and they are enforced by the backend. The attendant issues the tickets, processes the exits and the payments and views their own transactions. The admin can do everything an attendant does and also manages the users, the vehicle types and the rates, the areas and the slots, the settings, the voided tickets and the activity log.
 
-- Attendant: issues tickets, processes exits and payments, views own transactions.
-- Admin: everything an attendant does, plus users, vehicle types and rates, areas and slots, settings, voiding tickets, and the activity log.
+The lot has a separate area per vehicle type: car, motorcycle, tricycle, van and more. A ticket at the entrance carries a unique number, the plate, the slot, the time in and the attendant. The payment at the exit covers the grace period, the hourly rates, the daily maximum, the lost ticket fee, the PWD and senior discount and the VAT, and it is taken by cash, GCash or card. The receipt is an official receipt with print support. The occupancy is shown live per area, and a slot can be blocked for maintenance.
 
-What it handles:
-
-- Separate areas per vehicle type (car, motorcycle, tricycle, van, and more)
-- Ticket at entrance with unique number, plate, slot, time in and attendant
-- Payment at exit with grace period, hourly rates, daily maximum, lost ticket fee, PWD and senior discount, VAT included, cash, GCash and card
-- Official receipts with print support
-- Live occupancy per area, with blocked slots for maintenance
-- Activity log of staff actions
-
-Stack: React, TypeScript, Vite on the frontend. Node, Express, TypeScript and SQLite on the backend. CORS is open to all origins.
-
-## Installation
-
-Requires Node 22.13 or newer.
-
-```
-cd backend
-npm install
-cp .env.example .env
-npm run dev
-```
-
-```
-cd frontend
-npm install
-npm run dev
-```
-
-On first start the backend creates the database in `backend/data`, default vehicle types, areas and settings, and one admin account. Set `SEED_ADMIN_PASSWORD` in `.env` before the first start, or read the generated password from the console. It is shown once.
-
-## Usage
-
-- Open `http://localhost:5173` and log in as admin.
-- Add attendants in Users, then adjust Rates, Areas and Settings.
-- Attendants use Entry to issue tickets and Exit to collect payment.
-- Other devices on the same network can open `http://<host_ip>:5173`. The frontend proxies `/api` to the backend on port 4000.
-- Money is stored in centavos. Times are stored in UTC and shown in the configured time zone.
+The money is stored in centavos. The times are stored in UTC and shown in the configured time zone. The frontend runs on port 5173 and proxies the api to the backend on port 4000, and the cors is open to all origins, so another device on the same network opens the app at the host address. On the first start the backend creates the database in backend/data with the default vehicle types, the areas, the settings and one admin account, and the seed admin password is either set in the env file or generated and shown once in the console.
 
 ## Credits
 
-Author: Eros
-Published: 2026-11-27
+- Author: ryzkeos
+- Published: November 27, 2026
+- Built with: React, TypeScript, Vite, Node.js, Express, SQLite
 
-## Version History
+## Version history
 
-- v0.1: first working version with roles, tickets, payments, receipts, areas, rates, settings and activity log
+### v0.1 (2026-11-27)
+
+- Added the roles, the tickets and the payments with the receipts.
+- Added the areas per vehicle type, the slot assignment, the rates and the settings.
+- Added the live occupancy, the blocked slots and the activity log.
