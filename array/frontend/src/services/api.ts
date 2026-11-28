@@ -11,7 +11,7 @@ export const auth_api = {
     request<{ user: User }>('/auth/login', { method: 'POST', body: { username, password }, skip_unauthorized: true }),
   logout: () => request<{ ok: boolean }>('/auth/logout', { method: 'POST', skip_unauthorized: true }),
   me: (signal?: Signal) => request<{ user: User }>('/auth/me', { signal, skip_unauthorized: true }),
-  update_profile: (body: { full_name: string; email: string }) =>
+  update_profile: (body: { full_name: string; username: string; email: string }) =>
     request<{ user: User }>('/auth/profile', { method: 'PATCH', body }),
   upload_avatar: (image: string) => request<{ user: User }>('/auth/avatar', { method: 'PUT', body: { image } }),
   remove_avatar: () => request<{ user: User }>('/auth/avatar', { method: 'DELETE' }),

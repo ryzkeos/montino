@@ -60,7 +60,7 @@ export function DashboardPage() {
       >
         {(data) => (
           <>
-            <Row justify="around" wrap>
+            <Row justify="around" wrap cards>
               <StatCard icon="car" label="Parked Now" value={format_number(data.stats.active_vehicles)} />
               <StatCard icon="parking" label="Free Slots" value={format_number(data.stats.available_slots)} />
               <StatCard icon="entry" label="Entries Today" value={format_number(data.stats.entries_today)} />
@@ -71,7 +71,7 @@ export function DashboardPage() {
               />
             </Row>
             <SectionHead title="Parking Areas" note={<SlotLegend />} />
-            <Row justify="center" wrap className="area_grid">
+            <Row justify="center" wrap cards className="area_grid">
               {data.areas.map((area) => {
                 const usable = Math.max(1, area.capacity - area.blocked);
                 const percent = Math.min(100, Math.round((area.occupied / usable) * 100));
