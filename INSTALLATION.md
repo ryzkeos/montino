@@ -52,6 +52,12 @@ Set `SEED_ADMIN_PASSWORD` in `array/backend/.env` before the first start. With a
 npm run dev
 ```
 
+To fill the system with demo data, stop the backend once the first start has finished and run this in `array/backend`:
+
+```bash
+npm run seed:demo
+```
+
 In a second terminal:
 
 ```bash
@@ -64,6 +70,7 @@ npm run dev
 - Frontend: http://localhost:6009
 - The first admin is created on the first start from `SEED_ADMIN_USERNAME` and `SEED_ADMIN_PASSWORD`.
 - The database is `backend/data/ayala_parking.sqlite`.
+- `npm run seed:demo` adds three attendants (`maria.santos`, `joel.reyes`, `ana.cruz`, password `attendant_123` or `DEMO_PASSWORD`), about 110 paid tickets over the last two weeks, 18 cars parked now and 3 voided tickets. It does nothing if tickets already exist.
 
 ## Montino Queue (queue)
 
