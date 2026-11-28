@@ -44,12 +44,6 @@
 .data_table tbody tr:hover td {
   background: var(--accent_soft);
 }
-.data_table_actions {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space_1);
-}
 .data_table_primary {
   font-weight: 600;
 }

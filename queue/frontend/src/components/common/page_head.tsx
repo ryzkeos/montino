@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { format_text } from '../../shared/utils/format_text';
 import { Marquee } from './marquee';
+import { Row } from './row';
 import './page_head.css';
 
 interface PageHeadProps {
@@ -18,7 +19,9 @@ export function PageHead({ title, subtitle, actions }: PageHeadProps) {
             <Marquee>{format_text(subtitle)}</Marquee>
           </div> : null}
       </div>
-      {actions ? <div className="page_head_actions">{actions}</div> : null}
+      {actions ? <div className="page_head_actions">
+          <Row justify="between">{actions}</Row>
+        </div> : null}
     </div>
   );
 }

@@ -32,15 +32,10 @@
 .list_skeleton_row:last-child {
   border-bottom: 0;
 }
-.card_skeleton {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space_3);
-}
 .card_skeleton_item {
   display: grid;
   gap: var(--space_3);
-  flex: 1 1 11rem;
+  min-width: calc(var(--touch_target) * 4);
   padding: var(--space_4);
   border: var(--border_width) solid var(--border);
   border-radius: var(--radius_l);

@@ -22,12 +22,6 @@
   outline: none;
   transition: border-color var(--duration_fast), box-shadow var(--duration_fast);
 }
-.text_field_input[type='date'],
-.text_field_input[type='time'] {
-  position: relative;
-  padding-right: 2.75rem;
-  text-align: left;
-}
 .text_field_textarea {
   height: auto;
   min-height: 6.5rem;

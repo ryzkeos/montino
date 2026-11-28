@@ -36,3 +36,7 @@ All three use the same shape. The backend is Node with TypeScript over a local S
 ### v0.3 (2026-11-27)
 
 - Added Montino Queue, the queue project, with the roles, the people, the movies, the bookings, the first in, first out queue and the assignment from the queue.
+
+### v0.4 (2026-11-28)
+
+- Queue: replaced the native date and time inputs with custom pickers and added the shared Row layout for rows of the same kind.

@@ -12,13 +12,3 @@
   align-items: start;
   gap: var(--space_3);
 }
-.filter_panel_actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--space_2);
-}
-@media (max-width: 40rem) {
-  .filter_panel_actions > * {
-    flex: 1 1 0;
-  }
-}

@@ -11,7 +11,3 @@
 .signup_row > * {
   flex: 1 1 10rem;
 }
-.signup_form > .button {
-  width: 100%;
-  margin-top: var(--space_2);
-}

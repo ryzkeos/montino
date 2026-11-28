@@ -8,6 +8,8 @@ Montino helps a film handler keep actor and director schedules in order. Every a
 
 People who are free for future projects join a first in, first out queue, one line for actors and one for directors. When a movie needs someone, the handler assigns the next free person from the front of the line and a booking is created in one step.
 
+Dates and times use custom pickers that look the same in every browser, and rows of buttons, tabs, and cards use one shared Row layout.
+
 The queue is a real linked list queue (`backend/src/shared/data_structures/queue.ts`) with enqueue, dequeue, peek, size, and a dequeue that skips people who are not free while keeping the order of everyone else.
 
 Roles:
@@ -65,3 +67,4 @@ Published: 2026-11-27
 ## Version History
 
 - v0.1: first version of the queue module (roles, people, movies, bookings, fifo queue, assignment)
+- v0.2: custom date and time pickers instead of native inputs, the shared Row layout for same type rows

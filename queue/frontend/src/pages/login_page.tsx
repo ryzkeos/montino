@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AuthCard } from '../components/auth/auth_card';
 import { PasswordField } from '../components/auth/password_field';
 import { Button } from '../components/common/button';
+import { Row } from '../components/common/row';
 import { TextField } from '../components/common/text_field';
 import { use_toast } from '../components/common/toast';
 import { ApiError } from '../services/api_service';
@@ -67,9 +68,11 @@ export function LoginPage() {
           error={errors.password}
           autocomplete="current-password"
         />
-        <Button type="submit" variant="primary" loading={submitting}>
-          Log In
-        </Button>
+        <Row justify="between">
+          <Button type="submit" variant="primary" loading={submitting}>
+            Log In
+          </Button>
+        </Row>
       </form>
     </AuthCard>
   );

@@ -1,4 +1,6 @@
 import { useMemo, useRef, useState, type FormEvent } from 'react';
+import { DateField } from '../../components/common/date_field';
+import { TimeField } from '../../components/common/time_field';
 import { FormCell, FormGrid } from '../../components/common/form_grid';
 import { SelectField } from '../../components/common/select_field';
 import { TextField } from '../../components/common/text_field';
@@ -100,10 +102,8 @@ export function BookingForm({ form_id, initial, on_submit, on_busy_change }: Boo
           <TextField label="Role" name="role_name" value={role_name} on_change={set_role_name} error={errors.role_name} max_length={80} />
         </FormCell>
         <FormCell full>
-          <TextField
+          <DateField
             label="Date"
-            name="booking_date"
-            type="date"
             min={selected_movie?.start_date}
             max={selected_movie?.end_date}
             value={booking_date}
@@ -112,10 +112,10 @@ export function BookingForm({ form_id, initial, on_submit, on_busy_change }: Boo
           />
         </FormCell>
         <FormCell>
-          <TextField label="Start Time" name="start_time" type="time" value={start_time} on_change={set_start_time} error={errors.start_time} />
+          <TimeField label="Start Time" value={start_time} on_change={set_start_time} error={errors.start_time} />
         </FormCell>
         <FormCell>
-          <TextField label="End Time" name="end_time" type="time" value={end_time} on_change={set_end_time} error={errors.end_time} />
+          <TimeField label="End Time" value={end_time} on_change={set_end_time} error={errors.end_time} />
         </FormCell>
         <FormCell>
           <TextField label="Place" name="place" value={place} on_change={set_place} error={errors.place} max_length={120} />

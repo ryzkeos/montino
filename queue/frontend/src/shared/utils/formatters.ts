@@ -108,3 +108,20 @@ export function add_days_local(value: string, days: number): string {
   parsed.setUTCDate(parsed.getUTCDate() + days);
   return parsed.toISOString().slice(0, 10);
 }
+
+const field_date_formatter = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+export function format_field_date(value: string | null | undefined): string {
+  const parsed = parse_date(value);
+  return parsed ? field_date_formatter.format(parsed) : '';
+}
+
+export function format_field_time(value: string | null | undefined): string {
+  if (!value || !TIME_PATTERN.test(value)) return '';
+  return format_time(value);
+}

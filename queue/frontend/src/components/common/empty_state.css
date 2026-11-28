@@ -28,8 +28,6 @@
   color: var(--text_muted);
 }
 .empty_state_action {
-  display: flex;
-  justify-content: center;
   margin-top: var(--space_2);
 }
 
