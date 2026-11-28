@@ -7,12 +7,12 @@ import { film_service } from "../../services/film_service";
 import { use_submit } from "../../shared/hooks/use_submit";
 import { use_toast } from "../../state/toast_context";
 import type { Character, Film, StoryNode } from "../../types";
-import { Banner } from "../common/Banner";
-import { Button } from "../common/Button";
-import { DateField } from "../common/DateField";
-import { Modal } from "../common/Modal";
-import { SelectField, to_options, type SelectOption } from "../common/SelectField";
-import { TextField } from "../common/TextField";
+import { Banner } from "../common/banner";
+import { Button } from "../common/button";
+import { DateField } from "../common/date_field";
+import { Modal } from "../common/modal";
+import { SelectField, to_options, type SelectOption } from "../common/select_field";
+import { TextField } from "../common/text_field";
 
 interface BaseProps {
   on_close: () => void;
