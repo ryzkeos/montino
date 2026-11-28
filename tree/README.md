@@ -15,7 +15,7 @@ Every user can upload a profile photo and change the name, the email and the pas
 ## Credits
 
 - Author: ryzkeos
-- Published: November 27, 2026
+- Published: November 28, 2026
 - Course: Data Structures and Algorithms, BSIT 2-7
 - Built with: React, TypeScript, Vite, Node.js, Express, SQLite, Zod
 
