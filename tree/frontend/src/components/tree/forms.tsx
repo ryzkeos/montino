@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
-  CHARACTER_ROLE_OPTIONS, FILM_STATUS_OPTIONS, SCENE_STATUS_OPTIONS, SCENE_TIME_OPTIONS, SETTING_KIND_OPTIONS,
+  CAMERA_MOVE_OPTIONS, CHARACTER_ROLE_OPTIONS, FILM_STATUS_OPTIONS, LINE_DELIVERY_OPTIONS, SCENE_STATUS_OPTIONS,
+  SCENE_TIME_OPTIONS, SETTING_KIND_OPTIONS, SHOT_TYPE_OPTIONS,
 } from "../../config/constants";
 import { film_service } from "../../services/film_service";
 import { use_submit } from "../../shared/hooks/use_submit";
@@ -93,7 +94,7 @@ export const FilmFormModal = ({ film, on_close, on_saved }: BaseProps & { film?:
   );
 };
 
-export const SettingFormModal = ({ film_id, node, on_close, on_saved }: BaseProps & { film_id: number; node?: StoryNode }) => {
+export const SettingFormModal = ({ act_id, node, on_close, on_saved }: BaseProps & { act_id: number; node?: StoryNode }) => {
   const toast = use_toast();
   const { loading, errors, message, submit } = use_submit();
   const [values, set_values] = useState({
@@ -105,7 +106,7 @@ export const SettingFormModal = ({ film_id, node, on_close, on_saved }: BaseProp
   const save = async () => {
     const ok = await submit(async () => {
       if (node) await film_service.update_setting(node.ref_id, values);
-      else await film_service.add_setting(film_id, values);
+      else await film_service.add_setting(act_id, values);
     });
     if (ok) {
       toast.push(node ? "Setting updated." : "Setting added.", "success");
@@ -208,34 +209,34 @@ export const CharacterFormModal = ({ film_id, character, on_close, on_saved }: B
 };
 
 interface AppearanceFormProps extends BaseProps {
-  scene_id: number;
+  shot_id: number;
   options: SelectOption[];
   node?: StoryNode;
 }
 
-export const AppearanceFormModal = ({ scene_id, options, node, on_close, on_saved }: AppearanceFormProps) => {
+export const AppearanceFormModal = ({ shot_id, options, node, on_close, on_saved }: AppearanceFormProps) => {
   const toast = use_toast();
   const { loading, errors, message, submit } = use_submit();
   const [values, set_values] = useState({
     character_id: node ? text_of(node.fields.character_id) : options[0]?.value ?? "",
-    role_in_scene: text_of(node?.fields.role_in_scene),
+    action: text_of(node?.fields.action),
     notes: text_of(node?.fields.notes),
   });
   const set = (key: keyof typeof values) => (value: string) => set_values((current) => ({ ...current, [key]: value }));
 
   const save = async () => {
     const ok = await submit(async () => {
-      if (node) await film_service.update_appearance(node.ref_id, { role_in_scene: values.role_in_scene, notes: values.notes });
-      else await film_service.add_appearance(scene_id, values);
+      if (node) await film_service.update_appearance(node.ref_id, { action: values.action, notes: values.notes });
+      else await film_service.add_appearance(shot_id, values);
     });
     if (ok) {
-      toast.push(node ? "Appearance updated." : "Character added to scene.", "success");
+      toast.push(node ? "Appearance updated." : "Character added to shot.", "success");
       on_saved();
     }
   };
 
   return (
-    <FormShell title={node ? "Edit Appearance" : "Add Character to Scene"} form_id="appearance_form" on_close={on_close} loading={loading} message={message} on_submit={save}>
+    <FormShell title={node ? "Edit Appearance" : "Add Character to Shot"} form_id="appearance_form" on_close={on_close} loading={loading} message={message} on_submit={save}>
       <SelectField
         label="Character"
         value={values.character_id}
@@ -245,8 +246,107 @@ export const AppearanceFormModal = ({ scene_id, options, node, on_close, on_save
         disabled={Boolean(node)}
         raw_labels
       />
-      <TextField label="Role in Scene" value={values.role_in_scene} on_change={set("role_in_scene")} error={errors.role_in_scene} max_length={100} autofocus />
+      <TextField label="Action" value={values.action} on_change={set("action")} error={errors.action} max_length={300} autofocus />
       <TextField label="Notes" multiline rows={3} value={values.notes} on_change={set("notes")} error={errors.notes} max_length={500} />
+    </FormShell>
+  );
+};
+
+export const ActFormModal = ({ film_id, node, on_close, on_saved }: BaseProps & { film_id: number; node?: StoryNode }) => {
+  const toast = use_toast();
+  const { loading, errors, message, submit } = use_submit();
+  const [values, set_values] = useState({
+    act_number: text_of(node?.fields.act_number),
+    title: node ? node.title.replace(/^Act \d+:\s*/, "") : "",
+    summary: text_of(node?.fields.summary),
+  });
+  const set = (key: keyof typeof values) => (value: string) => set_values((current) => ({ ...current, [key]: value }));
+
+  useEffect(() => {
+    if (node) return;
+    film_service.next_act_number(film_id).then((result) => set_values((current) => (current.act_number ? current : { ...current, act_number: String(result.next) }))).catch(() => undefined);
+  }, [film_id, node]);
+
+  const save = async () => {
+    const ok = await submit(async () => {
+      if (node) await film_service.update_act(node.ref_id, values);
+      else await film_service.add_act(film_id, values);
+    });
+    if (ok) {
+      toast.push(node ? "Act updated." : "Act added.", "success");
+      on_saved();
+    }
+  };
+
+  return (
+    <FormShell title={node ? "Edit Act" : "Add Act"} form_id="act_form" on_close={on_close} loading={loading} message={message} on_submit={save}>
+      <TextField label="Act Number" type="number" min={1} max={20} value={values.act_number} on_change={set("act_number")} error={errors.act_number} autofocus />
+      <TextField label="Title" value={values.title} on_change={set("title")} error={errors.title} max_length={120} />
+      <TextField label="Summary" multiline rows={4} value={values.summary} on_change={set("summary")} error={errors.summary} max_length={1500} />
+    </FormShell>
+  );
+};
+
+export const ShotFormModal = ({ scene_id, node, on_close, on_saved }: BaseProps & { scene_id: number; node?: StoryNode }) => {
+  const toast = use_toast();
+  const { loading, errors, message, submit } = use_submit();
+  const [values, set_values] = useState({
+    shot_number: text_of(node?.fields.shot_number),
+    shot_type: text_of(node?.fields.shot_type) || "medium",
+    camera_movement: text_of(node?.fields.camera_movement) || "static",
+    duration_seconds: text_of(node?.fields.duration_seconds),
+    description: text_of(node?.fields.description),
+  });
+  const set = (key: keyof typeof values) => (value: string) => set_values((current) => ({ ...current, [key]: value }));
+
+  useEffect(() => {
+    if (node) return;
+    film_service.next_shot_number(scene_id).then((result) => set_values((current) => (current.shot_number ? current : { ...current, shot_number: String(result.next) }))).catch(() => undefined);
+  }, [scene_id, node]);
+
+  const save = async () => {
+    const ok = await submit(async () => {
+      if (node) await film_service.update_shot(node.ref_id, values);
+      else await film_service.add_shot(scene_id, values);
+    });
+    if (ok) {
+      toast.push(node ? "Shot updated." : "Shot added.", "success");
+      on_saved();
+    }
+  };
+
+  return (
+    <FormShell title={node ? "Edit Shot" : "Add Shot"} form_id="shot_form" on_close={on_close} loading={loading} message={message} on_submit={save}>
+      <TextField label="Shot Number" type="number" min={1} max={999} value={values.shot_number} on_change={set("shot_number")} error={errors.shot_number} autofocus />
+      <SelectField label="Shot Type" value={values.shot_type} on_change={set("shot_type")} options={to_options(SHOT_TYPE_OPTIONS)} error={errors.shot_type} />
+      <SelectField label="Camera Movement" value={values.camera_movement} on_change={set("camera_movement")} options={to_options(CAMERA_MOVE_OPTIONS)} error={errors.camera_movement} />
+      <TextField label="Duration in Seconds" type="number" min={1} max={3600} value={values.duration_seconds} on_change={set("duration_seconds")} error={errors.duration_seconds} />
+      <TextField label="Description" multiline rows={3} value={values.description} on_change={set("description")} error={errors.description} max_length={1000} />
+    </FormShell>
+  );
+};
+
+export const LineFormModal = ({ appearance_id, node, on_close, on_saved }: BaseProps & { appearance_id: number; node?: StoryNode }) => {
+  const toast = use_toast();
+  const { loading, errors, message, submit } = use_submit();
+  const [values, set_values] = useState({ text: node ? text_of(node.fields.text) : "", delivery: node ? text_of(node.fields.delivery) : "neutral" });
+  const set = (key: keyof typeof values) => (value: string) => set_values((current) => ({ ...current, [key]: value }));
+
+  const save = async () => {
+    const ok = await submit(async () => {
+      if (node) await film_service.update_line(node.ref_id, values);
+      else await film_service.add_line(appearance_id, values);
+    });
+    if (ok) {
+      toast.push(node ? "Line updated." : "Line added.", "success");
+      on_saved();
+    }
+  };
+
+  return (
+    <FormShell title={node ? "Edit Line" : "Add Line"} form_id="line_form" on_close={on_close} loading={loading} message={message} on_submit={save}>
+      <TextField label="Line" multiline rows={3} value={values.text} on_change={set("text")} error={errors.text} max_length={500} autofocus />
+      <SelectField label="Delivery" value={values.delivery} on_change={set("delivery")} options={to_options(LINE_DELIVERY_OPTIONS)} error={errors.delivery} />
     </FormShell>
   );
 };

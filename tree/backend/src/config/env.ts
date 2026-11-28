@@ -16,4 +16,3 @@ export const env = {
 };
 
 export const SESSION_COOKIE = "storyroot_session";
-export const MIN_TREE_NODES = 7;

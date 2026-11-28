@@ -1,6 +1,16 @@
 import { db } from "./connection.js";
 
+const has_table = (name: string): boolean =>
+  Boolean(db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?").get(name));
+
+const drop_old_story_tables = (): void => {
+  if (!has_table("scene_characters") || has_table("acts")) return;
+  console.warn("old 4 level story tables found. dropping them for the 7 level structure.");
+  for (const table of ["scene_characters", "scenes", "settings", "characters", "films"]) db.exec(`DROP TABLE IF EXISTS ${table}`);
+};
+
 export const create_schema = (): void => {
+  drop_old_story_tables();
   db.exec(`
     CREATE TABLE IF NOT EXISTS users (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -36,9 +46,21 @@ export const create_schema = (): void => {
       updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
     );
 
+    CREATE TABLE IF NOT EXISTS acts (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      film_id INTEGER NOT NULL REFERENCES films(id) ON DELETE CASCADE,
+      act_number INTEGER NOT NULL CHECK (act_number > 0),
+      title TEXT NOT NULL,
+      summary TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+      updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+      UNIQUE (film_id, act_number)
+    );
+
     CREATE TABLE IF NOT EXISTS settings (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       film_id INTEGER NOT NULL REFERENCES films(id) ON DELETE CASCADE,
+      act_id INTEGER NOT NULL REFERENCES acts(id) ON DELETE CASCADE,
       name TEXT NOT NULL,
       kind TEXT NOT NULL DEFAULT 'interior' CHECK (kind IN ('interior','exterior','mixed')),
       address TEXT NOT NULL DEFAULT '',
@@ -64,6 +86,20 @@ export const create_schema = (): void => {
       UNIQUE (film_id, scene_number)
     );
 
+    CREATE TABLE IF NOT EXISTS shots (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      film_id INTEGER NOT NULL REFERENCES films(id) ON DELETE CASCADE,
+      scene_id INTEGER NOT NULL REFERENCES scenes(id) ON DELETE CASCADE,
+      shot_number INTEGER NOT NULL CHECK (shot_number > 0),
+      shot_type TEXT NOT NULL DEFAULT 'medium' CHECK (shot_type IN ('wide','medium','close_up','over_shoulder','aerial')),
+      camera_movement TEXT NOT NULL DEFAULT 'static' CHECK (camera_movement IN ('static','pan','tilt','dolly','tracking','handheld')),
+      duration_seconds INTEGER,
+      description TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+      updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+      UNIQUE (scene_id, shot_number)
+    );
+
     CREATE TABLE IF NOT EXISTS characters (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       film_id INTEGER NOT NULL REFERENCES films(id) ON DELETE CASCADE,
@@ -77,21 +113,32 @@ export const create_schema = (): void => {
       UNIQUE (film_id, name)
     );
 
-    CREATE TABLE IF NOT EXISTS scene_characters (
+    CREATE TABLE IF NOT EXISTS shot_characters (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
-      scene_id INTEGER NOT NULL REFERENCES scenes(id) ON DELETE CASCADE,
+      shot_id INTEGER NOT NULL REFERENCES shots(id) ON DELETE CASCADE,
       character_id INTEGER NOT NULL REFERENCES characters(id) ON DELETE CASCADE,
-      role_in_scene TEXT NOT NULL DEFAULT '',
+      action TEXT NOT NULL DEFAULT '',
       notes TEXT NOT NULL DEFAULT '',
       created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
-      UNIQUE (scene_id, character_id)
+      UNIQUE (shot_id, character_id)
     );
 
-    CREATE INDEX IF NOT EXISTS idx_settings_film ON settings(film_id);
+    CREATE TABLE IF NOT EXISTS lines (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      shot_character_id INTEGER NOT NULL REFERENCES shot_characters(id) ON DELETE CASCADE,
+      text TEXT NOT NULL,
+      delivery TEXT NOT NULL DEFAULT 'neutral' CHECK (delivery IN ('neutral','happy','sad','angry','fearful','whisper','shout')),
+      created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+      updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_acts_film ON acts(film_id);
+    CREATE INDEX IF NOT EXISTS idx_settings_act ON settings(act_id);
     CREATE INDEX IF NOT EXISTS idx_scenes_setting ON scenes(setting_id);
-    CREATE INDEX IF NOT EXISTS idx_scenes_film ON scenes(film_id);
+    CREATE INDEX IF NOT EXISTS idx_shots_scene ON shots(scene_id);
     CREATE INDEX IF NOT EXISTS idx_characters_film ON characters(film_id);
-    CREATE INDEX IF NOT EXISTS idx_scene_characters_scene ON scene_characters(scene_id);
+    CREATE INDEX IF NOT EXISTS idx_shot_characters_shot ON shot_characters(shot_id);
+    CREATE INDEX IF NOT EXISTS idx_lines_appearance ON lines(shot_character_id);
     CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
   `);
 

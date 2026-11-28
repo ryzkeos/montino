@@ -7,7 +7,8 @@ export const auth_service = {
   signup: (name: string, email: string, password: string) =>
     api_request<{ user: User }>("/auth/signup", { method: "POST", body: { name, email, password } }),
   logout: () => api_request<{ ok: true }>("/auth/logout", { method: "POST" }),
-  update_profile: (name: string) => api_request<{ user: User }>("/auth/me", { method: "PUT", body: { name } }),
+  update_profile: (name: string, email: string, current_password: string) =>
+    api_request<{ user: User }>("/auth/me", { method: "PUT", body: { name, email, current_password } }),
   change_password: (current_password: string, new_password: string) =>
     api_request<{ ok: true }>("/auth/password", { method: "PUT", body: { current_password, new_password } }),
   upload_avatar: (image: string) => api_request<{ user: User }>("/auth/avatar", { method: "PUT", body: { image } }),
