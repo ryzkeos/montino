@@ -4,94 +4,36 @@ Film story directory for DSA proposals.
 
 ## About
 
-Story Root turns a film into a tree that is seven levels deep. Writers build and edit it, viewers read it, and admins manage users. Every tree shows its node count and its depth. The story can also be read in depth first order and level order, which are the two standard tree traversals.
+Story Root turns a film into a navigable tree that is seven levels deep. Writers build and edit the tree, viewers read it, and admins manage the users. Every tree shows its node count and its number of levels. The story can also be read in depth first order and level order, which are the two standard tree traversals.
 
-Tree levels:
+The roles are admin, writer and viewer, and they are enforced by the backend. The admin can do everything a writer can do and also manages the user roles and access. The writer creates, edits and deletes the films and everything inside them. The viewer reads only and is the default for a new sign up.
 
-1. film
-2. act (number, title, summary)
-3. setting (interior, exterior, mixed, with place and time period)
-4. scene (number, title, time of day, duration, shoot date, status, summary)
-5. shot (number, type, camera movement, duration, description)
-6. character in the shot (what they do, notes, linked to a film cast member)
-7. line (what they say and how)
+The seven levels of the tree are the film, the act with its number, title and summary, the setting with its interior, exterior or mixed kind, the scene with the number, the title, the time of day, the duration, the shoot date, the status and the summary, the shot with its number, type, camera movement, duration and description, the character in the shot with the action, the notes and the link to a film cast member, and the line with its text and delivery. The tree module handles the insert, the find, the path, the depth first and the level order walks, the height and the counts.
 
-Roles:
-
-- admin: everything a writer can do, plus manage user roles and access
-- writer: create, edit, and delete films and everything inside them
-- viewer: read only (default for new sign ups)
-
-Every user can upload a profile photo and change their name, email, and password from the profile page. Changing the email asks for the current password.
-
-## Installation
-
-Requires Node 20 or newer.
-
-```
-cd backend
-npm install
-cp .env.example .env
-```
-
-Set `ADMIN_PASSWORD` in `.env`, then export the values (or use your own env loader). The first admin is created on the first start.
-
-```
-cd frontend
-npm install
-```
-
-## Usage
-
-Backend (port 4000, sqlite file at `backend/data/tree.sqlite`):
-
-```
-cd backend
-npm run seed
-npm run dev
-```
-
-`npm run seed` creates the admin and three demo films, each seven levels deep (23 to 29 nodes). Skip it for an empty database.
-
-Frontend (port 5173, proxies `/api` to the backend):
-
-```
-cd frontend
-npm run dev
-```
-
-The dev server listens on all interfaces, and the API allows every origin, so other devices on the network can open `http://<your-ip>:5173`. To call the API directly from another origin, set `VITE_API_URL` in `frontend/.env`.
-
-Commands: `npm run typecheck` and `npm run build` in either folder.
-
-## Shared Resources
-
-Frontend:
-
-- `src/styles/tokens.css`: all color, spacing, radius, type, and z-index tokens, light and dark
-- `src/components/common/`: Button, IconButton, Icon, Tag, TextField, SelectField, Modal, ConfirmDialog, Banner, Skeleton, EmptyState, ErrorState, TableWrapper, Marquee, ResponsiveLabel, Segmented, PageHead, SectionHead
-- `src/state/toast_context.tsx`: toasts (`use_toast`)
-- `src/shared/utils/format_text.ts`: title case and sentence case for UI text
-- `src/shared/utils/formatters.ts`: dates, numbers, minutes, missing values
-- `src/shared/hooks/use_async.ts` and `use_submit.ts`: loading, error, and form submit states
-- `src/services/api.ts`: one request helper and one error shape
-- `src/config/constants.ts`: option lists, labels, tag colors
-
-Backend:
-
-- `src/structures/story_tree.ts`: the tree (insert, find, path, depth first, level order, height, counts)
-- `src/utils/validation.ts`: zod helpers and the password rule
-- `src/middleware/auth.ts`: session loading and role guards
-- `src/utils/errors.ts`: one error shape for all routes
+Every user can upload a profile photo and change the name, the email and the password from the profile page. A new email needs the current password. The photo is cropped to a square, resized to 256 pixels in the browser, and stored in the SQLite database. The backend runs on port 4000 with the database file at backend/data/tree.sqlite, and the frontend runs on 5173 and proxies the api to the backend. The dev server listens on all interfaces and the api allows every origin, so other devices on the network can open the app at the computer address. The seed script fills the database with three films that are each seven levels deep, so the tree has something to show on the first start. A database made by the older four level version is rebuilt on the next start.
 
 ## Credits
 
-Author: John Ruenz Gregorio
-Course: Data Structures and Algorithms, BSIT 2-7
-Published: November 27, 2026
+- Author: ryzkeos
+- Published: November 27, 2026
+- Course: Data Structures and Algorithms, BSIT 2-7
+- Built with: React, TypeScript, Vite, Node.js, Express, SQLite, Zod
 
-## Version History
+## Version history
 
-- v0.3: seven level tree (acts, shots, lines), editable email
-- v0.2: profile photo upload
-- v0.1: tree module with roles, sqlite storage, story tree view, and shared components
+### v0.1 (2026-11-27)
+
+- Added the tree module with the roles, the SQLite storage and the story tree view.
+- Added the backend, the frontend and the shared components.
+
+### v0.2 (2026-11-27)
+
+- Added the profile photo upload, cropped to a square and resized to 256 pixels in the browser.
+- Renamed the site and dropped the node minimum banner.
+- Seeded three films so the tree has content on the first start.
+
+### v0.3 (2026-11-28)
+
+- Made the tree seven levels deep with the acts, the shots and the lines.
+- Named the site Story Root.
+- Made the email editable, with the current password required for a change.
