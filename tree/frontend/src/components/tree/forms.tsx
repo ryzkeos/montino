@@ -7,11 +7,12 @@ import { film_service } from "../../services/film_service";
 import { use_submit } from "../../shared/hooks/use_submit";
 import { use_toast } from "../../state/toast_context";
 import type { Character, Film, StoryNode } from "../../types";
-import { Banner } from "../common/Banner";
-import { Button } from "../common/Button";
-import { Modal } from "../common/Modal";
-import { SelectField, to_options, type SelectOption } from "../common/SelectField";
-import { TextField } from "../common/TextField";
+import { Banner } from "../common/banner";
+import { Button } from "../common/button";
+import { DateField } from "../common/date_field";
+import { Modal } from "../common/modal";
+import { SelectField, to_options, type SelectOption } from "../common/select_field";
+import { TextField } from "../common/text_field";
 
 interface BaseProps {
   on_close: () => void;
@@ -39,8 +40,8 @@ const FormShell = ({ title, form_id, on_close, loading, message, save_label = "S
     raw_title={false}
     footer={
       <>
-        <Button grow onClick={on_close} disabled={loading}>Cancel</Button>
-        <Button grow variant="primary" type="submit" form={form_id} loading={loading}>{save_label}</Button>
+        <Button onClick={on_close} disabled={loading}>Cancel</Button>
+        <Button variant="primary" type="submit" form={form_id} loading={loading}>{save_label}</Button>
       </>
     }
   >
@@ -86,7 +87,7 @@ export const FilmFormModal = ({ film, on_close, on_saved }: BaseProps & { film?:
       <TextField label="Director" value={values.director_name} on_change={set("director_name")} error={errors.director_name} max_length={100} />
       <TextField label="Language" value={values.language} on_change={set("language")} error={errors.language} max_length={60} />
       <TextField label="Runtime in Minutes" type="number" min={1} max={1000} value={values.runtime_minutes} on_change={set("runtime_minutes")} error={errors.runtime_minutes} />
-      <TextField label="Release Date" type="date" value={values.release_date} on_change={set("release_date")} error={errors.release_date} />
+      <DateField label="Release Date" value={values.release_date} on_change={set("release_date")} error={errors.release_date} />
       <SelectField label="Status" value={values.status} on_change={set("status")} options={to_options(FILM_STATUS_OPTIONS)} error={errors.status} />
       <TextField label="Logline" multiline rows={2} value={values.logline} on_change={set("logline")} error={errors.logline} max_length={300} />
       <TextField label="Synopsis" multiline rows={5} value={values.synopsis} on_change={set("synopsis")} error={errors.synopsis} max_length={3000} />
@@ -170,7 +171,7 @@ export const SceneFormModal = ({ film_id, setting_id, settings, node, on_close, 
       <SelectField label="Setting" value={values.setting_id} on_change={set("setting_id")} options={settings} error={errors.setting_id} disabled={!node} raw_labels />
       <SelectField label="Time of Day" value={values.time_of_day} on_change={set("time_of_day")} options={to_options(SCENE_TIME_OPTIONS)} error={errors.time_of_day} />
       <TextField label="Duration in Minutes" type="number" min={1} max={600} value={values.duration_minutes} on_change={set("duration_minutes")} error={errors.duration_minutes} />
-      <TextField label="Shoot Date" type="date" value={values.shoot_date} on_change={set("shoot_date")} error={errors.shoot_date} />
+      <DateField label="Shoot Date" value={values.shoot_date} on_change={set("shoot_date")} error={errors.shoot_date} />
       <SelectField label="Status" value={values.status} on_change={set("status")} options={to_options(SCENE_STATUS_OPTIONS)} error={errors.status} />
       <TextField label="Summary" multiline rows={4} value={values.summary} on_change={set("summary")} error={errors.summary} max_length={2000} />
     </FormShell>
