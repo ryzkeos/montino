@@ -7,6 +7,7 @@ import { DataState } from '../components/common/data_state';
 import { IconButton } from '../components/common/icon_button';
 import { Modal } from '../components/common/modal';
 import { PageHead } from '../components/common/page_head';
+import { Row } from '../components/common/row';
 import { TableSkeleton } from '../components/common/skeleton';
 import { Tag } from '../components/common/tag';
 import { TextField } from '../components/common/text_field';
@@ -100,7 +101,7 @@ export function RatesPage() {
     { key: 'succeeding_fee', header: 'Fee Per Next Hour', render: (row) => format_money(row.succeeding_fee), align: 'right', mono: true },
     { key: 'daily_max', header: 'Daily Maximum', render: (row) => (row.daily_max > 0 ? format_money(row.daily_max) : 'No Cap'), align: 'right', mono: true },
     { key: 'status', header: 'Status', render: (row) => <Tag tone={row.is_active ? 'success' : 'error'}>{row.is_active ? 'Active' : 'Inactive'}</Tag>, tooltip: (row) => (row.is_active ? 'Active' : 'Inactive') },
-    { key: 'actions', header: 'Actions', render: (row) => <span className="data_table_actions"><IconButton inline icon="edit" label={`Edit ${row.name}`} onClick={() => set_mode({ kind: 'edit', item: row })} /></span> },
+    { key: 'actions', header: 'Actions', render: (row) => <Row justify="center"><IconButton inline icon="edit" label={`Edit ${row.name}`} onClick={() => set_mode({ kind: 'edit', item: row })} /></Row> },
   ];
 
   return (

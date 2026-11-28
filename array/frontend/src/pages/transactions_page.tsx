@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import { Button } from '../components/common/button';
 import { DataTable, type Column } from '../components/common/data_table';
 import { DataState } from '../components/common/data_state';
+import { DateField } from '../components/common/date_field';
 import { IconButton } from '../components/common/icon_button';
 import { PageHead } from '../components/common/page_head';
+import { Row } from '../components/common/row';
 import { Pager } from '../components/common/pager';
 import { SelectField } from '../components/common/select_field';
 import { TableSkeleton, CardsSkeleton } from '../components/common/skeleton';
@@ -78,7 +80,7 @@ export function TransactionsPage() {
     { key: 'total', header: 'Total', render: (row) => format_money(row.total_amount), align: 'right', mono: true },
     { key: 'method', header: 'Method', render: (row) => <Tag>{METHOD_LABEL[row.method]}</Tag>, tooltip: (row) => METHOD_LABEL[row.method] },
     { key: 'cashier', header: 'Cashier', render: (row) => row.cashier_name, align: 'left' },
-    { key: 'actions', header: 'Actions', render: (row) => <span className="data_table_actions"><IconButton inline icon="receipt" label={`View Receipt ${row.receipt_number}`} onClick={() => set_receipt_id(row.id)} /></span> },
+    { key: 'actions', header: 'Actions', render: (row) => <Row justify="center"><IconButton inline icon="receipt" label={`View Receipt ${row.receipt_number}`} onClick={() => set_receipt_id(row.id)} /></Row> },
   ];
 
   const method_options = [
@@ -97,18 +99,18 @@ export function TransactionsPage() {
       />
       {panel_open ? (
         <div id="transaction_filters" className="filter_panel">
-          <TextField label="From" type="date" value={draft.from} onChange={(value) => set_field('from', value)} error={error_from_dates} />
-          <TextField label="To" type="date" value={draft.to} onChange={(value) => set_field('to', value)} />
+          <DateField label="From" value={draft.from} onChange={(value) => set_field('from', value)} error={error_from_dates} />
+          <DateField label="To" value={draft.to} onChange={(value) => set_field('to', value)} />
           <SelectField label="Vehicle Type" value={draft.vehicle_type_id} allow_empty options={(lookups.data?.types ?? []).map((type) => ({ value: String(type.id), label: format_text(type.name) }))} onChange={(value) => set_field('vehicle_type_id', value)} />
           {is_admin ? (
             <SelectField label="Cashier" value={draft.cashier_id} allow_empty options={(lookups.data?.cashiers ?? []).map((item) => ({ value: String(item.id), label: item.full_name }))} onChange={(value) => set_field('cashier_id', value)} />
           ) : null}
           <SelectField label="Payment Method" value={draft.method} allow_empty options={method_options.filter((o) => o.value !== '').map((o) => ({ ...o, label: o.value === 'gcash' ? 'GCash' : format_text(o.label) }))} onChange={(value) => set_field('method', value)} />
           <TextField label="Receipt, Ticket Or Plate" value={draft.search} autoComplete="off" onChange={(value) => set_field('search', value)} on_enter={apply} />
-          <div className="filter_actions">
+          <Row justify="between" className="filter_actions">
             <Button onClick={clear}>Clear</Button>
             <Button variant="primary" onClick={apply}>Apply</Button>
-          </div>
+          </Row>
         </div>
       ) : null}
       <DataState
@@ -127,12 +129,12 @@ export function TransactionsPage() {
       >
         {(data) => (
           <>
-            <div className="stat_row" style={{ marginBottom: 'var(--space_4)' }}>
+            <Row justify="around" wrap className="stat_block">
               <StatCard icon="receipt" label="Transactions" value={format_number(data.summary.count)} />
               <StatCard icon="tag" label="Total Collected" value={format_money(data.summary.total_amount)} />
               <StatCard icon="users" label="Discounts Given" value={format_money(data.summary.discount_total)} />
               <StatCard icon="key" label="Lost Ticket Fees" value={format_money(data.summary.lost_total)} />
-            </div>
+            </Row>
             <DataTable label="Transactions" columns={columns} rows={data.items} row_key={(row) => row.id} min_width="88rem" />
             <Pager page={data.page} page_size={data.page_size} total={data.total} on_change={set_page} />
           </>

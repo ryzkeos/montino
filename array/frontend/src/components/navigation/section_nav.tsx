@@ -2,6 +2,8 @@ import { NavLink } from 'react-router-dom';
 import { use_auth } from '../../state/auth_context';
 import { format_text } from '../../shared/utils/format_text';
 import { Icon, type IconName } from '../common/icon';
+import { ResponsiveLabel } from '../common/responsive_label';
+import { Row } from '../common/row';
 import type { Role } from '../../types/api';
 
 interface NavItem {
@@ -28,16 +30,16 @@ export function SectionNav() {
   if (!user) return null;
   return (
     <nav className="section_nav" aria-label="Main">
-      <ul className="plain_list section_nav_list">
+      <Row as="ul" justify="around" className="plain_list">
         {ITEMS.filter((item) => item.roles.includes(user.role)).map((item) => (
           <li key={item.to} className="section_nav_item">
-            <NavLink to={item.to} end={item.end} className="section_nav_link">
+            <NavLink to={item.to} end={item.end} className="section_nav_link" aria-label={format_text(item.label)} title={format_text(item.label)}>
               <Icon name={item.icon} size={18} />
-              <span>{format_text(item.label)}</span>
+              <ResponsiveLabel long={format_text(item.label)} short="" />
             </NavLink>
           </li>
         ))}
-      </ul>
+      </Row>
     </nav>
   );
 }

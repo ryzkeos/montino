@@ -3,6 +3,7 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { Banner } from '../components/common/banner';
 import { Button } from '../components/common/button';
 import { Icon } from '../components/common/icon';
+import { Row } from '../components/common/row';
 import { TextField } from '../components/common/text_field';
 import { APP_NAME } from '../config/app_config';
 import { ApiError } from '../services/api_client';
@@ -53,7 +54,9 @@ export function LoginPage() {
         <div style={{ height: 'var(--space_3)' }} />
         <TextField label="Username" value={username} onChange={set_username} error={errors.username} autoComplete="username" autoFocus />
         <TextField label="Password" type="password" value={password} onChange={set_password} error={errors.password} autoComplete="current-password" />
-        <Button type="submit" variant="primary" full loading={busy}>Log In</Button>
+        <Row justify="between" className="form_actions">
+          <Button type="submit" variant="primary" loading={busy}>Log In</Button>
+        </Row>
       </form>
     </main>
   );

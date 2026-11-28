@@ -14,7 +14,20 @@ On the dashboard the attendant clicks a free slot to open the entry window and a
 
 The money is stored in centavos. The times are stored in UTC and shown in the configured time zone. The frontend runs on port 6009 and proxies the api to the backend on port 4009, and the cors is open to all origins, so another device on the same network opens the app at the host address. On the first start the backend creates the database in backend/data with the default vehicle types, the areas, the settings and one admin account, and the seed admin password is either set in the env file or generated and shown once in the console.
 
-The settings page and the buttons span the full width of their parent.
+Rows of the same kind of component, such as button groups, the main navigation and the stat cards, keep their natural size and are spread with justify-content. The dates are picked with a custom calendar window, and no native browser date, time or select drawing is used.
+
+## Shared resources
+
+The shared parts live in `frontend/src` and are reused by every page.
+
+- `components/common/row.tsx`: the Row that lays out same kind children with an explicit justify and an optional wrap.
+- `components/common/popover.tsx`: the portal popover that flips above when there is no room, becomes a bottom sheet under 40rem and closes on outside click or Escape.
+- `components/common/date_field.tsx`, `time_field.tsx`, `date_time_field.tsx`: the custom date, time and date and time pickers.
+- `components/common/picker_select.tsx`, `select_field.tsx`: the selects with a custom chevron.
+- `components/common/modal.tsx`, `button.tsx`, `icon.tsx`, `icon_button.tsx`, `responsive_label.tsx`, `text_field.tsx`: the modal, buttons, icons and fields.
+- `shared/utils/date_values.ts`: the date and time parsing and display helpers.
+- `shared/utils/format_text.ts`, `formatters.ts`, `process_image.ts`, `dialog_lock.ts`: the text, number, image and dialog helpers.
+- `styles/tokens.css`: the design tokens that every component uses.
 
 ## Credits
 
@@ -35,3 +48,9 @@ The settings page and the buttons span the full width of their parent.
 - Replaced the entry and exit pages with entry and exit windows opened from the dashboard slots.
 - Added the editable profile with the email and the profile photo upload.
 - Made the settings page and the buttons span the full width of their parent.
+
+### v0.3 (2026-11-28)
+
+- Added the Row component and moved every button group, navigation, stat row and card row to it.
+- Added the popover, the custom date field, the custom time field and the date and time field, and removed the native date inputs.
+- Hid the native arrows, spinners and clear buttons with one global css block.

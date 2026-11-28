@@ -3,6 +3,7 @@ import { Banner } from '../components/common/banner';
 import { Button } from '../components/common/button';
 import { Avatar } from '../components/common/avatar';
 import { PageHead } from '../components/common/page_head';
+import { Row } from '../components/common/row';
 import { Tag } from '../components/common/tag';
 import { TextField } from '../components/common/text_field';
 import { auth_api } from '../services/api';
@@ -124,10 +125,10 @@ export function ProfilePage() {
             </div>
             {photo_failure ? <Banner tone="error">{photo_failure}</Banner> : null}
             <input ref={file_ref} type="file" accept="image/jpeg,image/png,image/webp" onChange={choose_photo} tabIndex={-1} aria-hidden="true" />
-            <div className="profile_photo_actions">
+            <Row justify="between" className="profile_photo_actions">
               <Button icon="plus" loading={photo_busy} onClick={() => file_ref.current?.click()}>Upload Photo</Button>
               <Button variant="danger" icon="close" disabled={photo_busy || !user.avatar_url} disabled_reason="No Photo To Remove" onClick={remove_photo}>Remove Photo</Button>
-            </div>
+            </Row>
           </div>
         </section>
 
@@ -140,9 +141,9 @@ export function ProfilePage() {
             <TextField label="Email" type="email" value={info.values.email} error={info.errors.email} maxLength={120} autoComplete="email" onChange={(value) => info.set_value('email', value)} />
             <TextField label="Username" value={user.username} disabled onChange={() => undefined} />
           </div>
-          <div className="form_actions">
+          <Row justify="between" className="form_actions">
             <Button type="submit" variant="primary" icon="check" loading={info_busy}>Save Changes</Button>
-          </div>
+          </Row>
         </form>
 
         <form className="card" onSubmit={save_password} noValidate>
@@ -154,9 +155,9 @@ export function ProfilePage() {
             <TextField label="New Password" type="password" value={password.values.new_password} error={password.errors.new_password} autoComplete="new-password" onChange={(value) => password.set_value('new_password', value)} />
             <TextField label="Confirm Password" type="password" value={password.values.confirm_password} error={password.errors.confirm_password} autoComplete="new-password" onChange={(value) => password.set_value('confirm_password', value)} />
           </div>
-          <div className="form_actions">
+          <Row justify="between" className="form_actions">
             <Button type="submit" variant="primary" icon="lock" loading={password_busy}>Update Password</Button>
-          </div>
+          </Row>
         </form>
       </div>
     </>

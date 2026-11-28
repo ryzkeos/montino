@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Banner } from '../components/common/banner';
 import { Button } from '../components/common/button';
 import { PageHead } from '../components/common/page_head';
+import { Row } from '../components/common/row';
 import { TextField } from '../components/common/text_field';
 import { settings_api } from '../services/api';
 import { use_form_state } from '../shared/hooks/use_form_state';
@@ -100,9 +101,9 @@ export function SettingsPage() {
           <TextField label="VAT Percent" value={form.values.vat_percent} error={form.errors.vat_percent} inputMode="decimal" onChange={(value) => form.set_value('vat_percent', value)} />
           <TextField label="PWD And Senior Discount Percent" value={form.values.discount_percent} error={form.errors.discount_percent} inputMode="decimal" onChange={(value) => form.set_value('discount_percent', value)} />
         </div>
-        <div className="form_actions">
+        <Row justify="between" className="form_actions">
           <Button type="submit" variant="primary" icon="check" loading={busy}>Save Changes</Button>
-        </div>
+        </Row>
       </form>
     </>
   );
