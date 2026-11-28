@@ -43,3 +43,9 @@ All three use the same shape. The backend is Node with TypeScript over a local S
 - Made the Story Root tree seven levels deep with the acts, the shots and the lines, and renamed the site to Story Root.
 - Made the email editable in Story Root, with the current password required for a change.
 - Replaced the native date and time inputs in Montino Queue with custom pickers and added the shared Row layout.
+
+### v0.5 (2026-11-28)
+
+- Added the Row component to Ayala Parking and moved every button group, the navigation, the stat row and the card row to it.
+- Added the popover, the custom date field, the custom time field and the date and time field to Ayala Parking, and removed the native date inputs.
+- Hid the native arrows, spinners and clear buttons in Ayala Parking with one global css block.

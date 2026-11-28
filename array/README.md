@@ -16,23 +16,12 @@ The money is stored in centavos. The times are stored in UTC and shown in the co
 
 Rows of the same kind of component, such as button groups, the main navigation and the stat cards, keep their natural size and are spread with justify-content. The dates are picked with a custom calendar window, and no native browser date, time or select drawing is used.
 
-## Shared resources
-
-The shared parts live in `frontend/src` and are reused by every page.
-
-- `components/common/row.tsx`: the Row that lays out same kind children with an explicit justify and an optional wrap.
-- `components/common/popover.tsx`: the portal popover that flips above when there is no room, becomes a bottom sheet under 40rem and closes on outside click or Escape.
-- `components/common/date_field.tsx`, `time_field.tsx`, `date_time_field.tsx`: the custom date, time and date and time pickers.
-- `components/common/picker_select.tsx`, `select_field.tsx`: the selects with a custom chevron.
-- `components/common/modal.tsx`, `button.tsx`, `icon.tsx`, `icon_button.tsx`, `responsive_label.tsx`, `text_field.tsx`: the modal, buttons, icons and fields.
-- `shared/utils/date_values.ts`: the date and time parsing and display helpers.
-- `shared/utils/format_text.ts`, `formatters.ts`, `process_image.ts`, `dialog_lock.ts`: the text, number, image and dialog helpers.
-- `styles/tokens.css`: the design tokens that every component uses.
+The shared parts live in `frontend/src` and are reused by every page: the Row that lays out same kind children with an explicit justify, the portal popover that flips above when there is no room and becomes a bottom sheet under 40rem, the custom date, time and date and time pickers, the selects with a custom chevron, the modal, the buttons, the icons and the fields, the date and time parsing helpers, the text and number formatters and the design tokens.
 
 ## Credits
 
 - Author: ryzkeos
-- Published: November 27, 2026
+- Published: November 28, 2026
 - Built with: React, TypeScript, Vite, Node.js, Express, SQLite
 
 ## Version history
