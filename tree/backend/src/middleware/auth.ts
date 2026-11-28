@@ -13,16 +13,23 @@ declare global {
   }
 }
 
-const find_session_user = db.prepare(
-  `SELECT u.id, u.name, u.email, u.role
-   FROM sessions s JOIN users u ON u.id = s.user_id
-   WHERE s.token_hash = ? AND s.expires_at > ? AND u.is_active = 1`
-);
+let find_session_user: ReturnType<typeof db.prepare> | null = null;
+
+function ensure_session_query(): ReturnType<typeof db.prepare> {
+  if (!find_session_user) {
+    find_session_user = db.prepare(
+      `SELECT u.id, u.name, u.email, u.role
+       FROM sessions s JOIN users u ON u.id = s.user_id
+       WHERE s.token_hash = ? AND s.expires_at > ? AND u.is_active = 1`
+    );
+  }
+  return find_session_user;
+}
 
 export const load_session: RequestHandler = (req: Request, _res: Response, next: NextFunction) => {
   const token = req.cookies?.[SESSION_COOKIE];
   if (typeof token === "string" && token) {
-    const user = find_session_user.get(hash_token(token), new Date().toISOString()) as SessionUser | undefined;
+    const user = ensure_session_query().get(hash_token(token), new Date().toISOString()) as SessionUser | undefined;
     if (user) req.user = user;
   }
   next();
