@@ -5,6 +5,7 @@ import { Avatar } from "../components/common/avatar";
 import { Banner } from "../components/common/banner";
 import { Button } from "../components/common/button";
 import { PageHead } from "../components/common/page_head";
+import { Marquee } from "../components/common/marquee";
 import { Row } from "../components/common/row";
 import { SectionHead } from "../components/common/section_head";
 import { Tag } from "../components/common/tag";
@@ -88,16 +89,20 @@ export const ProfilePage = () => {
       <PageHead title="Profile" subtitle="Manage your account." />
       <Row justify="center" wrap className="profile_grid">
         <section className="card" aria-label="Account Details">
-          <SectionHead title="Account" note={<Tag value={user.role} />} />
-          <div className="photo_row">
+          <div className="profile_identity">
             <Avatar name={user.name} src={user.avatar_url} size="lg" />
-            <div className="photo_actions">
-              <input ref={file_input} type="file" accept="image/jpeg,image/png,image/webp" aria-label="Photo File" onChange={(event) => void choose_photo(event)} />
-              <Button icon="plus" loading={photo.loading} onClick={() => file_input.current?.click()}>{user.avatar_url ? "Change Photo" : "Upload Photo"}</Button>
-              {user.avatar_url ? <Button variant="text" icon="trash" loading={removing} onClick={() => void remove_photo()}>Remove Photo</Button> : null}
-              <p className="photo_hint">JPG, PNG, or WebP up to 5 MB. It is cropped to a square.</p>
+            <h2 className="profile_identity_name"><Marquee text={user.name} /></h2>
+            <div className="profile_identity_meta">
+              <Tag value={user.role} />
+              <span>Joined {format_date(user.created_at)}</span>
             </div>
           </div>
+          <input ref={file_input} type="file" accept="image/jpeg,image/png,image/webp" aria-label="Photo File" onChange={(event) => void choose_photo(event)} />
+          <Row justify="between">
+            <Button icon="plus" loading={photo.loading} onClick={() => file_input.current?.click()}>{user.avatar_url ? "Change Photo" : "Upload Photo"}</Button>
+            {user.avatar_url ? <Button icon="trash" loading={removing} onClick={() => void remove_photo()}>Remove Photo</Button> : null}
+          </Row>
+          <p className="photo_hint">JPG, PNG, or WebP up to 5 MB. It is cropped to a square.</p>
           {photo.message ? <Banner kind="error">{photo.message}</Banner> : null}
           {photo.errors.image ? <Banner kind="error">{photo.errors.image}</Banner> : null}
           <form noValidate onSubmit={(event) => { event.preventDefault(); void save_profile(); }}>
@@ -106,7 +111,6 @@ export const ProfilePage = () => {
             {email.trim().toLowerCase() !== user.email ? (
               <PasswordField label="Password to Confirm" value={email_password} on_change={set_email_password} error={profile.errors.current_password} auto_complete="current-password" />
             ) : null}
-            <p className="profile_joined">Joined {format_date(user.created_at)}</p>
             {profile.message ? <Banner kind="error">{profile.message}</Banner> : null}
             <Row justify="between" className="form_actions"><Button variant="primary" type="submit" loading={profile.loading}>Save Changes</Button></Row>
           </form>
