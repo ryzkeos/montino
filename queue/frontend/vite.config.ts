@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-const API_TARGET = process.env.API_PROXY_TARGET ?? 'http://127.0.0.1:4000';
+const API_TARGET = process.env.API_PROXY_TARGET ?? 'http://127.0.0.1:4012';
 
 const server_options = {
   host: '0.0.0.0',

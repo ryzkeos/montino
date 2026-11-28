@@ -32,8 +32,8 @@ npm install
 npm run dev
 ```
 
-- Backend: http://localhost:4000
-- Frontend: http://localhost:5173
+- Backend: http://localhost:4005
+- Frontend: http://localhost:6005
 - The first admin is created from the values in `.env`.
 - `npm run seed` fills the database with three films that are each seven levels deep.
 - The database is `backend/data/tree.sqlite`. A database made by the older four level version is rebuilt on the next start.
