@@ -1,6 +1,6 @@
 # Montino
 
-Three Data Structures and Algorithms projects: Storyroot, a film story tree, Ayala Parking, an array based parking system, and Montino Queue, a queue based schedule planner for actors and directors.
+Three Data Structures and Algorithms projects: Story Root, a film story tree, Ayala Parking, an array based parking system, and Montino Queue, a queue based schedule planner for actors and directors.
 
 ## About
 
@@ -49,3 +49,7 @@ All three use the same shape. The backend is Node with TypeScript over a local S
 - Added the Row component to Ayala Parking and moved every button group, the navigation, the stat row and the card row to it.
 - Added the popover, the custom date field, the custom time field and the date and time field to Ayala Parking, and removed the native date inputs.
 - Hid the native arrows, spinners and clear buttons in Ayala Parking with one global css block.
+
+### v0.6 (2026-11-28)
+
+- Added the custom date and time pickers and the shared Row layout to Story Root, and renamed the component files to snake case.

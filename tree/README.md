@@ -12,12 +12,7 @@ The seven levels of the tree are the film, the act with its number, title and su
 
 Every user can upload a profile photo and change the name, the email and the password from the profile page. A new email needs the current password. The photo is cropped to a square, resized to 256 pixels in the browser, and stored in the SQLite database. The backend runs on port 4000 with the database file at backend/data/tree.sqlite, and the frontend runs on 5173 and proxies the api to the backend. The dev server listens on all interfaces and the api allows every origin, so other devices on the network can open the app at the computer address. The seed script fills the database with three films that are each seven levels deep, so the tree has something to show on the first start. A database made by the older four level version is rebuilt on the next start.
 
-## Shared resources
-
-- Custom controls: Popover, DateField, TimeField, DateTimeField, Select, SelectField, TextField and PasswordField. No native date, time, spinner, clear or reveal controls are shown in any browser.
-- Layout: Row, which spaces same-type children with an explicit justify (start, center, end, between, around, evenly) and a wrap option.
-- Display: Button, IconButton, Icon, Tag, Avatar, Segmented, Modal, ConfirmDialog, Banner, Skeleton, EmptyState, ErrorState, TableWrapper, Marquee and ResponsiveLabel, all in `frontend/src/components/common`.
-- Tokens and helpers: `styles/tokens.css`, `shared/utils/date_utils.ts`, `shared/utils/format_text.ts` and `shared/utils/formatters.ts`.
+The shared parts live in `frontend/src` and are reused by every page: the custom controls, the Popover, the DateField, the TimeField, the DateTimeField, the Select, the SelectField, the TextField and the PasswordField, so no native date, time, spinner, clear or reveal control is shown in any browser, the Row, which spaces same-type children with an explicit justify of start, center, end, between, around or evenly and a wrap option, the display components, the Button, the IconButton, the Icon, the Tag, the Avatar, the Segmented, the Modal, the ConfirmDialog, the Banner, the Skeleton, the EmptyState, the ErrorState, the TableWrapper, the Marquee and the ResponsiveLabel, all in `frontend/src/components/common`, and the helpers, the design tokens in `styles/tokens.css`, the date helpers in `shared/utils/date_utils.ts`, the text helpers in `shared/utils/format_text.ts` and the formatters in `shared/utils/formatters.ts`.
 
 ## Credits
 
