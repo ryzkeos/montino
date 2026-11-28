@@ -33,3 +33,7 @@
 .row_between > :only-child {
   margin-inline: auto;
 }
+
+.row > .button {
+  flex: 1 1 0;
+}

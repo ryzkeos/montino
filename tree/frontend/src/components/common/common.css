@@ -233,4 +233,5 @@ textarea.text_field_input { height: auto; min-height: 7rem; padding-block: var(-
 .row_around { justify-content: space-around; }
 .row_evenly { justify-content: space-evenly; }
 .row_between > :only-child { margin-inline: auto; }
+.row > .button { flex: 1 1 0; }
 ul.row { list-style: none; margin: 0; padding: 0; }
