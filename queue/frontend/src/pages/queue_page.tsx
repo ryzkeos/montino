@@ -5,6 +5,7 @@ import { ConfirmDialog } from '../components/common/confirm_dialog';
 import { FormModal } from '../components/common/form_modal';
 import { PageHead } from '../components/common/page_head';
 import { ResponsiveLabel } from '../components/common/responsive_label';
+import { Row } from '../components/common/row';
 import { ListSkeleton } from '../components/common/skeleton';
 import { use_toast } from '../components/common/toast';
 import { AssignForm } from '../modules/queue_entries/assign_form';
@@ -90,16 +91,16 @@ export function QueuePage() {
       <AsyncView
         state={state}
         skeleton={
-          <div className="queue_lanes">
+          <Row wrap justify="center" className="queue_lanes">
             <ListSkeleton rows={4} />
             <ListSkeleton rows={4} />
-          </div>
+          </Row>
         }
         is_empty={() => false}
         empty={null}
       >
         {(data) => (
-          <div className="queue_lanes">
+          <Row wrap justify="center" className="queue_lanes">
             <QueueLane
               title="Actor Queue"
               entries={data.actor}
@@ -114,7 +115,7 @@ export function QueuePage() {
               can_leave={can_leave}
               on_leave={set_leave_target}
             />
-          </div>
+          </Row>
         )}
       </AsyncView>
       {modal === 'enqueue' ? (

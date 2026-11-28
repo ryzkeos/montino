@@ -12,9 +12,6 @@
   --label_bg: var(--surface);
   --field_bg: var(--surface);
 }
-.profile_card > .button {
-  width: 100%;
-}
 .profile_details {
   display: grid;
   gap: 0;

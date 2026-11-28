@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
+import { DateField } from '../../components/common/date_field';
 import { FormCell, FormGrid } from '../../components/common/form_grid';
 import { SelectField } from '../../components/common/select_field';
 import { TextField } from '../../components/common/text_field';
@@ -62,10 +63,10 @@ export function EnqueueForm({ form_id, show_person, on_submit, on_busy_change }:
           </FormCell>
         ) : null}
         <FormCell>
-          <TextField label="First Free Day" name="available_from" type="date" min={today} value={available_from} on_change={set_available_from} error={errors.available_from} />
+          <DateField label="First Free Day" min={today} value={available_from} on_change={set_available_from} error={errors.available_from} />
         </FormCell>
         <FormCell>
-          <TextField label="Last Free Day" name="available_to" type="date" min={available_from || today} value={available_to} on_change={set_available_to} error={errors.available_to} />
+          <DateField label="Last Free Day" min={available_from || today} value={available_to} on_change={set_available_to} error={errors.available_to} />
         </FormCell>
         <FormCell full>
           <SelectField label="Movie (Optional)" options={movies.options} value={movie_id} on_change={set_movie_id} error={errors.movie_id} />

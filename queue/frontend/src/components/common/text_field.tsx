@@ -1,13 +1,12 @@
-import { useId, type ChangeEvent, type MouseEvent, type ReactNode } from 'react';
+import { useId, type ChangeEvent, type ReactNode } from 'react';
 import { format_text } from '../../shared/utils/format_text';
-import { Icon } from './icon';
 import './text_field.css';
 
 interface TextFieldProps {
   label: string;
   value: string;
   on_change: (value: string) => void;
-  type?: 'text' | 'email' | 'password' | 'date' | 'time' | 'number' | 'search' | 'tel';
+  type?: 'text' | 'email' | 'password' | 'number' | 'search' | 'tel';
   name?: string;
   error?: string;
   disabled?: boolean;
@@ -44,7 +43,6 @@ export function TextField({
 }: TextFieldProps) {
   const id = useId();
   const error_id = `${id}_error`;
-  const is_picker = type === 'date' || type === 'time';
   const shared = {
     id,
     name,
@@ -59,20 +57,11 @@ export function TextField({
     className: `text_field_input${multiline ? ' text_field_textarea' : ''}`,
   };
 
-  const open_picker = (event: MouseEvent<HTMLInputElement>) => {
-    try {
-      event.currentTarget.showPicker?.();
-    } catch {
-      return;
-    }
-  };
-
   return (
     <div
       className="text_field"
       data-invalid={error ? '' : undefined}
       data-multiline={multiline ? '' : undefined}
-      data-float={is_picker ? 'always' : undefined}
       data-disabled={disabled ? '' : undefined}
     >
       <div className="text_field_control" style={{ ['--trailing_count' as string]: trailing_count }}>
@@ -89,18 +78,12 @@ export function TextField({
             min={min}
             max={max}
             step={step}
-            onClick={is_picker ? open_picker : undefined}
             onChange={(event: ChangeEvent<HTMLInputElement>) => on_change(event.target.value)}
           />
         )}
         <label className="text_field_label" htmlFor={id}>
           {format_text(label)}
         </label>
-        {is_picker ? (
-          <span className="text_field_picker_icon">
-            <Icon name={type === 'date' ? 'calendar' : 'clock'} />
-          </span>
-        ) : null}
         {trailing ? <div className="text_field_trailing">{trailing}</div> : null}
       </div>
       <p className="text_field_error" id={error_id}>

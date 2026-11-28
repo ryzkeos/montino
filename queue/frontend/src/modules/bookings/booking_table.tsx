@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Row } from '../../components/common/row';
 import { TableWrapper } from '../../components/common/table_wrapper';
 import { StatusTag } from '../../components/common/status_tag';
 import { BOOKING_STATUS_OPTIONS, BOOKING_STATUS_TONES, label_of } from '../../shared/constants/option_labels';
@@ -60,7 +61,7 @@ export function BookingTable({ label, rows, show_person, actions }: BookingTable
                 </td>
                 {actions ? (
                   <td data-align="center">
-                    <span className="data_table_actions">{actions(booking)}</span>
+                    <Row justify="between">{actions(booking)}</Row>
                   </td>
                 ) : null}
               </tr>

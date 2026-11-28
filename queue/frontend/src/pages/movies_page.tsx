@@ -10,6 +10,7 @@ import { IconButton } from '../components/common/icon_button';
 import { PageHead } from '../components/common/page_head';
 import { Pager } from '../components/common/pager';
 import { ResponsiveLabel } from '../components/common/responsive_label';
+import { Row } from '../components/common/row';
 import { SearchBar } from '../components/common/search_bar';
 import { ListSkeleton } from '../components/common/skeleton';
 import { StatusTag } from '../components/common/status_tag';
@@ -170,10 +171,10 @@ export function MoviesPage() {
                       <td data-align="center">{format_number(movie.booking_count ?? 0)}</td>
                       {is_handler ? (
                         <td data-align="center">
-                          <span className="data_table_actions">
+                          <Row justify="between">
                             <IconButton icon="edit" label={`Edit ${movie.title}`} onClick={() => set_form_target(movie)} />
                             <IconButton icon="trash" tone="danger" label={`Delete ${movie.title}`} onClick={() => set_delete_target(movie)} />
-                          </span>
+                          </Row>
                         </td>
                       ) : null}
                     </tr>
