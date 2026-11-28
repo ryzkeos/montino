@@ -10,6 +10,7 @@ import { IconButton } from '../components/common/icon_button';
 import { PageHead } from '../components/common/page_head';
 import { Pager } from '../components/common/pager';
 import { ResponsiveLabel } from '../components/common/responsive_label';
+import { Row } from '../components/common/row';
 import { SearchBar } from '../components/common/search_bar';
 import { ListSkeleton } from '../components/common/skeleton';
 import { StatusTag } from '../components/common/status_tag';
@@ -208,10 +209,10 @@ export function PeoplePage() {
                       ) : null}
                       {is_handler ? (
                         <td data-align="center">
-                          <span className="data_table_actions">
+                          <Row justify="between">
                             <IconButton icon="edit" label={`Edit ${person.full_name}`} onClick={() => set_form_target(person)} />
                             <IconButton icon="trash" tone="danger" label={`Delete ${person.full_name}`} onClick={() => set_delete_target(person)} />
-                          </span>
+                          </Row>
                         </td>
                       ) : null}
                     </tr>

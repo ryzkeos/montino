@@ -21,9 +21,6 @@
   color: var(--text_muted);
 }
 .page_head_actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space_2);
   flex: none;
   margin-left: auto;
 }
@@ -36,8 +33,5 @@
   }
   .page_head_actions {
     flex: 1 1 100%;
-  }
-  .page_head_actions > * {
-    flex: 1 1 0;
   }
 }

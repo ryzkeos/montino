@@ -1,0 +1,75 @@
+.date_field_head {
+  display: flex;
+  align-items: center;
+  gap: var(--space_1);
+  margin-bottom: var(--space_2);
+}
+.date_field_selects {
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--space_1);
+  min-width: 0;
+}
+.date_field_select {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.date_field_select select {
+  width: 100%;
+  height: var(--touch_target);
+  padding: 0 var(--space_5) 0 var(--space_2);
+  border: var(--border_width) solid var(--border_strong);
+  border-radius: var(--radius_s);
+  background: var(--field_bg);
+  color: var(--text);
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.date_field_select .icon {
+  position: absolute;
+  top: 50%;
+  right: var(--space_2);
+  color: var(--text_muted);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+.date_field_weekdays,
+.date_field_grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.date_field_weekdays {
+  padding-bottom: var(--space_1);
+  color: var(--text_muted);
+  font-size: var(--text_caption);
+  text-align: center;
+}
+.date_field_day {
+  height: var(--touch_target);
+  border: 0;
+  border-radius: var(--radius_s);
+  background: transparent;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.date_field_day:hover:not(:disabled) {
+  background: var(--surface_muted);
+}
+.date_field_day[data-outside] {
+  color: var(--text_muted);
+}
+.date_field_day[data-today] {
+  box-shadow: inset 0 0 0 var(--border_width) var(--accent);
+}
+.date_field_day[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent_text);
+}
+.date_field_day:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.date_field_footer {
+  margin-top: var(--space_2);
+}

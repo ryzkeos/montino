@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Banner } from '../components/common/banner';
 import { Button } from '../components/common/button';
 import { PageHead } from '../components/common/page_head';
+import { Row } from '../components/common/row';
 import { SectionHead } from '../components/common/section_head';
 import { use_toast } from '../components/common/toast';
 import { PersonForm } from '../modules/people/person_form';
@@ -56,9 +57,11 @@ export function ProfilePage() {
             <SectionHead title="Your Details" />
           </div>
           <PersonForm form_id={FORM_ID} initial={person} can_set_status={false} on_submit={save} on_busy_change={set_busy} />
-          <Button type="submit" form={FORM_ID} variant="primary" loading={busy}>
-            Save Changes
-          </Button>
+          <Row justify="between">
+            <Button type="submit" form={FORM_ID} variant="primary" loading={busy}>
+              Save Changes
+            </Button>
+          </Row>
         </section>
       ) : (
         <Banner tone="info">The handler account has no actor or director profile.</Banner>

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { format_text } from '../../shared/utils/format_text';
 import { Icon, type IconName } from './icon';
+import { Row } from './row';
 import './empty_state.css';
 
 interface EmptyStateProps {
@@ -19,7 +20,11 @@ export function EmptyState({ icon = 'inbox', title, body, action, framed = true 
       </span>
       <h2 className="empty_state_title">{format_text(title)}</h2>
       {body ? <p className="empty_state_body">{format_text(body)}</p> : null}
-      {action ? <div className="empty_state_action">{action}</div> : null}
+      {action ? (
+        <div className="empty_state_action">
+          <Row justify="center">{action}</Row>
+        </div>
+      ) : null}
     </div>
   );
 }

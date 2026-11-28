@@ -42,9 +42,6 @@
   padding: var(--space_5);
 }
 .modal_footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--space_3);
   padding: var(--space_4) var(--space_5);
   border-top: var(--border_width) solid var(--border);
 }
@@ -65,9 +62,6 @@
   }
   .modal_footer {
     padding: var(--space_3) var(--space_4);
-  }
-  .modal_footer > * {
-    flex: 1 1 0;
   }
 }
 @keyframes modal_sheet_up {

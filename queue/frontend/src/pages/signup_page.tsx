@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AuthCard } from '../components/auth/auth_card';
 import { PasswordField } from '../components/auth/password_field';
 import { Button } from '../components/common/button';
+import { Row } from '../components/common/row';
 import { SegmentedControl } from '../components/common/segmented_control';
 import { TextField } from '../components/common/text_field';
 import { use_toast } from '../components/common/toast';
@@ -66,9 +67,11 @@ export function SignupPage() {
         <TextField label="Email" name="email" type="email" value={email} on_change={set_email} error={errors.email} autocomplete="email" />
         <PasswordField label="Password" name="password" value={password} on_change={set_password} error={errors.password} autocomplete="new-password" />
         <PasswordField label="Confirm Password" name="confirm" value={confirm} on_change={set_confirm} error={errors.confirm} autocomplete="new-password" />
-        <Button type="submit" variant="primary" loading={submitting}>
-          Create Account
-        </Button>
+        <Row justify="between">
+          <Button type="submit" variant="primary" loading={submitting}>
+            Create Account
+          </Button>
+        </Row>
       </form>
     </AuthCard>
   );

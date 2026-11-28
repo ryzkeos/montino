@@ -1,4 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react';
+import { DateField } from '../../components/common/date_field';
+import { TimeField } from '../../components/common/time_field';
 import { FormCell, FormGrid } from '../../components/common/form_grid';
 import { SegmentedControl } from '../../components/common/segmented_control';
 import { SelectField } from '../../components/common/select_field';
@@ -82,13 +84,13 @@ export function AssignForm({ form_id, default_kind, on_submit, on_busy_change }:
           </FormCell>
         ) : null}
         <FormCell full>
-          <TextField label="Date" name="booking_date" type="date" min={selected_movie?.start_date} max={selected_movie?.end_date} value={booking_date} on_change={set_booking_date} error={errors.booking_date} />
+          <DateField label="Date" min={selected_movie?.start_date} max={selected_movie?.end_date} value={booking_date} on_change={set_booking_date} error={errors.booking_date} />
         </FormCell>
         <FormCell>
-          <TextField label="Start Time" name="start_time" type="time" value={start_time} on_change={set_start_time} error={errors.start_time} />
+          <TimeField label="Start Time" value={start_time} on_change={set_start_time} error={errors.start_time} />
         </FormCell>
         <FormCell>
-          <TextField label="End Time" name="end_time" type="time" value={end_time} on_change={set_end_time} error={errors.end_time} />
+          <TimeField label="End Time" value={end_time} on_change={set_end_time} error={errors.end_time} />
         </FormCell>
         <FormCell>
           <TextField label="Place" name="place" value={place} on_change={set_place} error={errors.place} max_length={120} />
