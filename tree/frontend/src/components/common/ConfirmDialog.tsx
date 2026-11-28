@@ -44,8 +44,8 @@ export const ConfirmDialog = ({ open, title, message, confirm_label, on_confirm,
       on_close={cancel}
       footer={
         <>
-          <Button grow onClick={cancel} disabled={loading}>Cancel</Button>
-          <Button grow variant={danger ? "danger" : "primary"} loading={loading} onClick={run}>{confirm_label}</Button>
+          <Button onClick={cancel} disabled={loading}>Cancel</Button>
+          <Button variant={danger ? "danger" : "primary"} loading={loading} onClick={run}>{confirm_label}</Button>
         </>
       }
     >

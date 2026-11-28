@@ -12,6 +12,13 @@ The seven levels of the tree are the film, the act with its number, title and su
 
 Every user can upload a profile photo and change the name, the email and the password from the profile page. A new email needs the current password. The photo is cropped to a square, resized to 256 pixels in the browser, and stored in the SQLite database. The backend runs on port 4000 with the database file at backend/data/tree.sqlite, and the frontend runs on 5173 and proxies the api to the backend. The dev server listens on all interfaces and the api allows every origin, so other devices on the network can open the app at the computer address. The seed script fills the database with three films that are each seven levels deep, so the tree has something to show on the first start. A database made by the older four level version is rebuilt on the next start.
 
+## Shared resources
+
+- Custom controls: Popover, DateField, TimeField, DateTimeField, Select, SelectField, TextField and PasswordField. No native date, time, spinner, clear or reveal controls are shown in any browser.
+- Layout: Row, which spaces same-type children with an explicit justify (start, center, end, between, around, evenly) and a wrap option.
+- Display: Button, IconButton, Icon, Tag, Avatar, Segmented, Modal, ConfirmDialog, Banner, Skeleton, EmptyState, ErrorState, TableWrapper, Marquee and ResponsiveLabel, all in `frontend/src/components/common`.
+- Tokens and helpers: `styles/tokens.css`, `shared/utils/date_utils.ts`, `shared/utils/format_text.ts` and `shared/utils/formatters.ts`.
+
 ## Credits
 
 - Author: ryzkeos
@@ -37,3 +44,8 @@ Every user can upload a profile photo and change the name, the email and the pas
 - Made the tree seven levels deep with the acts, the shots and the lines.
 - Named the site Story Root.
 - Made the email editable, with the current password required for a change.
+
+### v0.4 (2026-11-28)
+
+- Replaced the native date and time inputs with custom pickers that look the same in every browser.
+- Added the Row layout component and used it for every button group, stat row and card row.

@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { format_text } from "../../shared/utils/format_text";
 import { IconButton } from "./IconButton";
+import { Row } from "./Row";
 import { pop_modal, push_modal, use_is_top_modal } from "./modal_stack";
 
 interface ModalProps {
@@ -50,6 +51,7 @@ export const Modal = ({ open, title, on_close, children, footer, wide = false, r
 
   const on_key_down = (event: React.KeyboardEvent) => {
     if (event.key === "Escape") {
+      if (event.defaultPrevented) return;
       event.stopPropagation();
       close_ref.current();
       return;
@@ -76,7 +78,7 @@ export const Modal = ({ open, title, on_close, children, footer, wide = false, r
           <IconButton icon="close" label="Close" onClick={on_close} />
         </div>
         <div className="modal_body">{children}</div>
-        {footer ? <div className="modal_footer">{footer}</div> : null}
+        {footer ? <div className="modal_footer"><Row justify="between">{footer}</Row></div> : null}
       </div>
     </div>,
     document.body

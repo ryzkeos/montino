@@ -5,6 +5,7 @@ import { Avatar } from "../components/common/Avatar";
 import { Banner } from "../components/common/Banner";
 import { Button } from "../components/common/Button";
 import { PageHead } from "../components/common/PageHead";
+import { Row } from "../components/common/Row";
 import { SectionHead } from "../components/common/SectionHead";
 import { Tag } from "../components/common/Tag";
 import { TextField } from "../components/common/TextField";
@@ -85,7 +86,7 @@ export const ProfilePage = () => {
   return (
     <>
       <PageHead title="Profile" subtitle="Manage your account." />
-      <div className="profile_grid">
+      <Row justify="center" wrap className="profile_grid">
         <section className="card" aria-label="Account Details">
           <SectionHead title="Account" note={<Tag value={user.role} />} />
           <div className="photo_row">
@@ -107,7 +108,7 @@ export const ProfilePage = () => {
             ) : null}
             <p className="profile_joined">Joined {format_date(user.created_at)}</p>
             {profile.message ? <Banner kind="error">{profile.message}</Banner> : null}
-            <div className="form_actions"><Button variant="primary" type="submit" loading={profile.loading}>Save Changes</Button></div>
+            <Row justify="between" className="form_actions"><Button variant="primary" type="submit" loading={profile.loading}>Save Changes</Button></Row>
           </form>
         </section>
         <section className="card" aria-label="Change Password">
@@ -117,10 +118,10 @@ export const ProfilePage = () => {
             <PasswordField label="New Password" value={passwords.next} on_change={(value) => set_passwords({ ...passwords, next: value })} error={password.errors.new_password} on_help={() => set_help(true)} auto_complete="new-password" />
             <PasswordField label="Confirm Password" value={passwords.confirm} on_change={(value) => set_passwords({ ...passwords, confirm: value })} error={confirm_error} on_help={() => set_help(true)} auto_complete="new-password" />
             {password.message ? <Banner kind="error">{password.message}</Banner> : null}
-            <div className="form_actions"><Button variant="primary" type="submit" loading={password.loading}>Change Password</Button></div>
+            <Row justify="between" className="form_actions"><Button variant="primary" type="submit" loading={password.loading}>Change Password</Button></Row>
           </form>
         </section>
-      </div>
+      </Row>
       <PasswordHelp open={help} on_close={() => set_help(false)} />
     </>
   );

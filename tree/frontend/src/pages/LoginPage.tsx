@@ -4,6 +4,7 @@ import { AuthCard } from "../components/auth/AuthCard";
 import { PasswordField } from "../components/auth/PasswordField";
 import { Banner } from "../components/common/Banner";
 import { Button } from "../components/common/Button";
+import { Row } from "../components/common/Row";
 import { TextField } from "../components/common/TextField";
 import { APP_NAME } from "../config/constants";
 import { use_submit } from "../shared/hooks/use_submit";
@@ -31,7 +32,7 @@ export const LoginPage = () => {
         <TextField label="Email" type="email" value={email} on_change={set_email} error={local.email ?? errors.email} auto_complete="email" autofocus />
         <PasswordField label="Password" value={password} on_change={set_password} error={local.password ?? errors.password} auto_complete="current-password" />
         {message ? <Banner kind="error">{message}</Banner> : null}
-        <Button variant="primary" type="submit" loading={loading} grow>Log In</Button>
+        <Row justify="between"><Button variant="primary" type="submit" loading={loading}>Log In</Button></Row>
       </form>
     </AuthCard>
   );

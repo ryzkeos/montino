@@ -5,6 +5,7 @@ import { PasswordField } from "../components/auth/PasswordField";
 import { PasswordHelp } from "../components/auth/PasswordHelp";
 import { Banner } from "../components/common/Banner";
 import { Button } from "../components/common/Button";
+import { Row } from "../components/common/Row";
 import { TextField } from "../components/common/TextField";
 import { use_submit } from "../shared/hooks/use_submit";
 import { use_auth } from "../state/auth_context";
@@ -36,7 +37,7 @@ export const SignupPage = () => {
         <PasswordField label="Password" value={values.password} on_change={set("password")} error={local.password ?? errors.password} on_help={() => set_help(true)} auto_complete="new-password" />
         <PasswordField label="Confirm Password" value={values.confirm} on_change={set("confirm")} error={local.confirm} on_help={() => set_help(true)} auto_complete="new-password" />
         {message ? <Banner kind="error">{message}</Banner> : null}
-        <Button variant="primary" type="submit" loading={loading} grow>Sign Up</Button>
+        <Row justify="between"><Button variant="primary" type="submit" loading={loading}>Sign Up</Button></Row>
       </form>
       <PasswordHelp open={help} on_close={() => set_help(false)} />
     </AuthCard>

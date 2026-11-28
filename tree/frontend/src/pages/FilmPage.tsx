@@ -6,6 +6,7 @@ import { EmptyState } from "../components/common/EmptyState";
 import { ErrorState } from "../components/common/ErrorState";
 import { PageHead } from "../components/common/PageHead";
 import { ResponsiveLabel } from "../components/common/ResponsiveLabel";
+import { Row } from "../components/common/Row";
 import { Segmented } from "../components/common/Segmented";
 import { SectionHead } from "../components/common/SectionHead";
 import { Skeleton } from "../components/common/Skeleton";
@@ -196,15 +197,15 @@ export const FilmPage = () => {
   return (
     <>
       <PageHead title={film.title} raw_title tag={<Tag value={film.status} />} subtitle={film.logline || undefined} actions={back} />
-      <ul className="stat_row plain_list" aria-label="Tree Statistics">
+      <Row justify="around" as="ul" label="Tree Statistics" className="stat_row">
         {tiles.map((tile) => (
           <li key={tile.label} className="stat_tile">
             <span className="stat_tile_value">{format_number(tile.value)}</span>
             <span className="stat_tile_label"><ResponsiveLabel long={tile.label} short={tile.short} /></span>
           </li>
         ))}
-      </ul>
-      <div className="film_grid">
+      </Row>
+      <Row justify="center" wrap className="film_grid">
         <section className="card" aria-label="Story Structure">
           <SectionHead title="Story Structure" note={`${stats.total_nodes} Nodes`} />
           <Segmented<ViewMode>
@@ -230,7 +231,7 @@ export const FilmPage = () => {
           <SectionHead title="Details" />
           <NodeDetail node={selected} film={film} path={path.map((node) => node.title)} can_edit={can_edit} on_action={(action) => void on_action(action)} />
         </section>
-      </div>
+      </Row>
 
       {dialog?.type === "edit_film" ? <FilmFormModal film={film} on_close={close} on_saved={saved} /> : null}
       {dialog?.type === "cast" ? <CastModal film_id={film_id} can_edit={can_edit} on_close={close} on_changed={story.reload} /> : null}

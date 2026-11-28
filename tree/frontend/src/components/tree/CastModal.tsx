@@ -10,6 +10,7 @@ import { EmptyState } from "../common/EmptyState";
 import { ErrorState } from "../common/ErrorState";
 import { IconButton } from "../common/IconButton";
 import { Modal } from "../common/Modal";
+import { Row } from "../common/Row";
 import { Skeleton } from "../common/Skeleton";
 import { TableWrapper } from "../common/TableWrapper";
 import { Tag } from "../common/Tag";
@@ -69,10 +70,10 @@ export const CastModal = ({ film_id, can_edit, on_close, on_changed }: CastModal
                   <td>{format_text_value(character.age)}</td>
                   {can_edit ? (
                     <td>
-                      <span className="table_actions">
+                      <Row justify="center">
                         <IconButton icon="edit" label={`Edit ${character.name}`} onClick={() => set_form({ character })} />
                         <IconButton icon="trash" label={`Delete ${character.name}`} danger onClick={() => set_removing(character)} />
-                      </span>
+                      </Row>
                     </td>
                   ) : null}
                 </tr>

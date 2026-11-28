@@ -8,6 +8,7 @@ import { ToastProvider } from "./state/toast_context";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./components/common/common.css";
+import "./components/common/picker.css";
 import "./layouts/layout.css";
 import "./components/tree/tree.css";
 import "./pages/pages.css";

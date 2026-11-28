@@ -41,7 +41,12 @@
   --z_sticky: 20;
   --z_menu: 30;
   --z_modal: 40;
+  --z_popover: 45;
   --z_toast: 50;
+
+  --popover_width: 21.5rem;
+  --day_size: 2.5rem;
+  --field_width_md: 12rem;
 }
 
 [data-theme="dark"] {
