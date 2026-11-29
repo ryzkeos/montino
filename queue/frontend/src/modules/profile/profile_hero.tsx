@@ -28,7 +28,7 @@ export function ProfileHero({ user, role_label }: ProfileHeroProps) {
   const [picked, set_picked] = useState<File | null>(null);
   const [confirm_remove, set_confirm_remove] = useState(false);
   const [removing, set_removing] = useState(false);
-  const name = user.person?.full_name ?? user.username;
+  const name = user.person?.full_name ?? user.display_name ?? user.username;
   const has_photo = Boolean(user.avatar_url);
 
   const on_pick = (event: ChangeEvent<HTMLInputElement>) => {

@@ -23,7 +23,7 @@ export function ProfileMenu() {
   const trigger_ref = useRef<HTMLButtonElement>(null);
   const menu_ref = useRef<HTMLDivElement>(null);
 
-  const name = user?.person?.full_name ?? user?.username ?? '';
+  const name = user?.person?.full_name ?? user?.display_name ?? user?.username ?? '';
 
   const items: MenuItem[] = [
     { label: 'Home', icon: 'home', run: () => navigate('/') },

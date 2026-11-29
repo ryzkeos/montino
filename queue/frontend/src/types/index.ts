@@ -95,6 +95,7 @@ export interface AuthUser {
   username: string;
   email: string;
   role: UserRole;
+  display_name?: string | null;
   avatar_url?: string | null;
   person: Person | null;
 }

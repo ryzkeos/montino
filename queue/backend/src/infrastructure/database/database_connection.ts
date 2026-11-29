@@ -13,6 +13,7 @@ db.exec(SCHEMA_SQL);
 
 const user_columns = (db.prepare('PRAGMA table_info(users)').all() as { name: string }[]).map((column) => column.name);
 for (const [name, type] of [
+  ['display_name', 'TEXT'],
   ['avatar_data', 'BLOB'],
   ['avatar_mime', 'TEXT'],
   ['avatar_updated_at', 'TEXT'],

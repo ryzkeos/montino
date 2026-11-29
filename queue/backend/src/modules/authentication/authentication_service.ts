@@ -95,12 +95,14 @@ export async function login(input: z.infer<typeof login_schema>): Promise<AuthUs
 
 export function get_me(user: AuthUser) {
   const person = user.person_id ? get_person_row(user.person_id) : null;
+  const account = db.prepare('SELECT display_name FROM users WHERE id = ?').get(user.id) as { display_name: string | null } | undefined;
   return {
     user: {
       id: user.id,
       username: user.username,
       email: user.email,
       role: user.role,
+      display_name: account?.display_name ?? null,
       avatar_url: avatar_url_for_user(user.id),
       person: person ? person_view(person, user) : null,
     },
