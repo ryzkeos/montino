@@ -46,16 +46,23 @@ npm install
 cp .env.example .env
 ```
 
-Set `SEED_ADMIN_PASSWORD` in `array/backend/.env` before the first start. With an empty password a random one is printed once in the console. Then:
+Create the admin account, then start the backend:
 
 ```bash
+npm run seed
 npm run dev
 ```
 
-To fill the system with demo data, stop the backend once the first start has finished and run this in `array/backend`:
+To fill the system with mock data for a presentation, stop the backend and run this in `array/backend`:
 
 ```bash
-npm run seed:demo
+npm run seed:info
+```
+
+To wipe the whole database and start again, stop the backend and run:
+
+```bash
+npm run seed:reset
 ```
 
 In a second terminal:
@@ -68,9 +75,10 @@ npm run dev
 
 - Backend: http://localhost:4009
 - Frontend: http://localhost:6009
-- The first admin is created on the first start from `SEED_ADMIN_USERNAME` and `SEED_ADMIN_PASSWORD`.
-- The database is `backend/data/ayala_parking.sqlite`.
-- `npm run seed:demo` adds three attendants (`maria.santos`, `joel.reyes`, `ana.cruz`, password `attendant_123` or `DEMO_PASSWORD`), about 110 paid tickets over the last two weeks, 18 cars parked now and 3 voided tickets. It does nothing if tickets already exist.
+- `npm run seed` creates the admin John Ruenz with the email `admin@local.com` and the password `admin777`. Run it again at any time to put those credentials back. The login takes the email or the username `admin`. Change them with `SEED_ADMIN_NAME`, `SEED_ADMIN_EMAIL`, `SEED_ADMIN_USERNAME` and `SEED_ADMIN_PASSWORD` in `array/backend/.env`.
+- `npm run seed:info` adds the admin if it is missing, then three attendants (`maria.santos`, `joel.reyes`, `ana.cruz`, password `attendant_123` or `DEMO_PASSWORD`), about 110 paid tickets over the last two weeks, 18 cars parked now, 3 voided tickets and the branch address and TIN for the receipts. It does nothing if tickets already exist, so run `npm run seed:reset` first for a fresh set.
+- `npm run seed:reset` deletes the database file and everything in it, including the users and the photos. It refuses to run when `NODE_ENV` is `production` unless `--force` is added.
+- The database is `backend/data/ayala_parking.sqlite`. The first start of the backend on an empty database still creates the defaults and one admin, with the password from `SEED_ADMIN_PASSWORD` or a random one shown once.
 
 ## Montino Queue (queue)
 

@@ -12,7 +12,7 @@ Each film has a cast list. A character is created once in the cast and then plac
 
 Every user has a profile page. They can upload a photo, which is cropped to a square and shrunk in the browser before it is saved, change their name and email, and change their password. Changing the email asks for the current password.
 
-Dates and times use our own pickers instead of the browser ones, so they look the same everywhere. Button groups and card rows share one Row component that spaces them with an explicit justify, and the dashboard cards share the same width across the row. The shared pieces are listed in SHARED_RESOURCES.md, and the setup steps are in INSTALLATION.md at the root of the repository.
+Dates and times use our own pickers instead of the browser ones, so they look the same everywhere. Button groups and card rows share one Row component that spaces them with an explicit justify, and the dashboard cards share the same width across the row. The backend has three seed commands. `npm run seed` creates the admin (John Ruenz, admin@local.com), `npm run seed:info` adds the demo films and two demo users so the system can be presented, and `npm run seed:reset` wipes the database. The logo in the app and the icon in the browser tab are the same mark. The shared pieces are listed in SHARED_RESOURCES.md, and the setup steps are in INSTALLATION.md at the root of the repository.
 
 ## Credits
 
@@ -48,3 +48,9 @@ Dates and times use our own pickers instead of the browser ones, so they look th
 - Renamed the site to Film Directory.
 - Made the dashboard cards share one width across the row.
 - Redesigned the profile page with the photo upload, the editable details and the password form.
+
+### v0.6 (2026-11-29)
+
+- Added the seed, seed:info and seed:reset commands for the admin, the demo data and a clean wipe.
+- The server no longer creates an admin by itself, so run the seed command once on a new database.
+- Set the backend default port to 4005 and redesigned the logo so it matches the browser tab icon.

@@ -28,7 +28,7 @@ export function LoginPage() {
     event.preventDefault();
     if (busy) return;
     const next_errors: Record<string, string> = {};
-    if (username.trim() === '') next_errors.username = 'Enter Your Username';
+    if (username.trim() === '') next_errors.username = 'Enter Your Username Or Email';
     if (password === '') next_errors.password = 'Enter Your Password';
     set_errors(next_errors);
     set_failure(null);
@@ -52,7 +52,7 @@ export function LoginPage() {
         <p className="login_subtitle">{format_text('Log In To Manage Parking')}</p>
         {failure ? <Banner tone="error">{failure}</Banner> : null}
         <div style={{ height: 'var(--space_3)' }} />
-        <TextField label="Username" value={username} onChange={set_username} error={errors.username} autoComplete="username" autoFocus />
+        <TextField label="Username Or Email" value={username} onChange={set_username} error={errors.username} autoComplete="username" autoFocus />
         <TextField label="Password" type="password" value={password} onChange={set_password} error={errors.password} autoComplete="current-password" />
         <Row justify="between" className="form_actions">
           <Button type="submit" variant="primary" loading={busy}>Log In</Button>
