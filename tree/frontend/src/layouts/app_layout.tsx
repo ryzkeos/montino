@@ -1,6 +1,6 @@
 import { Link, Outlet } from "react-router-dom";
 import { IconButton } from "../components/common/icon_button";
-import { Icon } from "../components/common/icon";
+import { Logo } from "../components/common/logo";
 import { ProfileMenu } from "../components/navigation/profile_menu";
 import { APP_NAME } from "../config/constants";
 import { use_theme } from "../state/theme_context";
@@ -12,7 +12,7 @@ export const AppLayout = () => {
       <a className="skip_link" href="#main">Skip To Content</a>
       <header className="app_header">
         <Link to="/" className="app_header_brand" aria-label={`${APP_NAME} Home`}>
-          <Icon name="tree" size={24} />
+          <Logo size={32} />
           <span className="app_header_brand_name">{APP_NAME}</span>
         </Link>
         <div className="app_header_actions">

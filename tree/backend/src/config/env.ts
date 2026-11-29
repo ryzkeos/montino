@@ -6,13 +6,13 @@ const read_number = (value: string | undefined, fallback: number): number => {
 };
 
 export const env = {
-  PORT: read_number(process.env.PORT, 4000),
+  PORT: read_number(process.env.PORT, 4005),
   HOST: process.env.HOST ?? "0.0.0.0",
   DB_PATH: process.env.DB_PATH ?? path.resolve(process.cwd(), "data", "tree.sqlite"),
   SESSION_DAYS: read_number(process.env.SESSION_DAYS, 7),
-  ADMIN_NAME: process.env.ADMIN_NAME ?? "Admin",
-  ADMIN_EMAIL: (process.env.ADMIN_EMAIL ?? "admin@local.com").toLowerCase(),
-  ADMIN_PASSWORD: process.env.ADMIN_PASSWORD ?? "",
+  SEED_ADMIN_NAME: process.env.SEED_ADMIN_NAME?.trim() || "John Ruenz",
+  SEED_ADMIN_EMAIL: (process.env.SEED_ADMIN_EMAIL?.trim() || "admin@local.com").toLowerCase(),
+  SEED_ADMIN_PASSWORD: process.env.SEED_ADMIN_PASSWORD || "admin777",
 };
 
 export const SESSION_COOKIE = "film_directory_session";

@@ -1,7 +1,13 @@
+import { hash_password } from "../utils/security.js";
 import { db } from "./connection.js";
-import { bootstrap_database } from "./bootstrap.js";
+import { seed_admin } from "./seed_admin.js";
 
-bootstrap_database();
+const DEMO_PASSWORD = "demo777";
+
+const DEMO_USERS = [
+  { name: "Maria Santos", email: "writer@local.com", role: "writer" },
+  { name: "Joel Reyes", email: "viewer@local.com", role: "viewer" },
+];
 
 interface LineSpec { text: string; delivery?: string }
 interface CastSpec { name: string; action: string; notes?: string; lines?: LineSpec[] }
@@ -145,16 +151,14 @@ const FILMS: FilmSpec[] = [
   },
 ];
 
-const admin = db.prepare("SELECT id FROM users WHERE role = 'admin' ORDER BY id LIMIT 1").get() as { id: number } | undefined;
-
-const insert_film = db.transaction((spec: FilmSpec) => {
+const insert_film = db.transaction((spec: FilmSpec, admin_id: number) => {
   const film_id = Number(
     db
       .prepare(
         `INSERT INTO films (title, genre, logline, synopsis, director_name, language, runtime_minutes, release_date, status, created_by)
          VALUES (?, ?, ?, ?, ?, ?, ?, '', ?, ?)`
       )
-      .run(spec.title, spec.genre, spec.logline, spec.synopsis, spec.director, spec.language, spec.runtime, spec.status, admin?.id ?? null).lastInsertRowid
+      .run(spec.title, spec.genre, spec.logline, spec.synopsis, spec.director, spec.language, spec.runtime, spec.status, admin_id).lastInsertRowid
   );
   const character_ids = new Map<string, number>();
   for (const c of spec.characters) {
@@ -203,10 +207,28 @@ const insert_film = db.transaction((spec: FilmSpec) => {
   return nodes;
 });
 
-for (const spec of FILMS) {
-  if (db.prepare("SELECT id FROM films WHERE title = ?").get(spec.title)) {
-    console.log(`${spec.title}: already exists, skipped.`);
-    continue;
+export const seed_info = (): void => {
+  const admin = seed_admin();
+
+  let users_added = 0;
+  for (const demo of DEMO_USERS) {
+    if (db.prepare("SELECT id FROM users WHERE email = ?").get(demo.email)) continue;
+    db.prepare("INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)").run(demo.name, demo.email, hash_password(DEMO_PASSWORD), demo.role);
+    users_added += 1;
   }
-  console.log(`${spec.title}: created with ${insert_film(spec)} nodes.`);
-}
+
+  let films_added = 0;
+  for (const spec of FILMS) {
+    if (db.prepare("SELECT id FROM films WHERE title = ?").get(spec.title)) {
+      console.log(`${spec.title}: already exists, skipped.`);
+      continue;
+    }
+    console.log(`${spec.title}: created with ${insert_film(spec, admin.id)} nodes.`);
+    films_added += 1;
+  }
+
+  console.log(`demo data added: ${films_added} films and ${users_added} users.`);
+  console.log(`writer login: writer@local.com with password ${DEMO_PASSWORD}`);
+  console.log(`viewer login: viewer@local.com with password ${DEMO_PASSWORD}`);
+  console.log(`admin login: ${admin.email} with password ${admin.password}`);
+};

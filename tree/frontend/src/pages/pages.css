@@ -35,7 +35,7 @@
   width: min(100%, 26rem); display: grid; gap: var(--space_2); padding: var(--space_6) var(--space_5); text-align: center;
   background: var(--surface); border: var(--border_width) solid var(--border); border-radius: var(--radius_lg); box-shadow: var(--shadow_md);
 }
-.auth_card_logo { justify-self: center; display: grid; place-items: center; width: 4rem; aspect-ratio: 1 / 1; border-radius: 50%; background: var(--surface_2); color: var(--accent); }
+.auth_card_logo { justify-self: center; display: grid; margin-bottom: var(--space_2); }
 .auth_card_title { font-size: var(--text_title); }
 .auth_card_subtitle { color: var(--text_muted); margin-bottom: var(--space_4); }
 .auth_form { display: grid; gap: var(--space_1); text-align: left; }
