@@ -30,7 +30,7 @@ export function SectionNav() {
   if (!user) return null;
   return (
     <nav className="section_nav" aria-label="Main">
-      <Row as="ul" justify="around" className="plain_list">
+      <Row as="ul" justify="around" fill className="plain_list">
         {ITEMS.filter((item) => item.roles.includes(user.role)).map((item) => (
           <li key={item.to} className="section_nav_item">
             <NavLink to={item.to} end={item.end} className="section_nav_link" aria-label={format_text(item.label)} title={format_text(item.label)}>

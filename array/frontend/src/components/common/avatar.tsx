@@ -6,7 +6,7 @@ import { initials_of } from '../../shared/utils/formatters';
 interface AvatarProps {
   name: string;
   src: string | null;
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg' | 'xl';
 }
 
 export function Avatar({ name, src, size = 'md' }: AvatarProps) {
@@ -14,7 +14,7 @@ export function Avatar({ name, src, size = 'md' }: AvatarProps) {
   useEffect(() => set_failed(false), [src]);
   return (
     <span className={class_names('avatar', `avatar_${size}`)} aria-hidden="true">
-      {src && !failed ? <img className="avatar_image" src={api_url(src)} alt="" onError={() => set_failed(true)} /> : initials_of(name)}
+      {src && !failed ? <img className="avatar_image" src={src.startsWith('data:') ? src : api_url(src)} alt="" onError={() => set_failed(true)} /> : initials_of(name)}
     </span>
   );
 }

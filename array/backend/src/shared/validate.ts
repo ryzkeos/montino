@@ -1,6 +1,14 @@
 import { z } from 'zod';
 import { AppError } from './app_error.js';
 
+export const username_rule = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .min(3, 'Use At Least 3 Characters')
+  .max(32, 'Use 32 Characters Or Fewer')
+  .regex(/^[a-z0-9_.]+$/, 'Use Letters, Numbers, Dot Or Underscore');
+
 export const optional_email = z
   .string()
   .trim()
