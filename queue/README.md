@@ -12,7 +12,9 @@ The queue is a real linked list queue (`backend/src/shared/data_structures/queue
 
 The roles are handler, director and actor. The handler sees and manages everything: the people, the movies, the bookings, the queue and the assignments. The director and the actor see their own schedule, confirm their own bookings, edit their own profile, join or leave the queue, and see the movie list and the queue.
 
-Dates and times use custom pickers that look the same in every browser, and rows of buttons, tabs and cards use one shared Row layout.
+Dates and times use custom pickers that look the same in every browser. Rows that hold only buttons, tabs or cards use one shared Row layout and stretch across the full width of their parent, even on a phone, and tables keep a minimum and a maximum height.
+
+Everyone can open the profile page to upload and crop a photo, change the username and email, change the password and edit their details. The photo is cropped in the browser, kept small and stored in the database.
 
 The backend runs on port 4012 and the frontend on 6012. Both listen on all network interfaces, the frontend proxies the api to the backend, and the backend accepts requests from any origin, so another device on the same network can open the app at the computer address. The seed adds demo movies, people, bookings and queue entries.
 
@@ -36,3 +38,9 @@ The backend runs on port 4012 and the frontend on 6012. Both listen on all netwo
 
 - Replaced the native date and time inputs with custom pickers.
 - Added the shared Row layout for rows of the same kind.
+
+### v0.3 (2026-11-28)
+
+- Added the profile page with photo upload and crop, account, password and details editing.
+- Made navigation, button rows and card rows fill the width of their parent on every screen size.
+- Gave tables a minimum and maximum height, and equal height when tables share a row.
