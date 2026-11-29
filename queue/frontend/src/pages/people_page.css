@@ -1,0 +1,11 @@
+.people_name {
+  display: flex;
+  align-items: center;
+  gap: var(--space_2);
+  min-width: 0;
+}
+.people_name_text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

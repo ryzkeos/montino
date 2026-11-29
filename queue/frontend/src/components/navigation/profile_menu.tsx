@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { use_auth } from '../../state/auth_context';
 import { use_toast } from '../common/toast';
 import { format_text } from '../../shared/utils/format_text';
-import { initials } from '../../shared/utils/formatters';
+import { Avatar } from '../common/avatar';
 import { Icon, type IconName } from '../common/icon';
 import './profile_menu.css';
 
@@ -93,9 +93,7 @@ export function ProfileMenu() {
           }
         }}
       >
-        <span className="profile_menu_avatar" aria-hidden="true">
-          {initials(name)}
-        </span>
+        <Avatar name={name} src={user?.avatar_url} />
         <span className="profile_menu_name">{name}</span>
         <Icon name="chevron_down" />
       </button>
