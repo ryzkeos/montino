@@ -17,9 +17,10 @@ export const ENV = {
   HOST: process.env.HOST ?? '0.0.0.0',
   DATABASE_PATH: path.resolve(process.env.DATABASE_PATH ?? './data/montino_queue.db'),
   SESSION_DAYS: read_number(process.env.SESSION_DAYS, 7),
-  HANDLER_USERNAME: process.env.HANDLER_USERNAME ?? 'handler',
-  HANDLER_EMAIL: process.env.HANDLER_EMAIL ?? 'handler@montino.local',
-  HANDLER_PASSWORD: process.env.HANDLER_PASSWORD ?? 'change_me_123',
+  HANDLER_NAME: process.env.HANDLER_NAME?.trim() || 'John Ruenz',
+  HANDLER_USERNAME: (process.env.HANDLER_USERNAME?.trim() || 'admin').toLowerCase(),
+  HANDLER_EMAIL: (process.env.HANDLER_EMAIL?.trim() || 'admin@local.com').toLowerCase(),
+  HANDLER_PASSWORD: process.env.HANDLER_PASSWORD || 'admin777',
 };
 
 export const SESSION_COOKIE_NAME = 'montino_session';

@@ -14,6 +14,7 @@ import { get_person_row, person_view } from '../people/people_service.js';
 import type { z } from 'zod';
 import type { account_schema, avatar_schema, login_schema, password_change_schema, signup_schema } from './authentication_schema.js';
 import { avatar_url_for_user, decode_avatar } from '../../shared/utils/avatar_utils.js';
+import { seed_admin } from '../../infrastructure/database/seed_admin.js';
 import { validation_error } from '../../core/errors/app_error.js';
 
 interface UserRow {
@@ -112,11 +113,8 @@ export function get_me(user: AuthUser) {
 export async function ensure_handler_account(log: { warn: (message: string) => void }): Promise<void> {
   const existing = db.prepare("SELECT 1 FROM users WHERE role = 'handler' LIMIT 1").get();
   if (existing) return;
-  const password_hash = await hash_password(ENV.HANDLER_PASSWORD);
-  db.prepare(
-    "INSERT INTO users (username, email, password_hash, role, person_id) VALUES (?, ?, ?, 'handler', NULL)",
-  ).run(ENV.HANDLER_USERNAME, ENV.HANDLER_EMAIL, password_hash);
-  log.warn(`handler account created: username "${ENV.HANDLER_USERNAME}". change the password in .env`);
+  const admin = await seed_admin();
+  log.warn(`handler account created: username "${admin.username}". change the password in .env`);
 }
 
 export function update_account(user: AuthUser, input: z.infer<typeof account_schema>): AuthUser {
