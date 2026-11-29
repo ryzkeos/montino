@@ -339,9 +339,8 @@ ul.row { list-style: none; margin: 0; padding: 0; }
 .tag[data-tone='error'] { background: var(--error_soft); color: var(--error); }
 .tag[data-tone='info'] { background: var(--info_soft); color: var(--info); }
 
-.pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space_3); margin-top: var(--space_4); }
-.pager_text { color: var(--text_muted); font-size: var(--text_caption); }
-.pager_buttons { flex: 1 1 calc(var(--control_height) * 4); }
+.pager { margin-top: var(--space_4); }
+.pager_text { color: var(--text_muted); font-size: var(--text_caption); text-align: center; white-space: nowrap; }
 
 .menu_panel {
   position: absolute;

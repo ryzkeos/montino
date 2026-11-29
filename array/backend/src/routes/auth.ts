@@ -34,7 +34,7 @@ function record_failure(key: string): void {
 }
 
 const login_schema = z.object({
-  username: z.string().trim().min(1, 'Enter Your Username').max(64),
+  username: z.string().trim().min(1, 'Enter Your Username Or Email').max(120),
   password: z.string().min(1, 'Enter Your Password').max(200),
 });
 
@@ -45,7 +45,7 @@ auth_router.post(
     const username = input.username.toLowerCase();
     const key = `${req.ip}:${username}`;
     check_rate(key);
-    const user = get_row<UserRow>(`SELECT ${USER_COLUMNS} FROM users WHERE username = ?`, username);
+    const user = get_row<UserRow>(`SELECT ${USER_COLUMNS} FROM users WHERE username = ? OR LOWER(email) = ?`, username, username);
     const valid = verify_password(input.password, user ? user.password_hash : DUMMY_HASH);
     if (!user || !valid || !user.is_active) {
       record_failure(key);

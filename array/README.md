@@ -12,7 +12,7 @@ The lot has a separate area per vehicle type: car, motorcycle, tricycle, van and
 
 On the dashboard the attendant clicks a free slot to open the entry window and an occupied slot to open the exit window. The vehicles page can also start an entry in the first free slot and open the exit window for any parked ticket. Every user can edit the name, the username and the email, change the password and set a profile photo from the profile page. The photo is dropped on the photo card or picked with the browse button, shown as a preview first and only saved when the user confirms it.
 
-The money is stored in centavos. The times are stored in UTC and shown in the configured time zone. The frontend runs on port 6009 and proxies the api to the backend on port 4009, and the cors is open to all origins, so another device on the same network opens the app at the host address. On the first start the backend creates the database in backend/data with the default vehicle types, the areas, the settings and one admin account, and the seed admin password is either set in the env file or generated and shown once in the console.
+The money is stored in centavos. The times are stored in UTC and shown in the configured time zone. The frontend runs on port 6009 and proxies the api to the backend on port 4009, and the cors is open to all origins, so another device on the same network opens the app at the host address. On the first start the backend creates the database in backend/data with the default vehicle types, the areas and the settings. Three scripts take care of the data: `npm run seed` creates the admin John Ruenz (admin@local.com, password admin777) who can log in with the email or the username, `npm run seed:info` fills the system with mock tickets, payments and attendants for a presentation, and `npm run seed:reset` wipes the database.
 
 Rows made only of buttons or only of cards, such as the button groups, the main navigation, the stat cards and the area cards, share the full width of their parent on every screen size with one small gap between them, and the cards in the same row have the same height. The tables keep a minimum and a maximum height. The dates are picked with a custom calendar window, and no native browser date, time or select drawing is used.
 
@@ -49,3 +49,9 @@ The shared parts live in `frontend/src` and are reused by every page: the Row th
 - Made the navigation, the button groups and the card rows fill the whole width of their parent, also on small screens.
 - Gave the tables a minimum and a maximum height and made the cards in a row the same height.
 - Redesigned the profile page with a new photo card that has a drop area and a preview, and made the username editable.
+
+### v0.5 (2026-11-29)
+
+- Moved the page numbers of the pager between the previous and next buttons and made the whole row fill the width of its parent.
+- Let the login take the email or the username.
+- Added the seed, seed:info and seed:reset scripts.

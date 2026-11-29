@@ -1,5 +1,6 @@
 import { all_rows, get_row, run_sql, with_transaction } from './connection.js';
 import { create_schema } from './schema.js';
+import { seed_admin } from './seed_admin.js';
 import { seed_defaults } from './seed.js';
 import { build_quote } from '../services/fee_calculator.js';
 import { hash_password } from '../services/password.js';
@@ -106,9 +107,10 @@ function stay_minutes(): number {
   return between(band[0], band[1]);
 }
 
-function main(): void {
+export function seed_info(): void {
   create_schema();
-  seed_defaults();
+  seed_defaults({ create_admin: false });
+  seed_admin();
 
   if (get_row('SELECT id FROM tickets LIMIT 1')) {
     console.log('demo data skipped, tickets already exist');
@@ -125,6 +127,11 @@ function main(): void {
   const slots = all_rows<SlotRef>('SELECT id, area_id FROM parking_slots ORDER BY area_id, slot_index');
   const admin = get_row<{ id: number }>("SELECT id FROM users WHERE role = 'admin' ORDER BY id LIMIT 1");
   if (!admin || types.length === 0 || areas.length === 0) throw new Error('run the backend once so the defaults exist');
+
+  run_sql(
+    "UPDATE settings SET branch_name = 'Manila Bay', address = 'Aseana Avenue, Parañaque City', tin = '000-123-456-000', updated_at = ? WHERE id = 1 AND address = ''",
+    now_text,
+  );
 
   const type_for = (code: string): TypeRow => types.find((type) => type.code === code) ?? (types[0] as TypeRow);
   const slots_of_type = (type: TypeRow): SlotRef[] => {
@@ -350,6 +357,5 @@ function main(): void {
       `${total("SELECT COUNT(*) AS total FROM tickets WHERE status = 'void'")} voided.`,
   );
   console.log(`attendant logins: maria.santos, joel.reyes, ana.cruz with password ${DEMO_PASSWORD}`);
+  console.log('admin login: admin@local.com with password admin777 unless the seed env values changed it');
 }
-
-main();
