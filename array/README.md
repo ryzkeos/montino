@@ -16,7 +16,7 @@ The money is stored in centavos. The times are stored in UTC and shown in the co
 
 Rows made only of buttons or only of cards, such as the button groups, the main navigation, the stat cards and the area cards, share the full width of their parent on every screen size with one small gap between them, and the cards in the same row have the same height. The tables keep a minimum and a maximum height. The dates are picked with a custom calendar window, and no native browser date, time or select drawing is used.
 
-The shared parts live in `frontend/src` and are reused by every page: the Row that lays out same kind children with an explicit justify, the portal popover that flips above when there is no room and becomes a bottom sheet under 40rem, the custom date, time and date and time pickers, the selects with a custom chevron, the modal, the buttons, the icons and the fields, the date and time parsing helpers, the text and number formatters and the design tokens.
+The shared parts live in `frontend/src` and are reused by every page: the Row that lays out same kind children with an explicit justify, the portal popover that flips above when there is no room and becomes a bottom sheet under 40rem, the custom date, time and date and time pickers, the selects with a custom chevron, the logo, the modal, the buttons, the icons and the fields, the date and time parsing helpers, the text and number formatters and the design tokens.
 
 ## Credits
 
@@ -55,3 +55,9 @@ The shared parts live in `frontend/src` and are reused by every page: the Row th
 - Moved the page numbers of the pager between the previous and next buttons and made the whole row fill the width of its parent.
 - Let the login take the email or the username.
 - Added the seed, seed:info and seed:reset scripts.
+
+### v0.6 (2026-11-29)
+
+- Redesigned the logo as a P that ends in a row of slots, and used it in the header and on the login page.
+- Updated the browser tab icon with the same logo on a blue background, with png copies for older browsers and phones.
+- Redesigned the login page with a brand panel, a live slot preview and a cleaner card that works on every screen size.
