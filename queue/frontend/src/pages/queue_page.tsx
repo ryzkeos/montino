@@ -68,10 +68,10 @@ export function QueuePage() {
 
   const actions = is_handler ? (
     <>
-      <Button icon="user_plus" onClick={() => set_modal('assign')}>
+      <Button variant="primary" icon="user_plus" onClick={() => set_modal('assign')}>
         <ResponsiveLabel long="Assign Next" short="Assign" />
       </Button>
-      <Button variant="primary" icon="plus" onClick={() => set_modal('enqueue')}>
+      <Button icon="plus" onClick={() => set_modal('enqueue')}>
         <ResponsiveLabel long="Add to Queue" short="Add" />
       </Button>
     </>
@@ -87,7 +87,7 @@ export function QueuePage() {
 
   return (
     <div className="page_stack">
-      <PageHead title="Queue" subtitle="First in, first out" actions={actions} />
+      <PageHead title="Queue" subtitle="Assign Next books the person at the front of the line" actions={actions} />
       <AsyncView
         state={state}
         skeleton={
