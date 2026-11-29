@@ -27,6 +27,9 @@ CREATE TABLE IF NOT EXISTS users (
   password_hash TEXT NOT NULL,
   role TEXT NOT NULL CHECK (role IN ('handler', 'director', 'actor')),
   person_id INTEGER UNIQUE REFERENCES people (id) ON DELETE RESTRICT,
+  avatar_data BLOB,
+  avatar_mime TEXT,
+  avatar_updated_at TEXT,
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 );
 
