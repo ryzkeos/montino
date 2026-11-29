@@ -54,3 +54,8 @@ Dates and times use our own pickers instead of the browser ones, so they look th
 - Added the seed, seed:info and seed:reset commands for the admin, the demo data and a clean wipe.
 - The server no longer creates an admin by itself, so run the seed command once on a new database.
 - Set the backend default port to 4005 and redesigned the logo so it matches the browser tab icon.
+
+### v0.7 (2026-11-29)
+
+- Added four more demo films to seed:info, so the film list has seven films across all five statuses, three genres more, two languages and two release dates.
+- Every demo film is still seven levels deep.

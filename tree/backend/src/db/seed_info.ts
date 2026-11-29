@@ -18,7 +18,7 @@ interface ActSpec { number: number; title: string; summary: string; settings: Se
 interface CharacterSpec { name: string; role: string; actor: string; age: number; description: string }
 interface FilmSpec {
   title: string; genre: string; logline: string; synopsis: string; director: string; language: string; runtime: number; status: string;
-  characters: CharacterSpec[]; acts: ActSpec[];
+  release_date?: string; characters: CharacterSpec[]; acts: ActSpec[];
 }
 
 const FILMS: FilmSpec[] = [
@@ -149,6 +149,133 @@ const FILMS: FilmSpec[] = [
       ] },
     ],
   },
+  {
+    title: "Last Train to Baler", genre: "Romance", director: "Carla Mendoza", language: "Filipino", runtime: 112, status: "released", release_date: "2025-06-14",
+    logline: "Two strangers share a long train ride to the sea and a year of letters after it.",
+    synopsis: "Nora misses her bus and takes the overnight train to Baler. Ben sits in the seat next to hers. By morning they have shared a meal, an argument and a promise to write.",
+    characters: [
+      { name: "Nora Villaflor", role: "lead", actor: "Gina Alcantara", age: 28, description: "A midwife who always arrives a minute late." },
+      { name: "Ben Aguirre", role: "lead", actor: "Miguel Torres", age: 30, description: "A surf teacher who rides the train home every month." },
+      { name: "Aling Pasing", role: "supporting", actor: "Lorna Dizon", age: 66, description: "A snack vendor who knows every passenger." },
+    ],
+    acts: [
+      { number: 1, title: "The Platform", summary: "Nora misses her bus and meets Ben on the train.", settings: [
+        { name: "Manila Station", kind: "exterior", place: "Tutuban", period: "Present day", description: "A busy platform at dusk with a waiting crowd.", scenes: [
+          { number: 1, title: "Almost Late", summary: "Nora runs to catch the last train.", time: "dusk", minutes: 4, date: "2025-02-03", status: "edited", shots: [
+            { number: 1, type: "wide", move: "tracking", seconds: 18, description: "Nora weaves through the crowd as the whistle blows.", cast: [{ name: "Nora Villaflor", action: "Runs with her bag held high.", lines: [{ text: "Wait! Please wait!", delivery: "shout" }] }] },
+          ] },
+        ] },
+        { name: "Night Train Car", kind: "interior", place: "Northbound line", period: "Present day", description: "Wooden seats, yellow lights and a rocking floor.", scenes: [
+          { number: 2, title: "Seat 14", summary: "Nora finds her seat taken by a stranger.", time: "night", minutes: 7, date: "2025-02-05", status: "edited", shots: [
+            { number: 1, type: "medium", move: "static", seconds: 26, description: "Nora and Ben argue over the window seat.", cast: [
+              { name: "Nora Villaflor", action: "Holds up her ticket.", lines: [{ text: "This says fourteen. That is my window.", delivery: "angry" }] },
+              { name: "Ben Aguirre", action: "Checks his own ticket and laughs.", lines: [{ text: "Then we have the same fourteen.", delivery: "happy" }] },
+            ] },
+          ] },
+        ] },
+      ] },
+      { number: 2, title: "The Shore", summary: "The train arrives and they decide to write.", settings: [
+        { name: "Baler Shore", kind: "exterior", place: "Sabang Beach", period: "Present day", description: "A grey morning sea with slow waves.", scenes: [
+          { number: 3, title: "First Wave", summary: "Ben teaches Nora to stand on a board.", time: "dawn", minutes: 8, date: "2025-02-09", status: "edited", shots: [
+            { number: 1, type: "aerial", move: "pan", seconds: 30, description: "The shoreline from above with two small figures.", cast: [
+              { name: "Ben Aguirre", action: "Holds the board steady.", lines: [{ text: "Do not look at the wave. Look at me.", delivery: "neutral" }] },
+              { name: "Nora Villaflor", action: "Stands and falls laughing.", lines: [{ text: "I will write to you about this.", delivery: "happy" }] },
+            ] },
+          ] },
+        ] },
+      ] },
+    ],
+  },
+  {
+    title: "The Midnight Archive", genre: "Mystery", director: "Paolo Dizon", language: "English", runtime: 101, status: "post_production",
+    logline: "A night librarian finds a file that describes tomorrow's crime.",
+    synopsis: "Iris works the last shift at a city archive. A sealed folder holds a report dated one day ahead. She has until closing to decide who to tell.",
+    characters: [
+      { name: "Iris Valdez", role: "lead", actor: "Tess Domingo", age: 35, description: "A careful librarian who trusts paper more than people." },
+      { name: "Det. Cruz", role: "supporting", actor: "Ramon Lim", age: 48, description: "A detective who does not believe her." },
+      { name: "Mr. Ocampo", role: "minor", actor: "Edgar Ramos", age: 70, description: "The archive's night guard." },
+    ],
+    acts: [
+      { number: 1, title: "The Folder", summary: "Iris finds the report.", settings: [
+        { name: "Reading Room", kind: "interior", place: "City Archive", period: "Present day", description: "Long tables and green lamps under a high ceiling.", scenes: [
+          { number: 1, title: "Dated Tomorrow", summary: "Iris opens a folder that should be empty.", time: "night", minutes: 6, date: "2026-09-02", status: "edited", shots: [
+            { number: 1, type: "close_up", move: "static", seconds: 16, description: "Iris reads the date on the first page.", cast: [{ name: "Iris Valdez", action: "Turns the page slowly.", lines: [{ text: "This cannot be right. It has not happened yet.", delivery: "fearful" }] }] },
+            { number: 2, type: "medium", move: "dolly", seconds: 20, description: "Mr. Ocampo walks in with a flashlight.", cast: [{ name: "Mr. Ocampo", action: "Stops at the door.", lines: [{ text: "Miss Iris, who are you talking to?", delivery: "neutral" }] }] },
+          ] },
+        ] },
+      ] },
+      { number: 2, title: "The Warning", summary: "Iris tries to stop what the report describes.", settings: [
+        { name: "Police Station", kind: "interior", place: "Precinct 3", period: "Present day", description: "A quiet desk room before dawn.", scenes: [
+          { number: 2, title: "Nobody Listens", summary: "The detective reads the pages and shrugs.", time: "dawn", minutes: 9, date: "2026-09-04", status: "shot", shots: [
+            { number: 1, type: "over_shoulder", move: "static", seconds: 24, description: "Over the detective's shoulder as Iris pleads.", cast: [
+              { name: "Iris Valdez", action: "Pushes the folder across the desk.", lines: [{ text: "Read the last page. It has your name.", delivery: "whisper" }] },
+              { name: "Det. Cruz", action: "Leans back and sighs.", lines: [{ text: "Go home and sleep, Miss Valdez.", delivery: "neutral" }] },
+            ] },
+          ] },
+        ] },
+      ] },
+    ],
+  },
+  {
+    title: "Barrio Beats", genre: "Comedy", director: "Joy Fernandez", language: "Filipino", runtime: 98, status: "released", release_date: "2024-12-20",
+    logline: "A karaoke rivalry between two streets turns into one big town concert.",
+    synopsis: "Two neighboring streets fight over who sings best at the fiesta. A power cut forces them to share one microphone and one stage.",
+    characters: [
+      { name: "Tonyo Lacson", role: "lead", actor: "Bong Salazar", age: 41, description: "A tricycle driver who sings in every wedding." },
+      { name: "Mayet Ong", role: "lead", actor: "Rowena Chua", age: 39, description: "A bakery owner with the loudest voice in the barrio." },
+      { name: "Kap. Nilo", role: "supporting", actor: "Dindo Pascual", age: 58, description: "The barangay captain who only wants peace." },
+    ],
+    acts: [
+      { number: 1, title: "The Rivalry", summary: "Two streets start a singing feud.", settings: [
+        { name: "Karaoke Corner", kind: "exterior", place: "Calle Uno", period: "Fiesta week", description: "A plastic table, a screen and a long extension cord.", scenes: [
+          { number: 1, title: "Too Loud", summary: "Mayet complains about the late night singing.", time: "night", minutes: 5, date: "2024-08-12", status: "edited", shots: [
+            { number: 1, type: "medium", move: "handheld", seconds: 18, description: "Mayet storms up to the karaoke table.", cast: [
+              { name: "Mayet Ong", action: "Slaps her slippers on the table.", lines: [{ text: "Tonyo, even the roosters want to sleep!", delivery: "angry" }] },
+              { name: "Tonyo Lacson", action: "Keeps singing into the mic.", lines: [{ text: "Then they can join the chorus.", delivery: "happy" }] },
+            ] },
+          ] },
+        ] },
+      ] },
+      { number: 2, title: "The Blackout", summary: "A power cut ends the feud.", settings: [
+        { name: "Fiesta Stage", kind: "exterior", place: "Barangay Plaza", period: "Fiesta night", description: "A wooden stage with colored bulbs and bunting.", scenes: [
+          { number: 2, title: "One Microphone", summary: "The lights fail and the two rivals share a single battery mic.", time: "night", minutes: 10, date: "2024-08-16", status: "edited", shots: [
+            { number: 1, type: "wide", move: "pan", seconds: 28, description: "The plaza goes dark and phone lights rise.", cast: [
+              { name: "Kap. Nilo", action: "Climbs the stage with a flashlight.", lines: [{ text: "Please, no more fighting. Just sing together.", delivery: "shout" }] },
+              { name: "Mayet Ong", action: "Hands over the microphone.", lines: [{ text: "You start. I will do the high part.", delivery: "happy" }] },
+            ] },
+          ] },
+        ] },
+      ] },
+    ],
+  },
+  {
+    title: "Paper Boats", genre: "Animation", director: "Ria Bautista", language: "English", runtime: 84, status: "draft",
+    logline: "A girl follows her paper boat down a flooded street to find where the water goes.",
+    synopsis: "After a storm, Lani folds a boat and sets it on the street river. Each corner shows a new neighbor and a new way the town is changing.",
+    characters: [
+      { name: "Lani", role: "lead", actor: "", age: 9, description: "A curious girl with a yellow raincoat." },
+      { name: "Mang Berto", role: "supporting", actor: "", age: 60, description: "A fisherman who mends nets on his porch." },
+    ],
+    acts: [
+      { number: 1, title: "The Launch", summary: "Lani sends her boat into the flood.", settings: [
+        { name: "Flooded Street", kind: "exterior", place: "Riverside lane", period: "After the storm", description: "Knee deep water, floating leaves and grey clouds.", scenes: [
+          { number: 1, title: "Little Boat", summary: "Lani folds a boat from her school notes.", time: "day", minutes: 3, date: "", status: "planned", shots: [
+            { number: 1, type: "close_up", move: "static", seconds: 12, description: "Small hands fold the last crease.", cast: [{ name: "Lani", action: "Sets the boat on the water.", lines: [{ text: "Go on. Show me where it all goes.", delivery: "whisper" }] }] },
+          ] },
+        ] },
+      ] },
+      { number: 2, title: "The Corner", summary: "The boat meets the fisherman.", settings: [
+        { name: "Berto's Porch", kind: "mixed", place: "End of the lane", period: "After the storm", description: "A wooden porch with nets and a rusty radio.", scenes: [
+          { number: 2, title: "Net and Boat", summary: "Mang Berto catches the boat in his net.", time: "dusk", minutes: 5, date: "", status: "planned", shots: [
+            { number: 1, type: "medium", move: "static", seconds: 20, description: "The boat tangles in the net as Berto looks down.", cast: [
+              { name: "Mang Berto", action: "Lifts the boat carefully.", lines: [{ text: "Someone sent you a long way, little one.", delivery: "happy" }] },
+              { name: "Lani", action: "Runs up out of breath.", lines: [{ text: "That is mine! Please do not tear it.", delivery: "fearful" }] },
+            ] },
+          ] },
+        ] },
+      ] },
+    ],
+  },
 ];
 
 const insert_film = db.transaction((spec: FilmSpec, admin_id: number) => {
@@ -156,9 +283,9 @@ const insert_film = db.transaction((spec: FilmSpec, admin_id: number) => {
     db
       .prepare(
         `INSERT INTO films (title, genre, logline, synopsis, director_name, language, runtime_minutes, release_date, status, created_by)
-         VALUES (?, ?, ?, ?, ?, ?, ?, '', ?, ?)`
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
-      .run(spec.title, spec.genre, spec.logline, spec.synopsis, spec.director, spec.language, spec.runtime, spec.status, admin_id).lastInsertRowid
+      .run(spec.title, spec.genre, spec.logline, spec.synopsis, spec.director, spec.language, spec.runtime, spec.release_date ?? "", spec.status, admin_id).lastInsertRowid
   );
   const character_ids = new Map<string, number>();
   for (const c of spec.characters) {
