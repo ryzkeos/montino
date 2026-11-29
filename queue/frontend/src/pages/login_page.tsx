@@ -43,8 +43,8 @@ export function LoginPage() {
 
   return (
     <AuthCard
-      title="Montino"
-      subtitle="Log in to see your schedule"
+      title="Welcome Back"
+      subtitle="Log in to see your schedule and turn"
       footer={
         <p>
           No account yet? <Link to="/signup">Create Account</Link>

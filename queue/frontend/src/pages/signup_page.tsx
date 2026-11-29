@@ -7,6 +7,7 @@ import { Row } from '../components/common/row';
 import { SegmentedControl } from '../components/common/segmented_control';
 import { TextField } from '../components/common/text_field';
 import { use_toast } from '../components/common/toast';
+import { APP_NAME } from '../config/api_config';
 import { KIND_OPTIONS } from '../shared/constants/option_labels';
 import { use_auth } from '../state/auth_context';
 import { collect_errors, handle_form_error, required_error, type FormErrors } from '../shared/utils/form_helpers';
@@ -50,7 +51,7 @@ export function SignupPage() {
   return (
     <AuthCard
       title="Create Account"
-      subtitle="Join Montino as an actor or director"
+      subtitle={`Join ${APP_NAME} as an actor or director`}
       footer={
         <p>
           Already have an account? <Link to="/login">Log In</Link>
