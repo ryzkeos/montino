@@ -129,7 +129,7 @@ export function TransactionsPage() {
       >
         {(data) => (
           <>
-            <Row justify="around" wrap className="stat_block">
+            <Row justify="around" wrap cards className="stat_block">
               <StatCard icon="receipt" label="Transactions" value={format_number(data.summary.count)} />
               <StatCard icon="tag" label="Total Collected" value={format_money(data.summary.total_amount)} />
               <StatCard icon="users" label="Discounts Given" value={format_money(data.summary.discount_total)} />

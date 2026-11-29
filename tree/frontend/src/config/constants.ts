@@ -1,7 +1,7 @@
 import type { NodeType } from "../types";
 
-export const APP_NAME = "Story Root";
-export const THEME_KEY = "storyroot_theme";
+export const APP_NAME = "Film Directory";
+export const THEME_KEY = "film_directory_theme";
 
 export const FILM_STATUS_OPTIONS = ["draft", "pre_production", "shooting", "post_production", "released"];
 export const SETTING_KIND_OPTIONS = ["interior", "exterior", "mixed"];

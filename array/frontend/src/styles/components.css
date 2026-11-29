@@ -1,6 +1,6 @@
 .icon { flex: none; display: inline-block; vertical-align: middle; }
 
-.row { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space_3); min-width: 0; }
+.row { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space_2); min-width: 0; }
 .row > * { flex: 0 1 auto; min-width: 0; }
 .row_wrap { flex-wrap: wrap; }
 .row_start { justify-content: flex-start; }
@@ -11,6 +11,9 @@
 .row_evenly { justify-content: space-evenly; }
 .row_between > :only-child { margin-inline: auto; }
 .row > .button { flex: 1 1 0; }
+.row_fill > * { flex: 1 1 0; }
+.row_cards { align-items: stretch; gap: var(--space_3); }
+.row_cards > * { flex: 1 1 var(--card_basis, calc(var(--control_height) * 3)); }
 ul.row { list-style: none; margin: 0; padding: 0; }
 
 
@@ -234,7 +237,8 @@ ul.row { list-style: none; margin: 0; padding: 0; }
 
 .table_wrapper {
   max-width: 100%;
-  max-height: 70dvh;
+  min-height: calc(var(--control_height) * 6);
+  max-height: min(70dvh, calc(var(--control_height) * 16));
   overflow: auto;
   background: var(--surface);
   border: var(--border_width) solid var(--border);
@@ -337,7 +341,7 @@ ul.row { list-style: none; margin: 0; padding: 0; }
 
 .pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space_3); margin-top: var(--space_4); }
 .pager_text { color: var(--text_muted); font-size: var(--text_caption); }
-.pager_buttons { flex: 0 1 auto; }
+.pager_buttons { flex: 1 1 calc(var(--control_height) * 4); }
 
 .menu_panel {
   position: absolute;

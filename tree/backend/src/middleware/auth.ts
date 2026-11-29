@@ -1,3 +1,4 @@
+import type { Statement } from "better-sqlite3";
 import type { NextFunction, Request, RequestHandler, Response } from "express";
 import { db } from "../db/connection.js";
 import { SESSION_COOKIE } from "../config/env.js";
@@ -13,15 +14,15 @@ declare global {
   }
 }
 
-let find_session_user: ReturnType<typeof db.prepare> | null = null;
+let find_session_user: Statement<unknown[], SessionUser> | null = null;
 
-function ensure_session_query(): ReturnType<typeof db.prepare> {
+function ensure_session_query(): Statement<unknown[], SessionUser> {
   if (!find_session_user) {
     find_session_user = db.prepare(
       `SELECT u.id, u.name, u.email, u.role
        FROM sessions s JOIN users u ON u.id = s.user_id
        WHERE s.token_hash = ? AND s.expires_at > ? AND u.is_active = 1`
-    );
+    ) as Statement<unknown[], SessionUser>;
   }
   return find_session_user;
 }

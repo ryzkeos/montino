@@ -10,11 +10,11 @@ The roles are attendant and admin, and they are enforced by the backend. The att
 
 The lot has a separate area per vehicle type: car, motorcycle, tricycle, van and more. A ticket at the entrance carries a unique number, the plate, the slot, the time in and the attendant. The payment at the exit covers the grace period, the hourly rates, the daily maximum, the lost ticket fee, the PWD and senior discount and the VAT, and it is taken by cash, GCash or card. The receipt is an official receipt with print support. The occupancy is shown live per area, and a slot can be blocked for maintenance.
 
-On the dashboard the attendant clicks a free slot to open the entry window and an occupied slot to open the exit window. The vehicles page can also start an entry in the first free slot and open the exit window for any parked ticket. Every user can edit the name and the email, upload a profile photo and change the password from the profile page.
+On the dashboard the attendant clicks a free slot to open the entry window and an occupied slot to open the exit window. The vehicles page can also start an entry in the first free slot and open the exit window for any parked ticket. Every user can edit the name, the username and the email, change the password and set a profile photo from the profile page. The photo is dropped on the photo card or picked with the browse button, shown as a preview first and only saved when the user confirms it.
 
 The money is stored in centavos. The times are stored in UTC and shown in the configured time zone. The frontend runs on port 6009 and proxies the api to the backend on port 4009, and the cors is open to all origins, so another device on the same network opens the app at the host address. On the first start the backend creates the database in backend/data with the default vehicle types, the areas, the settings and one admin account, and the seed admin password is either set in the env file or generated and shown once in the console.
 
-Rows of the same kind of component, such as button groups, the main navigation and the stat cards, keep their natural size and are spread with justify-content. The dates are picked with a custom calendar window, and no native browser date, time or select drawing is used.
+Rows made only of buttons or only of cards, such as the button groups, the main navigation, the stat cards and the area cards, share the full width of their parent on every screen size with one small gap between them, and the cards in the same row have the same height. The tables keep a minimum and a maximum height. The dates are picked with a custom calendar window, and no native browser date, time or select drawing is used.
 
 The shared parts live in `frontend/src` and are reused by every page: the Row that lays out same kind children with an explicit justify, the portal popover that flips above when there is no room and becomes a bottom sheet under 40rem, the custom date, time and date and time pickers, the selects with a custom chevron, the modal, the buttons, the icons and the fields, the date and time parsing helpers, the text and number formatters and the design tokens.
 
@@ -43,3 +43,9 @@ The shared parts live in `frontend/src` and are reused by every page: the Row th
 - Added the Row component and moved every button group, navigation, stat row and card row to it.
 - Added the popover, the custom date field, the custom time field and the date and time field, and removed the native date inputs.
 - Hid the native arrows, spinners and clear buttons with one global css block.
+
+### v0.4 (2026-11-29)
+
+- Made the navigation, the button groups and the card rows fill the whole width of their parent, also on small screens.
+- Gave the tables a minimum and a maximum height and made the cards in a row the same height.
+- Redesigned the profile page with a new photo card that has a drop area and a preview, and made the username editable.

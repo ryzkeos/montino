@@ -5,7 +5,7 @@ import { get_row, run_sql } from '../db/connection.js';
 import { require_auth } from '../middleware/auth.js';
 import { AppError } from '../shared/app_error.js';
 import { async_handler } from '../shared/async_handler.js';
-import { optional_email, parse_id, parse_input } from '../shared/validate.js';
+import { optional_email, parse_id, parse_input, username_rule } from '../shared/validate.js';
 import { log_activity } from '../services/activity_log.js';
 import { DUMMY_HASH, hash_password, verify_password } from '../services/password.js';
 import { create_session, delete_session, delete_user_sessions } from '../services/session_service.js';
@@ -107,6 +107,7 @@ auth_router.post(
 
 const profile_schema = z.object({
   full_name: z.string().trim().min(2, 'Enter Your Full Name').max(80, 'Use 80 Characters Or Fewer'),
+  username: username_rule,
   email: optional_email,
 });
 
@@ -117,7 +118,10 @@ auth_router.patch(
     const input = parse_input(profile_schema, req.body);
     const user = req.user as UserRow;
     ensure_email_free(input.email, user.id);
-    run_sql('UPDATE users SET full_name = ?, email = ?, updated_at = ? WHERE id = ?', input.full_name, input.email === '' ? null : input.email, new Date().toISOString(), user.id);
+    if (get_row('SELECT id FROM users WHERE username = ? AND id <> ?', input.username, user.id)) {
+      throw new AppError(409, 'This Username Is Taken', 'validation_failed', { username: 'This Username Is Taken' });
+    }
+    run_sql('UPDATE users SET full_name = ?, username = ?, email = ?, updated_at = ? WHERE id = ?', input.full_name, input.username, input.email === '' ? null : input.email, new Date().toISOString(), user.id);
     log_activity(user.id, 'profile_updated', 'user', user.id);
     const row = get_row<UserRow>(`SELECT ${USER_COLUMNS} FROM users WHERE id = ?`, user.id) as UserRow;
     res.json({ user: to_public_user(row) });

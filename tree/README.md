@@ -1,18 +1,18 @@
-# Story Root
+# Film Directory
 
 Film story directory for DSA proposals.
 
 ## About
 
-Story Root turns a film into a navigable tree that is seven levels deep. Writers build and edit the tree, viewers read it, and admins manage the users. Every tree shows its node count and its number of levels. The story can also be read in depth first order and level order, which are the two standard tree traversals.
+Film Directory keeps the story of a film as a tree that is seven levels deep. You start with the film, add its acts, put the settings inside each act, the scenes inside each setting, the shots inside each scene, the characters who appear in each shot, and the lines they say. Every film page shows how many nodes and how many levels the tree has, and the story can be read as a normal tree or in depth first and level order, the two standard ways to walk a tree.
 
-The roles are admin, writer and viewer, and they are enforced by the backend. The admin can do everything a writer can do and also manages the user roles and access. The writer creates, edits and deletes the films and everything inside them. The viewer reads only and is the default for a new sign up.
+There are three roles. Viewers can only read, and every new sign up starts as a viewer. Writers can create, edit and delete films and everything inside them. Admins can do all of that and also change the role of a user or disable the account. The backend checks the role on every request, so hiding a button is never the only protection.
 
-The seven levels of the tree are the film, the act with its number, title and summary, the setting with its interior, exterior or mixed kind, the scene with the number, the title, the time of day, the duration, the shoot date, the status and the summary, the shot with its number, type, camera movement, duration and description, the character in the shot with the action, the notes and the link to a film cast member, and the line with its text and delivery. The tree module handles the insert, the find, the path, the depth first and the level order walks, the height and the counts.
+Each film has a cast list. A character is created once in the cast and then placed in as many shots as needed, with a note about what they do there and the lines they speak. Deleting an act, setting, scene or shot also deletes everything below it, and the app asks first.
 
-Every user can upload a profile photo and change the name, the email and the password from the profile page. A new email needs the current password. The photo is cropped to a square, resized to 256 pixels in the browser, and stored in the SQLite database. The backend runs on port 4000 with the database file at backend/data/tree.sqlite, and the frontend runs on 5173 and proxies the api to the backend. The dev server listens on all interfaces and the api allows every origin, so other devices on the network can open the app at the computer address. The seed script fills the database with three films that are each seven levels deep, so the tree has something to show on the first start. A database made by the older four level version is rebuilt on the next start.
+Every user has a profile page. They can upload a photo, which is cropped to a square and shrunk in the browser before it is saved, change their name and email, and change their password. Changing the email asks for the current password.
 
-The shared parts live in `frontend/src` and are reused by every page: the custom controls, the Popover, the DateField, the TimeField, the DateTimeField, the Select, the SelectField, the TextField and the PasswordField, so no native date, time, spinner, clear or reveal control is shown in any browser, the Row, which spaces same-type children with an explicit justify of start, center, end, between, around or evenly and a wrap option, the display components, the Button, the IconButton, the Icon, the Tag, the Avatar, the Segmented, the Modal, the ConfirmDialog, the Banner, the Skeleton, the EmptyState, the ErrorState, the TableWrapper, the Marquee and the ResponsiveLabel, all in `frontend/src/components/common`, and the helpers, the design tokens in `styles/tokens.css`, the date helpers in `shared/utils/date_utils.ts`, the text helpers in `shared/utils/format_text.ts` and the formatters in `shared/utils/formatters.ts`.
+Dates and times use our own pickers instead of the browser ones, so they look the same everywhere. Button groups and card rows share one Row component that spaces them with an explicit justify, and the dashboard cards share the same width across the row. The shared pieces are listed in SHARED_RESOURCES.md, and the setup steps are in INSTALLATION.md at the root of the repository.
 
 ## Credits
 
@@ -30,17 +30,21 @@ The shared parts live in `frontend/src` and are reused by every page: the custom
 
 ### v0.2 (2026-11-27)
 
-- Added the profile photo upload, cropped to a square and resized to 256 pixels in the browser.
-- Renamed the site and dropped the node minimum banner.
-- Seeded three films so the tree has content on the first start.
+- Added the profile photo upload, cropped to a square and resized in the browser.
+- Dropped the node minimum banner and seeded three films.
 
 ### v0.3 (2026-11-28)
 
 - Made the tree seven levels deep with the acts, the shots and the lines.
-- Named the site Story Root.
 - Made the email editable, with the current password required for a change.
 
 ### v0.4 (2026-11-28)
 
-- Replaced the native date and time inputs with custom pickers that look the same in every browser.
-- Added the Row layout component and used it for every button group, stat row and card row.
+- Replaced the native date and time inputs with custom pickers.
+- Added the Row layout component for button groups, stat rows and card rows.
+
+### v0.5 (2026-11-28)
+
+- Renamed the site to Film Directory.
+- Made the dashboard cards share one width across the row.
+- Redesigned the profile page with the photo upload, the editable details and the password form.

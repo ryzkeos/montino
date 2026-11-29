@@ -4,7 +4,7 @@ import { all_rows, get_row, run_sql } from '../db/connection.js';
 import { require_auth, require_role } from '../middleware/auth.js';
 import { AppError } from '../shared/app_error.js';
 import { async_handler } from '../shared/async_handler.js';
-import { optional_email, parse_id, parse_input } from '../shared/validate.js';
+import { optional_email, parse_id, parse_input, username_rule } from '../shared/validate.js';
 import { log_activity } from '../services/activity_log.js';
 import { hash_password } from '../services/password.js';
 import { delete_user_sessions } from '../services/session_service.js';
@@ -23,14 +23,6 @@ users_router.get(
 );
 
 users_router.use(require_role('admin'));
-
-const username_rule = z
-  .string()
-  .trim()
-  .toLowerCase()
-  .min(3, 'Use At Least 3 Characters')
-  .max(32, 'Use 32 Characters Or Fewer')
-  .regex(/^[a-z0-9_.]+$/, 'Use Letters, Numbers, Dot Or Underscore');
 
 const create_schema = z.object({
   full_name: z.string().trim().min(2, 'Enter The Full Name').max(80),
