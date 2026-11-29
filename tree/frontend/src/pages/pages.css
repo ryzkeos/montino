@@ -52,7 +52,13 @@
 }
 
 .user_cell { display: inline-flex; align-items: center; gap: var(--space_2); max-width: 100%; }
-.profile_identity { display: grid; justify-items: center; gap: var(--space_2); text-align: center; min-width: 0; }
+.profile_identity { display: grid; justify-items: center; gap: var(--space_2); padding-bottom: var(--space_1); text-align: center; min-width: 0; }
 .profile_identity_name { max-width: 100%; font-size: var(--text_section); }
-.profile_identity_meta { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: var(--space_2); color: var(--text_muted); font-size: var(--text_caption); }
-.photo_hint { color: var(--text_muted); font-size: var(--text_caption); text-align: center; }
+.profile_identity_joined { color: var(--text_muted); font-size: var(--text_caption); }
+.profile_avatar { position: relative; display: inline-grid; }
+.profile_avatar_edit {
+  position: absolute; inset-block-end: calc(-1 * var(--space_2)); width: var(--touch_target); height: var(--touch_target);
+  background: var(--surface); border: var(--border_width) solid var(--border); border-radius: 50%; color: var(--text);
+}
+.profile_avatar_edit { inset-inline-end: calc(-1 * var(--space_2)); }
+.profile_avatar_edit:hover:not(:disabled) { border-color: var(--text_muted); }

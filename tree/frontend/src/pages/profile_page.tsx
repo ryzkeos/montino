@@ -5,6 +5,7 @@ import { Avatar } from "../components/common/avatar";
 import { Banner } from "../components/common/banner";
 import { Button } from "../components/common/button";
 import { PageHead } from "../components/common/page_head";
+import { IconButton } from "../components/common/icon_button";
 import { Marquee } from "../components/common/marquee";
 import { Row } from "../components/common/row";
 import { SectionHead } from "../components/common/section_head";
@@ -29,7 +30,6 @@ export const ProfilePage = () => {
   const [confirm_error, set_confirm_error] = useState("");
   const [help, set_help] = useState(false);
   const photo = use_submit();
-  const [removing, set_removing] = useState(false);
   const file_input = useRef<HTMLInputElement>(null);
 
   if (!user) return null;
@@ -44,19 +44,6 @@ export const ProfilePage = () => {
       set_user(result.user);
     });
     if (ok) toast.push("Photo updated.", "success");
-  };
-
-  const remove_photo = async () => {
-    set_removing(true);
-    try {
-      const result = await auth_service.remove_avatar();
-      set_user(result.user);
-      toast.push("Photo removed.", "success");
-    } catch {
-      toast.push("Could not remove the photo. Try again.", "error");
-    } finally {
-      set_removing(false);
-    }
   };
 
   const save_profile = async () => {
@@ -90,19 +77,23 @@ export const ProfilePage = () => {
       <Row justify="center" wrap className="profile_grid">
         <section className="card" aria-label="Account Details">
           <div className="profile_identity">
-            <Avatar name={user.name} src={user.avatar_url} size="lg" />
-            <h2 className="profile_identity_name"><Marquee text={user.name} /></h2>
-            <div className="profile_identity_meta">
-              <Tag value={user.role} />
-              <span>Joined {format_date(user.created_at)}</span>
+            <div className="profile_avatar">
+              <Avatar name={user.name} src={user.avatar_url} size="lg" />
+              <IconButton
+                className="profile_avatar_edit"
+                icon="edit"
+                label={user.avatar_url ? "Change Photo" : "Upload Photo"}
+                tooltip={`${user.avatar_url ? "Change Photo" : "Upload Photo"}. JPG, PNG, or WebP up to 5 MB.`}
+                disabled={photo.loading}
+                aria-busy={photo.loading || undefined}
+                onClick={() => file_input.current?.click()}
+              />
             </div>
+            <h2 className="profile_identity_name"><Marquee text={user.name} /></h2>
+            <Tag value={user.role} />
+            <span className="profile_identity_joined">Joined {format_date(user.created_at)}</span>
           </div>
           <input ref={file_input} type="file" accept="image/jpeg,image/png,image/webp" aria-label="Photo File" onChange={(event) => void choose_photo(event)} />
-          <Row justify="between">
-            <Button icon="plus" loading={photo.loading} onClick={() => file_input.current?.click()}>{user.avatar_url ? "Change Photo" : "Upload Photo"}</Button>
-            {user.avatar_url ? <Button icon="trash" loading={removing} onClick={() => void remove_photo()}>Remove Photo</Button> : null}
-          </Row>
-          <p className="photo_hint">JPG, PNG, or WebP up to 5 MB. It is cropped to a square.</p>
           {photo.message ? <Banner kind="error">{photo.message}</Banner> : null}
           {photo.errors.image ? <Banner kind="error">{photo.errors.image}</Banner> : null}
           <form noValidate onSubmit={(event) => { event.preventDefault(); void save_profile(); }}>
