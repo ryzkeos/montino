@@ -8,10 +8,24 @@
   background: var(--surface);
 }
 .profile_hero_photo {
+  position: relative;
   flex: none;
   padding: var(--space_1);
   border-radius: 50%;
   box-shadow: 0 0 0 2px var(--accent);
+}
+.profile_hero_edit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent_text);
+}
+.profile_hero_edit:hover:not(:disabled) {
+  background: var(--accent_hover);
+  color: var(--accent_text);
 }
 .profile_hero_body {
   display: grid;
