@@ -220,7 +220,7 @@ textarea.text_field_input { height: auto; min-height: 7rem; padding-block: var(-
 }
 .avatar_sm { width: 2rem; font-size: var(--text_caption); }
 .avatar_md { width: 2.5rem; }
-.avatar_lg { width: 6rem; font-size: 1.75rem; }
+.avatar_lg { width: 7.5rem; font-size: 2.25rem; }
 .avatar_image { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .row { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space_3); min-width: 0; }

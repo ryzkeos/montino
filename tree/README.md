@@ -10,7 +10,7 @@ There are three roles. Viewers can only read, and every new sign up starts as a 
 
 Each film has a cast list. A character is created once in the cast and then placed in as many shots as needed, with a note about what they do there and the lines they speak. Deleting an act, setting, scene or shot also deletes everything below it, and the app asks first.
 
-Every user has a profile page. They can upload a photo, which is cropped to a square and shrunk in the browser before it is saved, change their name and email, and change their password. Changing the email asks for the current password.
+Every user has a profile page. They can change the photo with the edit icon on the picture, which is cropped to a square and shrunk in the browser before it is saved, change their name and email, and change their password. Changing the email asks for the current password.
 
 Dates and times use our own pickers instead of the browser ones, so they look the same everywhere. Button groups and card rows share one Row component that spaces them with an explicit justify, and the dashboard cards share the same width across the row. The backend has three seed commands. `npm run seed` creates the admin (John Ruenz, admin@local.com), `npm run seed:info` adds the demo films and two demo users so the system can be presented, and `npm run seed:reset` wipes the database. The logo in the app and the icon in the browser tab are the same mark. The shared pieces are listed in SHARED_RESOURCES.md, and the setup steps are in INSTALLATION.md at the root of the repository.
 
@@ -59,3 +59,8 @@ Dates and times use our own pickers instead of the browser ones, so they look th
 
 - Added four more demo films to seed:info, so the film list has seven films across all five statuses, three genres more, two languages and two release dates.
 - Every demo film is still seven levels deep.
+
+### v0.8 (2026-11-29)
+
+- Profile page now shows the name, the role tag and the joined date on three rows.
+- The photo upload is an edit icon on the lower right of the picture, in place of the upload button.
