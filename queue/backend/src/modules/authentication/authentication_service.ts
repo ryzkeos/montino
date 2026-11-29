@@ -12,7 +12,10 @@ import type { AuthUser } from '../../core/middleware/authentication_middleware.j
 import type { UserRole } from '../../shared/constants/domain_constants.js';
 import { get_person_row, person_view } from '../people/people_service.js';
 import type { z } from 'zod';
-import type { login_schema, signup_schema } from './authentication_schema.js';
+import type { account_schema, avatar_schema, login_schema, password_change_schema, signup_schema } from './authentication_schema.js';
+import { avatar_url_for_user, decode_avatar } from '../../shared/utils/avatar_utils.js';
+import { seed_admin } from '../../infrastructure/database/seed_admin.js';
+import { validation_error } from '../../core/errors/app_error.js';
 
 interface UserRow {
   id: number;
@@ -93,12 +96,15 @@ export async function login(input: z.infer<typeof login_schema>): Promise<AuthUs
 
 export function get_me(user: AuthUser) {
   const person = user.person_id ? get_person_row(user.person_id) : null;
+  const account = db.prepare('SELECT display_name FROM users WHERE id = ?').get(user.id) as { display_name: string | null } | undefined;
   return {
     user: {
       id: user.id,
       username: user.username,
       email: user.email,
       role: user.role,
+      display_name: account?.display_name ?? null,
+      avatar_url: avatar_url_for_user(user.id),
       person: person ? person_view(person, user) : null,
     },
   };
@@ -107,9 +113,68 @@ export function get_me(user: AuthUser) {
 export async function ensure_handler_account(log: { warn: (message: string) => void }): Promise<void> {
   const existing = db.prepare("SELECT 1 FROM users WHERE role = 'handler' LIMIT 1").get();
   if (existing) return;
-  const password_hash = await hash_password(ENV.HANDLER_PASSWORD);
-  db.prepare(
-    "INSERT INTO users (username, email, password_hash, role, person_id) VALUES (?, ?, ?, 'handler', NULL)",
-  ).run(ENV.HANDLER_USERNAME, ENV.HANDLER_EMAIL, password_hash);
-  log.warn(`handler account created: username "${ENV.HANDLER_USERNAME}". change the password in .env`);
+  const admin = await seed_admin();
+  log.warn(`handler account created: username "${admin.username}". change the password in .env`);
+}
+
+export function update_account(user: AuthUser, input: z.infer<typeof account_schema>): AuthUser {
+  const taken_username = db.prepare('SELECT 1 FROM users WHERE username = ? AND id != ?').get(input.username, user.id);
+  if (taken_username) throw conflict('This username is taken.', { username: 'This username is taken' });
+  const taken_email =
+    db.prepare('SELECT 1 FROM users WHERE email = ? AND id != ?').get(input.email, user.id) ||
+    db.prepare('SELECT 1 FROM people WHERE lower(email) = ? AND id != ?').get(input.email, user.person_id ?? 0);
+  if (taken_email) throw conflict('This email is already used.', { email: 'This email is already used' });
+  db.transaction(() => {
+    db.prepare('UPDATE users SET username = ?, email = ? WHERE id = ?').run(input.username, input.email, user.id);
+    if (user.person_id) {
+      db.prepare("UPDATE people SET email = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?").run(
+        input.email,
+        user.person_id,
+      );
+    }
+  })();
+  return { ...user, username: input.username, email: input.email };
+}
+
+export async function change_password(
+  user: AuthUser,
+  current_token: string | undefined,
+  input: z.infer<typeof password_change_schema>,
+): Promise<void> {
+  const row = db.prepare('SELECT password_hash FROM users WHERE id = ?').get(user.id) as { password_hash: string } | undefined;
+  const valid = row ? await verify_password(input.current_password, row.password_hash) : false;
+  if (!valid) throw validation_error('The current password is wrong.', { current_password: 'The current password is wrong' });
+  const password_hash = await hash_password(input.new_password);
+  db.transaction(() => {
+    db.prepare('UPDATE users SET password_hash = ? WHERE id = ?').run(password_hash, user.id);
+    db.prepare('DELETE FROM sessions WHERE user_id = ? AND token_hash != ?').run(
+      user.id,
+      current_token ? hash_session_token(current_token) : '',
+    );
+  })();
+}
+
+export function set_avatar(user: AuthUser, input: z.infer<typeof avatar_schema>): void {
+  const decoded = decode_avatar(input.image);
+  if (!decoded) {
+    throw validation_error('This photo cannot be used. Pick a JPEG, PNG, or WebP image under 400 KB.', {
+      image: 'Pick a JPEG, PNG, or WebP photo',
+    });
+  }
+  db.prepare("UPDATE users SET avatar_data = ?, avatar_mime = ?, avatar_updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?").run(
+    decoded.data,
+    decoded.mime,
+    user.id,
+  );
+}
+
+export function clear_avatar(user: AuthUser): void {
+  db.prepare('UPDATE users SET avatar_data = NULL, avatar_mime = NULL, avatar_updated_at = NULL WHERE id = ?').run(user.id);
+}
+
+export function read_avatar(user_id: number): { mime: string; data: Buffer } | null {
+  const row = db.prepare('SELECT avatar_data, avatar_mime FROM users WHERE id = ? AND avatar_data IS NOT NULL').get(user_id) as
+    | { avatar_data: Buffer; avatar_mime: string }
+    | undefined;
+  return row ? { mime: row.avatar_mime, data: row.avatar_data } : null;
 }

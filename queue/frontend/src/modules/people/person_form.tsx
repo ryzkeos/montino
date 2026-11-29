@@ -14,11 +14,12 @@ interface PersonFormProps {
   initial: Person | null;
   can_set_status: boolean;
   default_kind?: PersonKind;
+  hide_email?: boolean;
   on_submit: (body: Record<string, unknown>) => Promise<void>;
   on_busy_change?: (busy: boolean) => void;
 }
 
-export function PersonForm({ form_id, initial, can_set_status, default_kind = 'actor', on_submit, on_busy_change }: PersonFormProps) {
+export function PersonForm({ form_id, initial, can_set_status, default_kind = 'actor', hide_email = false, on_submit, on_busy_change }: PersonFormProps) {
   const { notify } = use_toast();
   const [kind, set_kind] = useState<string>(initial?.kind ?? default_kind);
   const [first_name, set_first_name] = useState(initial?.first_name ?? '');
@@ -55,7 +56,7 @@ export function PersonForm({ form_id, initial, can_set_status, default_kind = 'a
       first_name,
       last_name,
       stage_name,
-      email,
+      ...(hide_email ? {} : { email }),
       phone,
       city,
       genres,
@@ -94,13 +95,15 @@ export function PersonForm({ form_id, initial, can_set_status, default_kind = 'a
         <FormCell full>
           <TextField label="Stage Name" name="stage_name" value={stage_name} on_change={set_stage_name} error={errors.stage_name} max_length={60} />
         </FormCell>
-        <FormCell>
-          <TextField label="Email" name="email" type="email" value={email} on_change={set_email} error={errors.email} max_length={120} />
-        </FormCell>
+        {hide_email ? null : (
+          <FormCell>
+            <TextField label="Email" name="email" type="email" value={email} on_change={set_email} error={errors.email} max_length={120} />
+          </FormCell>
+        )}
         <FormCell>
           <TextField label="Phone" name="phone" type="tel" value={phone} on_change={set_phone} error={errors.phone} max_length={20} />
         </FormCell>
-        <FormCell full>
+        <FormCell full={!hide_email}>
           <TextField label="City" name="city" value={city} on_change={set_city} error={errors.city} max_length={80} />
         </FormCell>
         <FormCell>

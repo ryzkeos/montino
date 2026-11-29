@@ -91,7 +91,7 @@ export function QueuePage() {
       <AsyncView
         state={state}
         skeleton={
-          <Row wrap justify="center" className="queue_lanes">
+          <Row wrap fill equal justify="between" className="queue_lanes">
             <ListSkeleton rows={4} />
             <ListSkeleton rows={4} />
           </Row>
@@ -100,7 +100,7 @@ export function QueuePage() {
         empty={null}
       >
         {(data) => (
-          <Row wrap justify="center" className="queue_lanes">
+          <Row wrap fill equal justify="between" className="queue_lanes">
             <QueueLane
               title="Actor Queue"
               entries={data.actor}

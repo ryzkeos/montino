@@ -18,19 +18,6 @@
 .profile_menu_trigger:hover {
   color: var(--accent);
 }
-.profile_menu_avatar {
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  aspect-ratio: 1 / 1;
-  flex: none;
-  border-radius: 50%;
-  background: var(--accent);
-  color: var(--accent_text);
-  font-size: var(--text_caption);
-  font-weight: 700;
-}
 .profile_menu_name {
   max-width: 10rem;
   overflow: hidden;

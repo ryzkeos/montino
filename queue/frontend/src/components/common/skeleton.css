@@ -41,3 +41,7 @@
   border-radius: var(--radius_l);
   background: var(--surface);
 }
+
+.card_skeleton {
+  --row_basis: 8rem;
+}

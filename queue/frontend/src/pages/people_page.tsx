@@ -10,6 +10,7 @@ import { IconButton } from '../components/common/icon_button';
 import { PageHead } from '../components/common/page_head';
 import { Pager } from '../components/common/pager';
 import { ResponsiveLabel } from '../components/common/responsive_label';
+import { Avatar } from '../components/common/avatar';
 import { Row } from '../components/common/row';
 import { SearchBar } from '../components/common/search_bar';
 import { ListSkeleton } from '../components/common/skeleton';
@@ -32,6 +33,7 @@ import { format_text } from '../shared/utils/format_text';
 import { format_money_minor, format_number, show } from '../shared/utils/formatters';
 import { use_auth } from '../state/auth_context';
 import type { Person } from '../types';
+import './people_page.css';
 
 const FILTERS_ID = 'people_filters';
 const FORM_ID = 'people_page_form';
@@ -182,7 +184,10 @@ export function PeoplePage() {
                   {data.items.map((person) => (
                     <tr key={person.id}>
                       <td data-align="left" className="data_table_primary" title={person.full_name}>
-                        {person.full_name}
+                        <span className="people_name">
+                          <Avatar name={person.full_name} src={person.avatar_url} />
+                          <span className="people_name_text">{person.full_name}</span>
+                        </span>
                       </td>
                       <td data-align="left" title={show(person.stage_name)}>
                         {show(person.stage_name)}

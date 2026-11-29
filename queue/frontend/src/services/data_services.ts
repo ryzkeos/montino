@@ -19,6 +19,10 @@ export const auth_service = {
   login: (body: Body) => api_request<{ user: AuthUser }>('/auth/login', { method: 'POST', body }),
   signup: (body: Body) => api_request<{ user: AuthUser }>('/auth/signup', { method: 'POST', body }),
   logout: () => api_request<{ ok: boolean }>('/auth/logout', { method: 'POST' }),
+  update_account: (body: Body) => api_request<{ user: AuthUser }>('/auth/account', { method: 'PATCH', body }),
+  change_password: (body: Body) => api_request<{ ok: boolean }>('/auth/password', { method: 'POST', body }),
+  set_avatar: (image: string) => api_request<{ user: AuthUser }>('/auth/avatar', { method: 'PUT', body: { image } }),
+  remove_avatar: () => api_request<{ user: AuthUser }>('/auth/avatar', { method: 'DELETE' }),
 };
 
 export const people_service = {

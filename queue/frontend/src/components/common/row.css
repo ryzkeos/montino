@@ -34,6 +34,16 @@
   margin-inline: auto;
 }
 
+
 .row > .button {
   flex: 1 1 0;
+}
+.row_fill {
+  gap: var(--space_2);
+}
+.row_fill > * {
+  flex: 1 1 var(--row_basis, 0);
+}
+.row_equal {
+  align-items: stretch;
 }

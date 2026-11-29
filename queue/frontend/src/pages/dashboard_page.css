@@ -1,3 +1,6 @@
+.dashboard_stats {
+  --row_basis: 8rem;
+}
 .dashboard_stat {
   display: grid;
   gap: var(--space_1);

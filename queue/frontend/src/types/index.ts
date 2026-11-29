@@ -23,6 +23,7 @@ export interface Person {
   experience_years: number;
   bio: string | null;
   status: PersonStatus;
+  avatar_url?: string | null;
   email?: string | null;
   phone?: string | null;
   daily_rate_minor?: number | null;
@@ -72,6 +73,7 @@ export interface QueueEntry {
     stage_name: string | null;
     city: string | null;
     genres: string | null;
+    avatar_url?: string | null;
   };
   movie: { id: number; title: string } | null;
 }
@@ -93,6 +95,8 @@ export interface AuthUser {
   username: string;
   email: string;
   role: UserRole;
+  display_name?: string | null;
+  avatar_url?: string | null;
   person: Person | null;
 }
 
