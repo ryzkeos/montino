@@ -1,9 +1,9 @@
 import { create_app } from "./app.js";
 import { env } from "./config/env.js";
-import { bootstrap_database } from "./db/bootstrap.js";
+import { create_schema } from "./db/schema.js";
 
-bootstrap_database();
+create_schema();
 
 create_app().listen(env.PORT, env.HOST, () => {
-  console.log(`tree api listening on http://${env.HOST}:${env.PORT}`);
+  console.log(`film directory api listening on http://${env.HOST}:${env.PORT}`);
 });
