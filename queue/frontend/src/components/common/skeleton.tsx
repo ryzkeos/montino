@@ -32,7 +32,7 @@ export function ListSkeleton({ rows = 6, label = 'Loading' }: ListSkeletonProps)
 
 export function CardSkeleton({ count = 4 }: { count?: number }) {
   return (
-    <Row wrap justify="center" label="Loading">
+    <Row wrap fill justify="between" label="Loading" className="card_skeleton">
       {Array.from({ length: count }, (_, index) => (
         <div className="card_skeleton_item" key={index}>
           <Skeleton width="45%" height="0.875rem" />

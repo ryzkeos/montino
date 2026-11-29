@@ -8,6 +8,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex: 1 1 auto;
   gap: var(--space_2);
   min-height: var(--touch_target);
   padding: 0 var(--space_4);

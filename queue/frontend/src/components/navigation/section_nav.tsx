@@ -23,7 +23,7 @@ const NAV_ITEMS: NavItem[] = [
 export function SectionNav() {
   return (
     <nav className="section_nav" aria-label="Main">
-      <Row as="ul" justify="around">
+      <Row as="ul" justify="between" fill>
         {NAV_ITEMS.map((item) => (
           <li key={item.to} className="section_nav_item">
             <NavLink to={item.to} end={item.end} className="section_nav_link">

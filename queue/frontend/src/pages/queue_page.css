@@ -1,7 +1,3 @@
-.row.queue_lanes {
-  align-items: stretch;
-}
-.row.queue_lanes > * {
-  flex: 1 1 22rem;
-  max-width: 40rem;
+.queue_lanes {
+  --row_basis: 22rem;
 }

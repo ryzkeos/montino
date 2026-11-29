@@ -63,7 +63,7 @@ export function DashboardPage() {
       >
         {(data) => (
           <div className="page_stack">
-            <Row as="ul" justify="around" wrap>
+            <Row as="ul" justify="between" wrap fill className="dashboard_stats">
               {stat_cards(data).map((card) => (
                 <li className="dashboard_stat" key={card.label}>
                   <span className="dashboard_stat_label">{format_text(card.label)}</span>

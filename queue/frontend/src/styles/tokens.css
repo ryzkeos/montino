@@ -14,6 +14,11 @@
   --control_height: 3rem;
   --touch_target: 2.75rem;
   --icon_size: 1.25rem;
+  --avatar_small: 2.25rem;
+  --avatar_medium: 3rem;
+  --avatar_large: 7rem;
+  --table_min_height: 14rem;
+  --table_max_height: 32rem;
 
   --text_caption: 0.8125rem;
   --text_body: 1rem;
