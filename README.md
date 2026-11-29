@@ -1,6 +1,6 @@
 # Montino
 
-Three Data Structures and Algorithms projects: Story Root, a film story tree, Ayala Parking, an array based parking system, and Montino Queue, a queue based schedule planner for actors and directors.
+Three Data Structures and Algorithms projects: Story Root, a film story tree, Ayala Parking, an array based parking system, and Next Call, a queue based schedule planner for actors and directors.
 
 ## About
 
@@ -10,7 +10,7 @@ The Tree project is Story Root, a film story directory. The tree runs seven leve
 
 The Array project is Ayala Parking, a parking management system for a mall. An attendant issues a ticket when a vehicle enters and collects the payment when it leaves, and every parking area is a fixed array of numbered slots where each new vehicle takes the first free slot in the matching area. The roles are attendant and admin, the payment covers the grace period, the hourly rates, the daily maximum, the lost ticket fee and the discounts, and the receipt is an official receipt with print support. On the dashboard the attendant clicks a free slot to open the entry window and an occupied slot to open the exit window. Every user can edit the name and the email, upload a profile photo and change the password from the profile page. The settings page and the buttons span the full width of their parent. It lives in the array folder.
 
-The Queue project is Montino Queue, a schedule planner for actors and directors. A handler keeps the movies, the people and the bookings, and the system blocks any overlap for the same person. People who are free for future projects join a first in, first out queue, one line for actors and one for directors, and the handler assigns the next free person from the front of the line to a movie in one step. The queue is a real linked list queue written for this project. The roles are handler, director and actor, and the dates and times use custom pickers with the shared Row layout. It lives in the queue folder.
+The Queue project is Next Call, a schedule planner for actors and directors. A handler keeps the movies, the people and the bookings, and the system blocks any overlap for the same person. People who are free for future projects join a first in, first out queue, one line for actors and one for directors, and the handler assigns the next free person from the front of the line to a movie in one step. The queue is a real linked list queue written for this project. The roles are handler, director and actor, and the dates and times use custom pickers with the shared Row layout. It lives in the queue folder.
 
 All three use the same shape. The backend is Node with TypeScript over a local SQLite file (Express for tree and array, Fastify for queue), the frontend is React, TypeScript and Vite, and the roles are enforced by the backend only. The frontend proxies the api to the backend, so another device on the same network needs one address only.
 
@@ -53,3 +53,9 @@ All three use the same shape. The backend is Node with TypeScript over a local S
 ### v0.6 (2026-11-28)
 
 - Added the custom date and time pickers and the shared Row layout to Story Root, and renamed the component files to snake case.
+
+### v0.7 (2026-11-29)
+
+- Renamed the queue project from Montino Queue to Next Call, after the action it is built around, calling the next person in line.
+- Gave Next Call a new logo with its own browser tab icon, and a new login and sign up page with a live preview of the queue.
+- Moved the photo upload on the profile page to an edit icon on the avatar and removed the remove button.

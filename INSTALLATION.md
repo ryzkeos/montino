@@ -80,7 +80,7 @@ npm run dev
 - `npm run seed:reset` deletes the database file and everything in it, including the users and the photos. It refuses to run when `NODE_ENV` is `production` unless `--force` is added.
 - The database is `backend/data/ayala_parking.sqlite`. The first start of the backend on an empty database still creates the defaults and one admin, with the password from `SEED_ADMIN_PASSWORD` or a random one shown once.
 
-## Montino Queue (queue)
+## Next Call (queue)
 
 ```bash
 cd queue/backend
@@ -121,7 +121,7 @@ cd tree/frontend && npm run build
 cd array/backend && npm run typecheck
 cd array/frontend && npm run build
 
-# Montino Queue
+# Next Call
 cd queue/backend && npm run typecheck
 cd queue/frontend && npm run build
 ```

@@ -1,10 +1,10 @@
-# Montino Queue
+# Next Call
 
 Actor and director schedule planner.
 
 ## About
 
-Montino Queue helps a film handler keep actor and director schedules in order. Every actor and director has a profile with contact details, city, genres, languages, experience and daily rate. Movies hold their date range and location. Bookings place a person on a movie with a date, time and place, and the system blocks any overlap for the same person.
+Next Call helps a film handler keep actor and director schedules in order. Every actor and director has a profile with contact details, city, genres, languages, experience and daily rate. Movies hold their date range and location. Bookings place a person on a movie with a date, time and place, and the system blocks any overlap for the same person.
 
 People who are free for future projects join a first in, first out queue, one line for actors and one for directors. When a movie needs someone, the handler assigns the next free person from the front of the line and a booking is created in one step.
 
@@ -57,3 +57,10 @@ Run these in `backend` after `npm install`. The handler name, username, email an
 
 - Added the `seed`, `seed:info` and `seed:reset` commands for the handler account, the demo data and a clean wipe.
 - Added a display name for accounts without an actor or director profile, shown for the handler.
+
+### v0.5 (2026-11-29)
+
+- Renamed the project from Montino Queue to Next Call, after the Assign Next action that calls the person at the front of the line.
+- Added a new logo and used it as the browser tab icon on a coloured background.
+- Redesigned the login and sign up pages with a queue preview, and made Assign Next the main action of the queue page.
+- Moved the photo upload to an edit icon at the lower right of the avatar and removed the remove button.
