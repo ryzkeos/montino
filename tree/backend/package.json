@@ -1,6 +1,6 @@
 {
   "name": "film_directory_tree_backend",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "scripts": {
