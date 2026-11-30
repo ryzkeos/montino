@@ -24,6 +24,18 @@ npm run seed
 npm run dev
 ```
 
+To fill the system with mock data for a presentation, stop the backend and run this in `array/backend`:
+
+```bash
+npm run seed:info
+```
+
+To wipe the whole database and start again, stop the backend and run:
+
+```bash
+npm run seed:reset
+```
+
 In a second terminal:
 
 ```bash
@@ -93,6 +105,18 @@ Set `HANDLER_USERNAME`, `HANDLER_EMAIL` and `HANDLER_PASSWORD` in `queue/backend
 ```bash
 npm run seed
 npm run dev
+```
+
+To fill the system with mock data for a presentation, stop the backend and run this in `array/backend`:
+
+```bash
+npm run seed:info
+```
+
+To wipe the whole database and start again, stop the backend and run:
+
+```bash
+npm run seed:reset
 ```
 
 In a second terminal:
