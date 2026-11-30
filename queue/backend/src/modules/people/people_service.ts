@@ -3,6 +3,7 @@ import { db } from '../../infrastructure/database/database_connection.js';
 import type { AuthUser } from '../../core/middleware/authentication_middleware.js';
 import { conflict, forbidden, not_found } from '../../core/errors/app_error.js';
 import type { PersonKind, PersonStatus } from '../../shared/constants/domain_constants.js';
+import { avatar_url_for_person } from '../../shared/utils/avatar_utils.js';
 import type { people_query_schema, person_create_schema, person_update_schema } from './people_schema.js';
 
 export interface PersonRow {
@@ -53,6 +54,7 @@ export function person_view(row: PersonRow, viewer: AuthUser) {
     experience_years: row.experience_years,
     bio: row.bio,
     status: row.status,
+    avatar_url: avatar_url_for_person(row.id),
   };
   if (viewer.role === 'handler' || viewer.person_id === row.id) {
     return {

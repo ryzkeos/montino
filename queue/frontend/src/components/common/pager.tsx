@@ -1,5 +1,6 @@
 import { format_text } from '../../shared/utils/format_text';
 import { Button } from './button';
+import { Row } from './row';
 import './pager.css';
 
 interface PagerProps {
@@ -17,7 +18,7 @@ export function Pager({ page, page_size, total, on_change }: PagerProps) {
   return (
     <nav className="pager" aria-label="Pages">
       <p className="pager_summary">{format_text(`${from} to ${to} of ${total}`)}</p>
-      <div className="pager_buttons">
+      <Row justify="between">
         <Button icon="chevron_left" disabled={page <= 1} onClick={() => on_change(page - 1)}>
           Previous
         </Button>
@@ -25,7 +26,7 @@ export function Pager({ page, page_size, total, on_change }: PagerProps) {
         <Button icon="chevron_right" disabled={page >= pages} onClick={() => on_change(page + 1)}>
           Next
         </Button>
-      </div>
+      </Row>
     </nav>
   );
 }

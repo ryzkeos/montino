@@ -7,6 +7,7 @@ import { DataState } from '../components/common/data_state';
 import { IconButton } from '../components/common/icon_button';
 import { Modal } from '../components/common/modal';
 import { PageHead } from '../components/common/page_head';
+import { Row } from '../components/common/row';
 import { SelectField } from '../components/common/select_field';
 import { TableSkeleton } from '../components/common/skeleton';
 import { Tag } from '../components/common/tag';
@@ -90,10 +91,10 @@ export function UsersPage() {
       key: 'actions',
       header: 'Actions',
       render: (row) => (
-        <span className="data_table_actions">
+        <Row justify="center">
           <IconButton inline icon="edit" label={`Edit ${row.full_name}`} onClick={() => set_mode({ kind: 'edit', user: row })} />
           <IconButton inline icon="key" label={`Reset Password For ${row.full_name}`} onClick={() => set_mode({ kind: 'reset', user: row })} />
-        </span>
+        </Row>
       ),
     },
   ];

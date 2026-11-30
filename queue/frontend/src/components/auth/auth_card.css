@@ -6,6 +6,7 @@
   border: var(--border_width) solid var(--border);
   border-radius: var(--radius_l);
   background: var(--surface);
+  box-shadow: var(--shadow_menu);
   text-align: center;
 }
 .auth_card_title {

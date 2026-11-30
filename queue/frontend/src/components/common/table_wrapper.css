@@ -1,6 +1,7 @@
 .table_wrapper {
   max-width: 100%;
-  max-height: 70dvh;
+  min-height: var(--table_min_height);
+  max-height: var(--table_max_height);
   overflow: auto;
   border: var(--border_width) solid var(--border);
   border-radius: var(--radius_l);
@@ -44,15 +45,13 @@
 .data_table tbody tr:hover td {
   background: var(--accent_soft);
 }
-.data_table_actions {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space_1);
-}
 .data_table_primary {
   font-weight: 600;
 }
 .data_table_muted {
   color: var(--text_muted);
+}
+
+.row_equal > .table_wrapper {
+  height: 100%;
 }

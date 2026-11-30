@@ -1,5 +1,5 @@
 export type UserRole = "admin" | "writer" | "viewer";
-export type NodeType = "film" | "setting" | "scene" | "character";
+export type NodeType = "film" | "act" | "setting" | "scene" | "shot" | "character" | "line";
 
 export interface User {
   id: number;
@@ -28,8 +28,10 @@ export interface Film {
   created_by_name: string | null;
   created_at: string;
   updated_at: string;
+  act_count: number;
   setting_count: number;
   scene_count: number;
+  shot_count: number;
   character_count: number;
 }
 
@@ -65,8 +67,6 @@ export interface TreeStats {
   total_nodes: number;
   height: number;
   by_type: Record<NodeType, number>;
-  minimum_nodes: number;
-  meets_minimum: boolean;
 }
 
 export interface TreeResponse {

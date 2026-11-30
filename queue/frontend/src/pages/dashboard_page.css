@@ -1,12 +1,9 @@
 .dashboard_stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space_3);
+  --row_basis: 8rem;
 }
 .dashboard_stat {
   display: grid;
   gap: var(--space_1);
-  flex: 1 1 11rem;
   min-width: 0;
   padding: var(--space_4);
   border: var(--border_width) solid var(--border);

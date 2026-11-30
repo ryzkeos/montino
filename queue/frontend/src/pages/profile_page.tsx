@@ -2,12 +2,15 @@ import { useState } from 'react';
 import { Banner } from '../components/common/banner';
 import { Button } from '../components/common/button';
 import { PageHead } from '../components/common/page_head';
+import { Row } from '../components/common/row';
 import { SectionHead } from '../components/common/section_head';
 import { use_toast } from '../components/common/toast';
+import { AccountForm } from '../modules/profile/account_form';
+import { PasswordForm } from '../modules/profile/password_form';
+import { ProfileHero } from '../modules/profile/profile_hero';
 import { PersonForm } from '../modules/people/person_form';
 import { people_service } from '../services/data_services';
-import { label_of, KIND_OPTIONS } from '../shared/constants/option_labels';
-import { format_text } from '../shared/utils/format_text';
+import { KIND_OPTIONS, label_of } from '../shared/constants/option_labels';
 import { use_auth } from '../state/auth_context';
 import './profile_page.css';
 
@@ -25,40 +28,28 @@ export function ProfilePage() {
     if (!person) return;
     await people_service.update(person.id, body);
     await refresh_user();
-    notify('Profile Saved');
+    notify('Details Saved');
   };
 
   return (
-    <div className="page_stack profile_page">
-      <PageHead title="Profile" subtitle={role_label} />
-      <section className="profile_card" aria-labelledby="profile_account_heading">
-        <div id="profile_account_heading">
-          <SectionHead title="Account" />
-        </div>
-        <dl className="profile_details">
-          <div className="profile_detail">
-            <dt>{format_text('Username')}</dt>
-            <dd title={user.username}>{user.username}</dd>
-          </div>
-          <div className="profile_detail">
-            <dt>{format_text('Email')}</dt>
-            <dd title={user.email}>{user.email}</dd>
-          </div>
-          <div className="profile_detail">
-            <dt>{format_text('Role')}</dt>
-            <dd>{format_text(role_label)}</dd>
-          </div>
-        </dl>
-      </section>
+    <div className="page_stack">
+      <PageHead title="Profile" subtitle="Your photo, account, and details" />
+      <ProfileHero user={user} role_label={role_label} />
+      <Row wrap fill equal justify="between" className="profile_cards">
+        <AccountForm user={user} />
+        <PasswordForm />
+      </Row>
       {person ? (
         <section className="profile_card" aria-labelledby="profile_details_heading">
           <div id="profile_details_heading">
             <SectionHead title="Your Details" />
           </div>
-          <PersonForm form_id={FORM_ID} initial={person} can_set_status={false} on_submit={save} on_busy_change={set_busy} />
-          <Button type="submit" form={FORM_ID} variant="primary" loading={busy}>
-            Save Changes
-          </Button>
+          <PersonForm form_id={FORM_ID} initial={person} can_set_status={false} hide_email on_submit={save} on_busy_change={set_busy} />
+          <Row justify="between">
+            <Button type="submit" form={FORM_ID} variant="primary" icon="check" loading={busy}>
+              Save Details
+            </Button>
+          </Row>
         </section>
       ) : (
         <Banner tone="info">The handler account has no actor or director profile.</Banner>

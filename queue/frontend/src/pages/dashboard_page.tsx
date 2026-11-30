@@ -3,6 +3,7 @@ import { AsyncView } from '../components/common/async_view';
 import { Button } from '../components/common/button';
 import { EmptyState } from '../components/common/empty_state';
 import { PageHead } from '../components/common/page_head';
+import { Row } from '../components/common/row';
 import { SectionHead } from '../components/common/section_head';
 import { CardSkeleton, ListSkeleton } from '../components/common/skeleton';
 import { BookingTable } from '../modules/bookings/booking_table';
@@ -62,14 +63,14 @@ export function DashboardPage() {
       >
         {(data) => (
           <div className="page_stack">
-            <ul className="plain_list dashboard_stats">
+            <Row as="ul" justify="between" wrap fill className="dashboard_stats">
               {stat_cards(data).map((card) => (
                 <li className="dashboard_stat" key={card.label}>
                   <span className="dashboard_stat_label">{format_text(card.label)}</span>
                   <span className="dashboard_stat_value">{format_number(card.value)}</span>
                 </li>
               ))}
-            </ul>
+            </Row>
             <SectionHead title="Upcoming Bookings" note={data.upcoming.length > 0 ? format_text(`Next ${data.upcoming.length}`) : undefined} />
             {data.upcoming.length === 0 ? (
               <EmptyState

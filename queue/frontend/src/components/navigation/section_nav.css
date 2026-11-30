@@ -1,20 +1,15 @@
 .section_nav {
   overflow-x: auto;
 }
-.section_nav_list {
-  display: flex;
-  flex-wrap: nowrap;
-}
 .section_nav_item {
   display: flex;
-  flex: 1 0 auto;
 }
 .section_nav_link {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space_2);
   flex: 1 1 auto;
+  gap: var(--space_2);
   min-height: var(--touch_target);
   padding: 0 var(--space_4);
   border-bottom: 2px solid transparent;

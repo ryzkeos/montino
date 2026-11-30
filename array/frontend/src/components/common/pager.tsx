@@ -1,5 +1,6 @@
 import { format_number } from '../../shared/utils/formatters';
 import { Button } from './button';
+import { Row } from './row';
 
 interface PagerProps {
   page: number;
@@ -13,12 +14,10 @@ export function Pager({ page, page_size, total, on_change }: PagerProps) {
   const first = total === 0 ? 0 : (page - 1) * page_size + 1;
   const last = Math.min(total, page * page_size);
   return (
-    <div className="pager">
+    <Row justify="between" className="pager">
+      <Button icon="chevron_left" short_label="Prev" disabled={page <= 1} onClick={() => on_change(page - 1)}>Previous</Button>
       <span className="pager_text number_text">{`${format_number(first)}-${format_number(last)} of ${format_number(total)}`}</span>
-      <div className="pager_buttons">
-        <Button icon="chevron_left" short_label="Prev" disabled={page <= 1} onClick={() => on_change(page - 1)}>Previous</Button>
-        <Button icon="chevron_right" short_label="Next" disabled={page >= last_page} onClick={() => on_change(page + 1)}>Next</Button>
-      </div>
-    </div>
+      <Button icon="chevron_right" short_label="Next" disabled={page >= last_page} onClick={() => on_change(page + 1)}>Next</Button>
+    </Row>
   );
 }

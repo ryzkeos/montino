@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import { ResponsiveLabel } from '../common/responsive_label';
+import { Row } from '../common/row';
 import { Icon, type IconName } from '../common/icon';
 import './section_nav.css';
 
@@ -22,7 +23,7 @@ const NAV_ITEMS: NavItem[] = [
 export function SectionNav() {
   return (
     <nav className="section_nav" aria-label="Main">
-      <ul className="plain_list section_nav_list">
+      <Row as="ul" justify="between" fill>
         {NAV_ITEMS.map((item) => (
           <li key={item.to} className="section_nav_item">
             <NavLink to={item.to} end={item.end} className="section_nav_link">
@@ -31,7 +32,7 @@ export function SectionNav() {
             </NavLink>
           </li>
         ))}
-      </ul>
+      </Row>
     </nav>
   );
 }

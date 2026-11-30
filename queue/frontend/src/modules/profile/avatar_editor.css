@@ -1,0 +1,41 @@
+.avatar_editor {
+  display: grid;
+  gap: var(--space_3);
+  justify-items: center;
+}
+.avatar_editor_stage {
+  position: relative;
+  width: min(100%, calc(var(--touch_target) * 7));
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--radius_l);
+  background: var(--surface_muted);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.avatar_editor_stage:active {
+  cursor: grabbing;
+}
+.avatar_editor_image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  pointer-events: none;
+}
+.avatar_editor_mask {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle closest-side, transparent 99%, var(--backdrop) 100%);
+  box-shadow: inset 0 0 0 var(--border_width) var(--border_strong);
+  pointer-events: none;
+}
+.avatar_editor_zoom {
+  width: min(100%, calc(var(--touch_target) * 7));
+}
+.avatar_editor_zoom_value {
+  font-variant-numeric: tabular-nums;
+  color: var(--text_muted);
+}

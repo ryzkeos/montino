@@ -1,0 +1,58 @@
+.profile_hero {
+  display: flex;
+  align-items: center;
+  gap: var(--space_5);
+  padding: var(--space_5);
+  border: var(--border_width) solid var(--border);
+  border-radius: var(--radius_l);
+  background: var(--surface);
+}
+.profile_hero_photo {
+  position: relative;
+  flex: none;
+  padding: var(--space_1);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.profile_hero_edit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  border: 3px solid var(--surface);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent_text);
+}
+.profile_hero_edit:hover:not(:disabled) {
+  background: var(--accent_hover);
+  color: var(--accent_text);
+}
+.profile_hero_body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1 1 auto;
+  gap: var(--space_4);
+  min-width: 0;
+}
+.profile_hero_text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space_1);
+  min-width: 0;
+}
+.profile_hero_name {
+  font-size: var(--text_title);
+}
+.profile_hero_meta {
+  color: var(--text_muted);
+}
+@media (max-width: 40rem) {
+  .profile_hero {
+    flex-direction: column;
+    padding: var(--space_4);
+    text-align: center;
+  }
+  .profile_hero_body {
+    width: 100%;
+  }
+}

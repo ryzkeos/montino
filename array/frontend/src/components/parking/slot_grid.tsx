@@ -1,6 +1,7 @@
 import { format_text } from '../../shared/utils/format_text';
 import type { Slot } from '../../types/api';
 import { Icon } from '../common/icon';
+import { Row } from '../common/row';
 
 interface SlotGridProps {
   slots: Slot[];
@@ -47,10 +48,10 @@ export function SlotGrid({ slots, on_select, is_selectable = (slot) => slot.stat
 
 export function SlotLegend() {
   return (
-    <div className="slot_legend" aria-label={format_text('Slot Legend')}>
+    <Row justify="center" wrap className="slot_legend" label={format_text('Slot Legend')}>
       <span className="slot_legend_item"><span className="slot_legend_swatch" data-status="available" />{format_text('Free')}</span>
       <span className="slot_legend_item"><span className="slot_legend_swatch" data-status="occupied" />{format_text('Occupied')}</span>
       <span className="slot_legend_item"><span className="slot_legend_swatch" data-status="blocked" />{format_text('Blocked')}</span>
-    </div>
+    </Row>
   );
 }

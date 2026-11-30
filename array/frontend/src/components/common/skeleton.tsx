@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { Row } from './row';
 
 interface SkeletonProps {
   height?: string;
@@ -24,10 +25,10 @@ export function TableSkeleton({ rows = 6 }: { rows?: number }) {
 
 export function CardsSkeleton({ count = 4, height = '6rem' }: { count?: number; height?: string }) {
   return (
-    <div className="stat_row" aria-busy="true" aria-label="Loading">
+    <Row justify="around" wrap cards label="Loading">
       {Array.from({ length: count }, (_, index) => (
         <div key={index} className="stat_card"><Skeleton height={height} /></div>
       ))}
-    </div>
+    </Row>
   );
 }

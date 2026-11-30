@@ -5,6 +5,8 @@
   --border: #d0d4dc;
   --text: #14151a;
   --text_muted: #565a68;
+  --brand: #e3b04b;
+  --brand_ink: #14110a;
   --accent: #9a5f00;
   --accent_text: #ffffff;
   --focus: #1f5fbf;
@@ -41,7 +43,12 @@
   --z_sticky: 20;
   --z_menu: 30;
   --z_modal: 40;
+  --z_popover: 45;
   --z_toast: 50;
+
+  --popover_width: 21.5rem;
+  --day_size: 2.5rem;
+  --field_width_md: 12rem;
 }
 
 [data-theme="dark"] {

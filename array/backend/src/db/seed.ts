@@ -18,7 +18,7 @@ const DEFAULT_AREAS = [
   { code: 'VN', name: 'Van Zone', vehicle: 'van', capacity: 10 },
 ];
 
-export function seed_defaults(): void {
+export function seed_defaults(options: { create_admin?: boolean } = {}): void {
   const now = new Date().toISOString();
   with_transaction(() => {
     if (!get_row('SELECT id FROM settings WHERE id = 1')) {
@@ -54,7 +54,7 @@ export function seed_defaults(): void {
       }
     }
 
-    if (!get_row('SELECT id FROM users LIMIT 1')) {
+    if (options.create_admin !== false && !get_row('SELECT id FROM users LIMIT 1')) {
       const generated = env.seed_admin_password === '';
       const password = generated ? crypto.randomBytes(9).toString('base64url') : env.seed_admin_password;
       run_sql(

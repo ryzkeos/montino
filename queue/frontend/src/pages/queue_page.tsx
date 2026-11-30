@@ -5,6 +5,7 @@ import { ConfirmDialog } from '../components/common/confirm_dialog';
 import { FormModal } from '../components/common/form_modal';
 import { PageHead } from '../components/common/page_head';
 import { ResponsiveLabel } from '../components/common/responsive_label';
+import { Row } from '../components/common/row';
 import { ListSkeleton } from '../components/common/skeleton';
 import { use_toast } from '../components/common/toast';
 import { AssignForm } from '../modules/queue_entries/assign_form';
@@ -67,10 +68,10 @@ export function QueuePage() {
 
   const actions = is_handler ? (
     <>
-      <Button icon="user_plus" onClick={() => set_modal('assign')}>
+      <Button variant="primary" icon="user_plus" onClick={() => set_modal('assign')}>
         <ResponsiveLabel long="Assign Next" short="Assign" />
       </Button>
-      <Button variant="primary" icon="plus" onClick={() => set_modal('enqueue')}>
+      <Button icon="plus" onClick={() => set_modal('enqueue')}>
         <ResponsiveLabel long="Add to Queue" short="Add" />
       </Button>
     </>
@@ -86,20 +87,20 @@ export function QueuePage() {
 
   return (
     <div className="page_stack">
-      <PageHead title="Queue" subtitle="First in, first out" actions={actions} />
+      <PageHead title="Queue" subtitle="Assign Next books the person at the front of the line" actions={actions} />
       <AsyncView
         state={state}
         skeleton={
-          <div className="queue_lanes">
+          <Row wrap fill equal justify="between" className="queue_lanes">
             <ListSkeleton rows={4} />
             <ListSkeleton rows={4} />
-          </div>
+          </Row>
         }
         is_empty={() => false}
         empty={null}
       >
         {(data) => (
-          <div className="queue_lanes">
+          <Row wrap fill equal justify="between" className="queue_lanes">
             <QueueLane
               title="Actor Queue"
               entries={data.actor}
@@ -114,7 +115,7 @@ export function QueuePage() {
               can_leave={can_leave}
               on_leave={set_leave_target}
             />
-          </div>
+          </Row>
         )}
       </AsyncView>
       {modal === 'enqueue' ? (

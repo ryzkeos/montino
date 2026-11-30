@@ -4,6 +4,7 @@ import type { AuthUser } from '../../core/middleware/authentication_middleware.j
 import { conflict, forbidden, not_found, validation_error } from '../../core/errors/app_error.js';
 import { Queue } from '../../shared/data_structures/queue.js';
 import type { PersonKind } from '../../shared/constants/domain_constants.js';
+import { avatar_url_for_person } from '../../shared/utils/avatar_utils.js';
 import { get_person_row } from '../people/people_service.js';
 import { get_movie_row } from '../movies/movies_service.js';
 import { get_booking_view, insert_booking, validate_booking } from '../bookings/bookings_service.js';
@@ -59,6 +60,7 @@ function entry_view(row: QueueRow, position: number, total: number) {
       stage_name: row.stage_name,
       city: row.city,
       genres: row.genres,
+      avatar_url: avatar_url_for_person(row.person_id),
     },
     movie: row.movie_id ? { id: row.movie_id, title: row.movie_title ?? '' } : null,
   };

@@ -23,7 +23,11 @@ const signup_schema = z.object({
   password: password_rule,
 });
 const login_schema = z.object({ email: email_rule, password: z.string().min(1, "Password is required.") });
-const profile_schema = z.object({ name: required_text("Name", 80) });
+const profile_schema = z.object({
+  name: required_text("Name", 80),
+  email: email_rule,
+  current_password: z.string().optional(),
+});
 const password_schema = z.object({
   current_password: z.string().min(1, "Current password is required."),
   new_password: password_rule,
@@ -114,8 +118,21 @@ auth_router.get("/me", (req, res) => {
 
 auth_router.put("/me", require_auth, (req, res) => {
   const body = parse_body(profile_schema, req.body);
-  db.prepare("UPDATE users SET name = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id = ?").run(
-    body.name, req.user!.id
+  const current = db.prepare("SELECT email, password_hash FROM users WHERE id = ?").get(req.user!.id) as { email: string; password_hash: string };
+  const email_changed = body.email !== current.email;
+  if (email_changed) {
+    if (!body.current_password) {
+      throw new AppError(400, "validation_error", "Check the highlighted fields and try again.", { current_password: "Enter your password to change your email." });
+    }
+    if (!verify_password(body.current_password, current.password_hash)) {
+      throw new AppError(400, "validation_error", "Check the highlighted fields and try again.", { current_password: "Current password is wrong." });
+    }
+    if (db.prepare("SELECT id FROM users WHERE email = ? AND id != ?").get(body.email, req.user!.id)) {
+      throw conflict("This email is already registered.", { email: "This email is already registered." });
+    }
+  }
+  db.prepare("UPDATE users SET name = ?, email = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id = ?").run(
+    body.name, body.email, req.user!.id
   );
   res.json({ user: public_user(req.user!.id) });
 });

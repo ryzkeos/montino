@@ -24,8 +24,10 @@ const film_schema = z.object({
 
 const film_select = `
   SELECT f.*, u.name AS created_by_name,
+    (SELECT COUNT(*) FROM acts WHERE film_id = f.id) AS act_count,
     (SELECT COUNT(*) FROM settings WHERE film_id = f.id) AS setting_count,
     (SELECT COUNT(*) FROM scenes WHERE film_id = f.id) AS scene_count,
+    (SELECT COUNT(*) FROM shots WHERE film_id = f.id) AS shot_count,
     (SELECT COUNT(*) FROM characters WHERE film_id = f.id) AS character_count
   FROM films f LEFT JOIN users u ON u.id = f.created_by`;
 

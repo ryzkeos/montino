@@ -14,10 +14,6 @@
   color: var(--text);
   text-decoration: none;
 }
-.app_header_brand .icon {
-  width: 1.75rem;
-  height: 1.75rem;
-}
 .app_header_name {
   overflow: hidden;
   text-overflow: ellipsis;

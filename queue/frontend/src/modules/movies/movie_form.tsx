@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
+import { DateField } from '../../components/common/date_field';
 import { FormCell, FormGrid } from '../../components/common/form_grid';
 import { SelectField } from '../../components/common/select_field';
 import { TextField } from '../../components/common/text_field';
@@ -65,10 +66,10 @@ export function MovieForm({ form_id, initial, on_submit, on_busy_change }: Movie
           <TextField label="Main Location" name="main_location" value={location} on_change={set_location} error={errors.main_location} max_length={120} />
         </FormCell>
         <FormCell>
-          <TextField label="Start Date" name="start_date" type="date" value={start_date} on_change={set_start_date} error={errors.start_date} />
+          <DateField label="Start Date" value={start_date} on_change={set_start_date} error={errors.start_date} />
         </FormCell>
         <FormCell>
-          <TextField label="End Date" name="end_date" type="date" min={start_date || undefined} value={end_date} on_change={set_end_date} error={errors.end_date} />
+          <DateField label="End Date" min={start_date || undefined} value={end_date} on_change={set_end_date} error={errors.end_date} />
         </FormCell>
         <FormCell full>
           <TextField label="Synopsis" name="synopsis" multiline rows={4} value={synopsis} on_change={set_synopsis} error={errors.synopsis} max_length={500} />

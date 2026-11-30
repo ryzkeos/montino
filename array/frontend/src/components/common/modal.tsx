@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { format_text } from '../../shared/utils/format_text';
 import { lock_background, unlock_background } from '../../shared/utils/dialog_lock';
 import { IconButton } from './icon_button';
+import { Row } from './row';
 
 interface ModalProps {
   open: boolean;
@@ -31,7 +32,7 @@ export function Modal({ open, title, onClose, children, footer, size = 'normal',
     (first_field ?? panel?.querySelector<HTMLElement>(FOCUSABLE) ?? panel)?.focus();
 
     const on_key = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && dismissible) {
+      if (event.key === 'Escape' && dismissible && !event.defaultPrevented) {
         event.stopPropagation();
         close_ref.current();
         return;
@@ -66,7 +67,7 @@ export function Modal({ open, title, onClose, children, footer, size = 'normal',
           {dismissible ? <IconButton icon="close" label="Close" onClick={onClose} /> : null}
         </div>
         <div className="modal_body">{children}</div>
-        {footer ? <div className="modal_foot">{footer}</div> : null}
+        {footer ? <div className="modal_foot"><Row justify="between">{footer}</Row></div> : null}
       </div>
     </div>,
     document.body,

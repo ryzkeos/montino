@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { DataState } from '../components/common/data_state';
 import { IconButton } from '../components/common/icon_button';
 import { PageHead } from '../components/common/page_head';
+import { Row } from '../components/common/row';
 import { SectionHead } from '../components/common/section_head';
 import { CardsSkeleton, Skeleton } from '../components/common/skeleton';
 import { StatCard } from '../components/common/stat_card';
@@ -59,7 +60,7 @@ export function DashboardPage() {
       >
         {(data) => (
           <>
-            <div className="stat_row">
+            <Row justify="around" wrap cards>
               <StatCard icon="car" label="Parked Now" value={format_number(data.stats.active_vehicles)} />
               <StatCard icon="parking" label="Free Slots" value={format_number(data.stats.available_slots)} />
               <StatCard icon="entry" label="Entries Today" value={format_number(data.stats.entries_today)} />
@@ -68,9 +69,9 @@ export function DashboardPage() {
                 label={data.stats.revenue_scope === 'all' ? 'Collected Today' : 'My Collections Today'}
                 value={format_money(data.stats.revenue_today, data.currency_code)}
               />
-            </div>
+            </Row>
             <SectionHead title="Parking Areas" note={<SlotLegend />} />
-            <div className="area_grid">
+            <Row justify="center" wrap cards className="area_grid">
               {data.areas.map((area) => {
                 const usable = Math.max(1, area.capacity - area.blocked);
                 const percent = Math.min(100, Math.round((area.occupied / usable) * 100));
@@ -104,7 +105,7 @@ export function DashboardPage() {
                   </section>
                 );
               })}
-            </div>
+            </Row>
           </>
         )}
       </DataState>

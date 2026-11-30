@@ -11,41 +11,38 @@
 .toolbar_item_wide { flex: 2 1 16rem; }
 .toolbar_search_icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; color: var(--text_muted); }
 
-.stat_row { display: flex; flex-wrap: nowrap; gap: var(--space_3); }
+.stat_row { gap: var(--space_3); }
 .stat_tile {
-  flex: 1 1 0; min-width: 0; display: grid; gap: var(--space_1); padding: var(--space_4); text-align: center;
+  flex: 1 1 0; display: grid; gap: var(--space_1); padding: var(--space_3) var(--space_2); text-align: center; white-space: nowrap;
   background: var(--surface); border: var(--border_width) solid var(--border); border-radius: var(--radius_md);
 }
 .stat_tile_value { font-family: var(--font_display); font-size: var(--text_title); font-variant-numeric: tabular-nums; }
 .stat_tile_label { color: var(--text_muted); font-size: var(--text_caption); }
 
-.film_grid { display: grid; gap: var(--space_4); grid-template-columns: minmax(0, 1fr); }
+.film_grid, .profile_grid { align-items: stretch; gap: var(--space_4); }
+.film_grid > .card, .profile_grid > .card { flex: 1 1 22rem; }
 .film_grid_scroll { max-height: 32rem; overflow: auto; border: var(--border_width) solid var(--border); border-radius: var(--radius_md); }
 
-.profile_grid { display: grid; gap: var(--space_4); grid-template-columns: minmax(0, 1fr); align-items: stretch; }
-.profile_joined { color: var(--text_muted); font-size: var(--text_caption); margin-bottom: var(--space_3); }
-.form_actions { display: flex; justify-content: flex-end; margin-top: var(--space_3); }
+.form_actions { margin-top: var(--space_3); }
 
 .role_select { position: relative; display: inline-flex; align-items: center; gap: var(--space_1); color: var(--text_muted); }
 .role_select select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .role_select select:disabled { cursor: not-allowed; }
 
-.auth_page { min-height: 100dvh; display: grid; place-items: center; padding: var(--space_4); }
+.auth_page { position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh; display: grid; place-items: center; padding: var(--space_4); }
 .auth_card {
+  position: relative;
   --label_bg: var(--surface);
   width: min(100%, 26rem); display: grid; gap: var(--space_2); padding: var(--space_6) var(--space_5); text-align: center;
   background: var(--surface); border: var(--border_width) solid var(--border); border-radius: var(--radius_lg); box-shadow: var(--shadow_md);
 }
-.auth_card_logo { justify-self: center; display: grid; place-items: center; width: 4rem; aspect-ratio: 1 / 1; border-radius: 50%; background: var(--surface_2); color: var(--accent); }
+.auth_card_logo { justify-self: center; display: grid; margin-bottom: var(--space_2); }
 .auth_card_title { font-size: var(--text_title); }
 .auth_card_subtitle { color: var(--text_muted); margin-bottom: var(--space_4); }
 .auth_form { display: grid; gap: var(--space_1); text-align: left; }
-.auth_form .button { margin-top: var(--space_2); width: 100%; }
+.auth_form .row { margin-top: var(--space_2); }
 .auth_card_footer { margin-top: var(--space_3); color: var(--text_muted); }
 
-@media (min-width: 56rem) {
-  .film_grid, .profile_grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
-}
 @media (max-width: 40rem) {
   .card { padding: var(--space_4); }
   .stat_row { gap: var(--space_2); }
@@ -56,6 +53,29 @@
 }
 
 .user_cell { display: inline-flex; align-items: center; gap: var(--space_2); max-width: 100%; }
-.photo_row { display: flex; align-items: center; gap: var(--space_4); flex-wrap: nowrap; }
-.photo_actions { display: grid; gap: var(--space_2); min-width: 0; }
-.photo_hint { color: var(--text_muted); font-size: var(--text_caption); }
+.profile_identity { display: grid; justify-items: center; gap: var(--space_2); padding-bottom: var(--space_1); text-align: center; min-width: 0; }
+.profile_identity_name { max-width: 100%; font-size: var(--text_section); }
+.profile_identity_joined { color: var(--text_muted); font-size: var(--text_caption); }
+.profile_avatar { position: relative; display: inline-grid; }
+.profile_avatar_edit {
+  position: absolute; inset-block-end: calc(-1 * var(--space_2)); width: var(--touch_target); height: var(--touch_target);
+  background: var(--surface); border: var(--border_width) solid var(--border); border-radius: 50%; color: var(--text);
+}
+.profile_avatar_edit { inset-inline-end: calc(-1 * var(--space_2)); }
+.profile_avatar_edit:hover:not(:disabled) { border-color: var(--text_muted); }
+
+.auth_backdrop {
+  position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none;
+  mask-image: radial-gradient(ellipse 42% 50% at 50% 50%, transparent 0%, var(--bg) 100%);
+  -webkit-mask-image: radial-gradient(ellipse 42% 50% at 50% 50%, transparent 0%, var(--bg) 100%);
+}
+.auth_backdrop_edges path { fill: none; stroke: var(--border); stroke-width: 1px; }
+.auth_backdrop_nodes circle { fill: var(--surface_2); stroke: var(--border); stroke-width: 0.15px; }
+.auth_backdrop_story_edge { fill: none; stroke: var(--brand); stroke-width: 0.22px; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: auth_grow 0.45s ease-out forwards; }
+.auth_backdrop_story_node { fill: var(--brand); opacity: 0; animation: auth_appear 0.3s ease-out forwards; }
+@keyframes auth_grow { to { stroke-dashoffset: 0; } }
+@keyframes auth_appear { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .auth_backdrop_story_edge { animation: none; stroke-dashoffset: 0; }
+  .auth_backdrop_story_node { animation: none; opacity: 1; }
+}

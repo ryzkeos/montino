@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
-import { Icon } from "../components/common/Icon";
+import { Icon } from "../components/common/icon";
 import { format_text } from "../shared/utils/format_text";
 
 type ToastKind = "success" | "error" | "info";

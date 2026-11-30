@@ -4,6 +4,7 @@ import { DataTable, type Column } from '../components/common/data_table';
 import { DataState } from '../components/common/data_state';
 import { IconButton } from '../components/common/icon_button';
 import { PageHead } from '../components/common/page_head';
+import { Row } from '../components/common/row';
 import { Pager } from '../components/common/pager';
 import { SelectField } from '../components/common/select_field';
 import { TableSkeleton } from '../components/common/skeleton';
@@ -69,12 +70,12 @@ export function VehiclesPage() {
       header: 'Actions',
       render: (row) =>
         row.status === 'active' ? (
-          <span className="data_table_actions">
+          <Row justify="center">
             <IconButton inline icon="exit" label={`Process Exit For ${row.plate_number}`} onClick={() => open_exit(row.ticket_number)} />
             {user?.role === 'admin' ? <IconButton inline danger icon="ban" label={`Void ${row.ticket_number}`} onClick={() => set_void_target(row)} /> : null}
-          </span>
+          </Row>
         ) : (
-          <span className="data_table_actions" />
+          <Row justify="center" />
         ),
     },
   ];

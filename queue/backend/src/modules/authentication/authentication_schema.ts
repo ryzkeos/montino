@@ -32,3 +32,24 @@ export const login_schema = z.object({
   username: z.string({ required_error: 'Username is required' }).trim().toLowerCase().min(1, 'Username is required'),
   password: z.string({ required_error: 'Password is required' }).min(1, 'Password is required'),
 });
+
+const password_rules = z
+  .string({ required_error: 'Password is required' })
+  .min(8, 'Use at least 8 characters')
+  .max(72, 'Use 72 characters or fewer')
+  .regex(/[A-Za-z]/, 'Add at least one letter')
+  .regex(/\d/, 'Add at least one number');
+
+export const account_schema = z.object({
+  username: signup_schema.shape.username,
+  email: signup_schema.shape.email,
+});
+
+export const password_change_schema = z.object({
+  current_password: z.string({ required_error: 'Current password is required' }).min(1, 'Current password is required'),
+  new_password: password_rules,
+});
+
+export const avatar_schema = z.object({
+  image: z.string({ required_error: 'Pick a photo' }).min(1, 'Pick a photo').max(700_000, 'This photo is too large'),
+});

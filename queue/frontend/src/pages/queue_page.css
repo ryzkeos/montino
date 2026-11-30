@@ -1,11 +1,3 @@
 .queue_lanes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: var(--space_4);
-}
-@media (max-width: 56rem) {
-  .queue_lanes {
-    grid-template-columns: minmax(0, 1fr);
-  }
+  --row_basis: 22rem;
 }
